@@ -384,16 +384,19 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
   <nav class="navg" aria-label="Topic 7 Part 2"><span>Topic 7 · Part 2</span>
     <button data-tab="t72" data-mn="CML"><span class="fk">7</span><span class="code">CML</span><span>CAL, CML &amp; tangency</span><i class="done" data-d="t72"></i></button>
   </nav>
+  <nav class="navg" aria-label="Topic 7 Part 3"><span>Topic 7 · Part 3</span>
+    <button data-tab="t73" data-mn="CAPM"><span class="fk">8</span><span class="code">CAPM</span><span>Beta, CAPM &amp; performance</span><i class="done" data-d="t73"></i></button>
+  </nav>
   <nav class="navg" aria-label="Practice"><span>Practice</span>
-    <button data-tab="exam" data-mn="EXAM"><span class="fk">8</span><span class="code">EXAM</span><span>Exam mode · justify</span></button>
-    <button data-tab="test" data-mn="TEST"><span class="fk">9</span><span class="code">TEST</span><span>Practice test</span></button>
-    <button data-tab="stats" data-mn="STAT"><span class="fk">10</span><span class="code">STAT</span><span>My stats</span></button>
-    <button data-tab="cards" data-mn="FLIP"><span class="fk">11</span><span class="code">FLIP</span><span>Flashcards</span></button>
+    <button data-tab="exam" data-mn="EXAM"><span class="fk">9</span><span class="code">EXAM</span><span>Exam mode · justify</span></button>
+    <button data-tab="test" data-mn="TEST"><span class="fk">10</span><span class="code">TEST</span><span>Practice test</span></button>
+    <button data-tab="stats" data-mn="STAT"><span class="fk">11</span><span class="code">STAT</span><span>My stats</span></button>
+    <button data-tab="cards" data-mn="FLIP"><span class="fk">12</span><span class="code">FLIP</span><span>Flashcards</span></button>
   </nav>
   <nav class="navg" aria-label="Reference"><span>Reference</span>
-    <button data-tab="lab" data-mn="CALC"><span class="fk">12</span><span class="code">CALC</span><span>Valuation lab</span></button>
-    <button data-tab="form" data-mn="FRML"><span class="fk">13</span><span class="code">FRML</span><span>All formulas</span></button>
-    <button data-tab="glos" data-mn="GLOS"><span class="fk">14</span><span class="code">GLOS</span><span>Glossary</span></button>
+    <button data-tab="lab" data-mn="CALC"><span class="fk">13</span><span class="code">CALC</span><span>Valuation lab</span></button>
+    <button data-tab="form" data-mn="FRML"><span class="fk">14</span><span class="code">FRML</span><span>All formulas</span></button>
+    <button data-tab="glos" data-mn="GLOS"><span class="fk">15</span><span class="code">GLOS</span><span>Glossary</span></button>
   </nav>
   <div class="sidetools">
     <button id="bEasy" type="button" aria-pressed="false">Extra spacing</button>
@@ -1058,6 +1061,256 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
   <div class="grid2" id="t72q"></div>
 </section>
 
+<!-- ============ T7.3 ============ -->
+<section class="tab dense" id="t73">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Topic 7 · Part 3 · Beta, CAPM, SML &amp; performance measures</div>
+      <h2>Only systematic risk is paid: beta prices it, alpha grades it</h2>
+      <p>Diversification removes firm-specific risk at no cost, so the market only pays for <b>systematic risk</b>. <b>Beta</b> measures it (a stock's contribution to the risk of a diversified portfolio). The <b>CAPM</b> turns beta into a required return; the <b>SML</b> draws it. Performance measures then ask whether a portfolio earned more than its risk deserved: <b>Sharpe</b> and <b>M²</b> with total risk, <b>Treynor</b> and <b>Jensen's alpha</b> with beta.</p>
+      <div class="chips"><span class="chip">β = Cov/Var</span><span class="chip">CAPM</span><span class="chip">market model vs CAPM</span><span class="chip">σ² = β²σ²m + σ²e</span><span class="chip">R² = ρ²</span><span class="chip">SML vs SCL</span><span class="chip">Sharpe · Treynor · M² · α</span></div>
+    </div>
+    <div>
+      <svg id="smlHero" viewBox="0 0 380 240" role="img" aria-label="Security Market Line with undervalued points above and overvalued points below"></svg>
+      <p class="src">SML: E(R) against β. Above the line = positive alpha (undervalued); below = negative alpha (overvalued). Slides 67–69, 89–90.</p>
+    </div>
+  </div>
+
+  <div class="defn">
+    <h3>Definition · Beta, the measure of systematic risk</h3>
+    <div class="dtext">
+      <p class="dterm">Beta <i>(market beta, systematic risk)</i></p>
+      <p>is the <b>sensitivity of a stock's return to the market return</b>: the <b>slope</b> of the regression of the stock's return on the market's. It measures the stock's <b>contribution to the risk of a well-diversified portfolio</b>, so it is a measure of <b>systematic risk</b>.</p>
+      <span class="txd" data-tex="\beta_i = \frac{Cov(R_i,R_m)}{Var(R_m)} = \frac{\rho_{i,m}\,\sigma_i}{\sigma_m}"></span>
+      <p>Beta is related to covariance and correlation, but it is <b>neither</b>: it is a slope, not a correlation and not a measure of total volatility.</p>
+      <div class="dleg">
+        <div><b class="db">β &gt; 1</b><span>More sensitive than the market (1-point market move → more than 1 point).</span></div>
+        <div><b class="dm">β = 1</b><span>The market itself; the average beta of all stocks is 1.</span></div>
+        <div><b class="dl">0 &lt; β &lt; 1</b><span>Less sensitive than the market.</span></div>
+        <div><b>β = 0</b><span>Uncorrelated with the market (the risk-free asset has β = 0).</span></div>
+        <div><b>β &lt; 0</b><span>Moves against the market: adding it <b>hedges</b> (lowers) portfolio variance.</span></div>
+      </div>
+    </div>
+    <figure class="dfig">
+      <svg id="betaSvg" viewBox="0 0 640 400" role="img" aria-label="Scatter of stock against market returns with the fitted line; its slope is beta"></svg>
+      <figcaption class="src">Schematic security characteristic line (synthetic points). Disney on the S&amp;P 500, daily data: β = 1.05 for Nov 2020–Nov 2021 and β = 1.18 for Jan 2007–Dec 2014: the estimate depends on the period and the technique (slides 45–57).</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><h3>Recap of Parts 1–2: what diversification can and cannot do</h3>
+      <ul><li>Investors like return and dislike risk: same E(R) → choose the lower σ; same σ → choose the higher E(R).</li>
+      <li>Results assume unrestricted positions (unlimited short sales) and no trading frictions.</li>
+      <li>Portfolios have much smaller σ than single securities because assets are <b>not perfectly correlated</b>; with ρ = +1 everywhere the benefit would disappear.</li>
+      <li>Risk reduction is <b>not unlimited</b>: each new asset lowers σ a bit less until it levels off.</li></ul>
+      <div class="vs"><div><h4>Nonsystematic risk</h4><p>Unique, firm-specific, idiosyncratic, <b>diversifiable</b>. Disappears in a diversified portfolio, so <b>the market does not pay for it</b>.</p></div><div><h4>Systematic risk</h4><p>Market, <b>nondiversifiable</b>: economy-wide factors (recessions, inflation, wars, rates). Remains in every portfolio, so it is the risk that is rewarded.</p></div></div>
+      <p class="src">Slides 3–8, 14</p>
+    </div>
+    <div class="block"><h3>Idiosyncratic · systematic · systemic</h3>
+      <div class="tbl"><table><thead><tr><th>Type</th><th>Examples</th></tr></thead><tbody>
+        <tr><td>Idiosyncratic</td><td style="text-align:left">Boeing 737 MAX (2019) · VW diesel scandal (2015) · BP Deepwater Horizon (2010) · Tesla CEO tweet (2018) · Meta iOS privacy (2021) · Credit Suisse risk failures (2023)</td></tr>
+        <tr><td>Systematic</td><td style="text-align:left">2008–09 crisis · COVID-19 (2020) · oil crisis (1973–74) · dot-com (2000–02) · 2022 rate hikes · Russia–Ukraine war (2022)</td></tr>
+        <tr><td>Systemic</td><td style="text-align:left">Lehman Brothers (2008): one big domino knocks down the financial system</td></tr></tbody></table></div>
+      <ul><li><b>Systematic</b> = market-wide price risk: “when the tide goes out, all boats go down”.</li>
+      <li><b>Systemic</b> = risk that the financial system itself collapses through contagion (“financial plumbing”).</li>
+      <li>Systemic is often the <b>cause</b>, systematic the <b>effect</b>: trigger → credit freeze → contagion → indices −40–60%. But not every systematic event is systemic (rate hikes hit all stocks without threatening the banks).</li></ul>
+      <p class="src">Slides 9–13</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><h3>Beta = contribution to portfolio risk</h3>
+      <p>Hold a diversified portfolio. If you slightly increase the weight on stock i, the portfolio variance rises by an amount <b>proportional to β<sub>i</sub></b>. In a diversified portfolio the <b>covariances dominate</b>: with 20 assets, own variances explain 15.88% of portfolio variance and covariances 84.12%.</p>
+      <p>Two-asset case, stock s with weight w and the market (“all other assets”) with 1 − w. Using σ<sub>sm</sub> = β<sub>s</sub>σ<sub>m</sub>²:</p>
+      <span class="txd" data-tex="\sigma_p^2 = w^2\sigma_s^2 + (1-w)^2\sigma_m^2 + 2w(1-w)\,\beta_s\sigma_m^2"></span>
+      <div class="key">The key term is <b>2w(1 − w)β<sub>s</sub>σ<sub>m</sub>²</b>: what the stock adds to portfolio risk depends on its beta. Positive β raises it, negative β hedges it.</div>
+      <p class="src">Slides 16–23</p>
+    </div>
+    <div class="block"><h3>CAPM · the price of systematic risk</h3>
+      <p>Nonsystematic risk can be eliminated for free, so it earns no extra return. Only systematic risk is compensated.</p>
+      <span class="txd" data-tex="E(R_i) = R_f + \beta_i\,[E(R_M)-R_f]"></span>
+      <span class="txd" data-tex="\underbrace{E(R_i)-R_f}_{\text{expected excess return}} = \underbrace{\beta_i}_{\text{exposure to market risk}}\times\underbrace{[E(R_M)-R_f]}_{\text{market risk premium}}"></span>
+      <p>CAPM is an <b>expected-return pricing model</b>: E(R<sub>i</sub>) is the <b>required return = cost of equity</b> used in the DDM (one-period example: D₀ $4, g 20%, R<sub>f</sub> 6%, E(R<sub>M</sub>) 11%, β 1.2 → k = 12%, V₀ = (4.80 + 15.40)/1.12 = <b>$18.04</b>).</p>
+      <p><b>Assumptions:</b> rational, risk-averse, utility-maximising investors · frictionless markets (no costs, no taxes) · same single-period horizon · homogeneous expectations · infinitely divisible assets · price takers.</p>
+      <p class="src">Slides 24–25, 36–37, 104</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><h3>Two questions, two models</h3>
+      <div class="vs"><div><h4>CAPM · expected returns</h4><p>What return compensates investors for systematic risk? A <b>theoretical equilibrium pricing</b> relationship.</p></div><div><h4>Market model · realized returns</h4><p>How sensitive is the stock to the market? A <b>statistical return-generating model</b> estimated on historical data.</p></div></div>
+      <p>General linear multifactor model: <span class="tx" data-tex="R_{i,t} = \alpha_i + \sum_{j=1}^{K}\beta_{ij}F_{j,t} + \varepsilon_{i,t}"></span> (factors, loadings, residual, intercept). With one factor, the market:</p>
+      <span class="txd" data-tex="R_{i,t} = a_i + \beta_i R_{M,t} + \varepsilon_{i,t},\qquad \hat\beta_i^{OLS} = \frac{Cov(R_i,R_M)}{Var(R_M)}"></span>
+      <div class="chain"><div><b>1 · Historical returns</b><small>stock and market, comparable</small></div><div><b>2 · Estimate β</b><small>OLS regression</small></div><div><b>3 · Required return</b><small>β + forward-looking R<sub>f</sub> and MRP</small></div></div>
+      <p class="src">Slides 26–27, 30, 33–34</p>
+    </div>
+    <div class="block"><h3>Two specifications for estimating beta</h3>
+      <p><b>1 · Raw-return market model</b></p>
+      <span class="txd" data-tex="R_{i,t} = a_i + \beta_i R_{M,t} + \varepsilon_{i,t}"></span>
+      <p>Intercept a<sub>i</sub>: just the statistical intercept.</p>
+      <p><b>2 · Excess-return regression</b></p>
+      <span class="txd" data-tex="R_{i,t}-R_{f,t} = \alpha_i + \beta_i(R_{M,t}-R_{f,t}) + \varepsilon_{i,t}"></span>
+      <p>Intercept α<sub>i</sub>: historical abnormal return relative to the CAPM = <b>Jensen's alpha</b>.</p>
+      <div class="key">Both estimate β but the intercepts mean different things. If R<sub>f</sub> is constant over the sample, both give the same β (with an intercept); if it varies, the betas may differ.</div>
+      <p><b>Four practical decisions:</b> 1 return data (price or total returns) · 2 benchmark (market proxy, currency) · 3 sample (daily, weekly, monthly; dates) · 4 forecast (historical OLS β or a documented adjusted β).</p>
+      <p class="src">Slides 31, 35</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><h3>Beta estimation: which returns?</h3>
+      <div class="tbl"><table><thead><tr><th>Series</th><th>What it is</th></tr></thead><tbody>
+        <tr><td>Raw close</td><td style="text-align:left">Quoted price; mechanical jumps at splits</td></tr>
+        <tr><td>Split-adjusted close</td><td style="text-align:left">No split jumps; excludes cash dividends</td></tr>
+        <tr><td>Dividend &amp; split adj.</td><td style="text-align:left">May include dividends; definition differs by vendor</td></tr>
+        <tr><td>Total-return index</td><td style="text-align:left">Shareholder return with distributions reinvested</td></tr></tbody></table></div>
+      <span class="txd" data-tex="R^{P}_t = \frac{P_t-P_{t-1}}{P_{t-1}}\qquad R^{TR}_t = \frac{P_t-P_{t-1}+D_t}{P_{t-1}} = \frac{I^{TR}_t}{I^{TR}_{t-1}}-1"></span>
+      <div class="key"><b>A return is not a price change.</b> €100 before ex-date, €2 dividend, €98 after: price return −2.00%, total return (98 + 2)/100 − 1 = <b>0.00%</b> (wealth €98 + €2 = €100). A 2-for-1 split €100 → €50 is not a −50% return.</div>
+      <p class="src">Slides 38–40</p>
+    </div>
+    <div class="block"><h3>Data choices and common mistakes</h3>
+      <ul><li>For CAPM β use <b>dividend-inclusive total returns for BOTH the stock and the market</b>. Yahoo: Close = price return; Adj Close = splits + distributions. Bloomberg: PX_LAST (add D<sub>t</sub> manually) or TOT_RETURN_INDEX_GROSS_DVDS.</li>
+      <li><b>Mixed return types:</b> stock total returns against a price-only index. SPX is a price index; use the total-return version (SPXT).</li>
+      <li><b>Unadjusted prices:</b> correct splits, add dividends at the right ex-dates, never add a dividend twice.</li>
+      <li><b>Mismatched frequencies:</b> align dates, frequency, currency and the risk-free period.</li>
+      <li>“Adjusted close” means different things per provider: check it.</li></ul>
+      <div class="chain"><div><b>1</b><small>asset total returns</small></div><div><b>2</b><small>market total returns, same currency &amp; frequency</small></div><div><b>3</b><small>excess returns (matched R<sub>f</sub>)</small></div><div><b>4</b><small>OLS with intercept: β, α, R²</small></div></div>
+      <p class="src">Slides 41–43 · CAPM is a model of expected excess <b>total</b> returns</p>
+    </div>
+  </div>
+
+  <div class="ex"><header><b>Numerical example · estimate a market beta</b><span class="src">slide 46</span></header>
+    <div class="q">Monthly data: Cov(R<sub>i</sub>, R<sub>m</sub>) = 0.0024; Var(R<sub>m</sub>) = 0.0016. Estimate β and interpret it.</div>
+    <ol class="steps">
+      <li><span class="tx" data-tex="\hat\beta = \frac{Cov(R_i,R_m)}{Var(R_m)} = \frac{0.0024}{0.0016}"></span></li>
+      <li>β̂ = <span class="ans">1.50</span>: a market return 1 point higher goes with a fitted stock return about 1.5 points higher.</li>
+      <li>The slope alone says <b>nothing about R² or Jensen's alpha</b>: those need the fit and the intercept.</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <div class="grid2">
+    <div class="block"><h3>Total risk = systematic + nonsystematic</h3>
+      <span class="txd" data-tex="R_i = \gamma_i + \beta_i R_m + e_i \ \Rightarrow\ \sigma_i^2 = \beta_i^2\sigma_m^2 + \sigma_e^2 + \cancel{2Cov(R_m,e_i)}"></span>
+      <span class="txd" data-tex="\underbrace{\sigma_i^2}_{\text{total}} = \underbrace{\beta_i^2\sigma_m^2}_{\text{systematic}} + \underbrace{\sigma_e^2}_{\text{nonsystematic}}"></span>
+      <p>σ<sub>m</sub>² is the same for every stock, so <b>the higher the beta, the higher the systematic risk</b>. The share of total variance that is systematic is the regression R²:</p>
+      <span class="txd" data-tex="R^2 = \frac{\beta_i^2\sigma_m^2}{\sigma_i^2} = \rho_{i,m}^2"></span>
+      <p class="src">Slides 58–59, 61</p>
+    </div>
+    <div class="block"><h3>Beta versus goodness of fit (R²)</h3>
+      <ul><li>ρ = +1 with β ≠ 1 is possible: β = ρσ<sub>i</sub>/σ<sub>m</sub> also depends on the two volatilities.</li>
+      <li>Two stocks can share the <b>same fitted line and the same β</b> with very different fits: small errors (high ρ) or large errors (low ρ).</li>
+      <li><b>High |ρ|</b> → the market factor dominates firm-specific factors → high R², good fit.</li>
+      <li><b>Low ρ</b> → firm-specific factors dominate → low R², poor fit.</li></ul>
+      <div class="warn">Beta tells you <b>how much</b> the stock moves with the market; R² tells you <b>how much of its risk</b> the market explains. Do not confuse them.</div>
+      <p class="src">Slides 73–75</p>
+    </div>
+  </div>
+
+  <div class="ex"><header><b>Practice · Alpha Natural Resources (ANR)</b><span class="src">slide 63</span></header>
+    <div class="q">ANR buys a private Chinese coal producer: its σ falls from 50% to 30% and its correlation with the market from 0.95 to 0.75. σ<sub>m</sub> = 25%, E(R<sub>m</sub>) = 10%, R<sub>f</sub> = 3%. Beta and expected return before and after?</div>
+    <ol class="steps">
+      <li>Before: <span class="tx" data-tex="\beta = \frac{\rho\,\sigma_i}{\sigma_m} = \frac{0.95\times 50}{25} = 1.90"></span></li>
+      <li>CAPM before: E(R) = 3% + 1.90 × (10% − 3%) = <span class="ans">16.30%</span></li>
+      <li>After: <span class="tx" data-tex="\beta = \frac{0.75\times 30}{25} = 0.90"></span></li>
+      <li>CAPM after: E(R) = 3% + 0.90 × 7% = <span class="ans">9.30%</span></li>
+      <li>Risk split before: systematic 1.90² × 0.25² = 0.2256 of 0.25 total (R² = 0.95² = 90.25%). After: 0.90² × 0.0625 = 0.0506 of 0.09 (R² = 56.25%).</li>
+      <li>Conclusion: lower beta → lower systematic risk → <b>lower required return</b>; the acquisition diversified away market exposure, and only that exposure is priced.</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <div class="block"><h3>Four lines that sound alike but are different</h3>
+    <div class="tbl"><table><thead><tr><th>Line</th><th>Axes</th><th>What it shows</th><th>Applies to</th></tr></thead><tbody>
+      <tr><td>CAL · Capital Allocation Line</td><td>E(R) vs σ</td><td style="text-align:left">Risk-free asset + one risky portfolio B; slope = Sharpe of B</td><td style="text-align:left">Portfolios</td></tr>
+      <tr><td>CML · Capital Market Line</td><td>E(R) vs σ</td><td style="text-align:left">The CAL of the tangency portfolio M (max Sharpe)</td><td style="text-align:left">Only efficient portfolios, not single securities</td></tr>
+      <tr><td>SML · Security Market Line</td><td>E(R) vs β</td><td style="text-align:left">Graph of the CAPM: intercept R<sub>f</sub>, slope = market risk premium; M at β = 1</td><td style="text-align:left">Any security or portfolio, efficient or not (uses only systematic risk)</td></tr>
+      <tr><td>SCL · Security Characteristic Line</td><td>R<sub>i</sub> − R<sub>f</sub> vs R<sub>m</sub> − R<sub>f</sub></td><td style="text-align:left">Regression line of one security's excess returns on the market's; slope = β, intercept = α</td><td style="text-align:left">One security (estimation)</td></tr></tbody></table></div>
+    <div class="key"><b>Valuation with the SML:</b> a security plotted <b>above</b> the SML offers more return than its beta requires → <b>undervalued</b> (positive alpha) → buy. <b>Below</b> → <b>overvalued</b> (negative alpha) → avoid, or short if allowed. <b>On</b> the line → properly valued (consensus view). Transaction costs ignored.</div>
+    <p class="src">Slides 64–69, 89–90</p>
+  </div>
+
+  <div class="grid2">
+    <div class="block"><h3>Performance appraisal: the questions</h3>
+      <ol><li>What was the past performance, and what can be expected?</li><li>How was it produced: what are the sources of performance?</li><li>Was it <b>skill or luck</b>?</li></ol>
+      <p>Ultimately, performance appraisal is about identifying and measuring investment skill.</p>
+      <h4>Sharpe ratio · total risk</h4>
+      <span class="txd" data-tex="SR = \frac{R_p-R_f}{\sigma_p}"></span>
+      <ul><li>Excess return per unit of <b>total</b> risk; equals the <b>slope of the CAL</b>. Higher is better, provided the numerator is positive.</li>
+      <li>Drawbacks: it uses total risk although <b>only systematic risk is priced</b>, and the number by itself is <b>not informative</b>: it does not split return into risk premia, alpha and noise, cannot tell you whether you are on the CML or correctly priced; it only means something <b>comparatively</b>.</li></ul>
+      <p class="src">Slides 77–80</p>
+    </div>
+    <div class="block"><h3>Treynor, M² and Jensen's alpha</h3>
+      <span class="txd" data-tex="T = \frac{R_p-R_f}{\beta_p}"></span>
+      <p><b>Treynor</b> replaces total risk with systematic risk (β). Numerator and denominator must both be positive. Neither Sharpe nor Treynor tells you whether a difference matters economically (costs, fees, estimation error).</p>
+      <span class="txd" data-tex="M^2 = (R_p-R_f)\frac{\sigma_m}{\sigma_p} + R_f = SR_p\,\sigma_m + R_f,\qquad M^2_{alt} = M^2 - R_m"></span>
+      <p><b>M²</b> <i>(optional)</i>: the return the portfolio would have if its volatility equalled the market's; same ranking as Sharpe, but in % like a return. M²<sub>alt</sub> &gt; 0 → beats the market on a risk-adjusted basis.</p>
+      <span class="txd" data-tex="\alpha_p = R_p - [R_f + \beta_p(R_m-R_f)]"></span>
+      <p><b>Jensen's alpha</b>: actual return minus the CAPM required return. The market has α = 0 and β = 1. Positive α → undervalued / outperformed after risk; negative → overvalued. Skill or illusion of skill? Alpha is an estimate and can be luck.</p>
+      <p>Portfolio beta: <span class="tx" data-tex="\beta_p = \sum_{i=1}^{N} w_i\beta_i"></span></p>
+      <p class="src">Slides 81–89, 94</p>
+    </div>
+  </div>
+
+  <div class="block"><h3>Performance measures compared</h3>
+    <div class="tbl"><table><thead><tr><th>Measure</th><th>Formula</th><th>Risk measure</th><th>Assumes diversified?</th><th>Standalone</th><th>Comparative</th></tr></thead><tbody>
+      <tr><td>Sharpe ratio</td><td>(R<sub>p</sub> − R<sub>f</sub>)/σ<sub>p</sub></td><td>σ · total</td><td>No</td><td>✗</td><td>✓</td></tr>
+      <tr><td>Treynor ratio</td><td>(R<sub>p</sub> − R<sub>f</sub>)/β<sub>p</sub></td><td>β · systematic</td><td>Yes</td><td>✗</td><td>✓</td></tr>
+      <tr><td>M-squared</td><td>(R<sub>p</sub> − R<sub>f</sub>)σ<sub>m</sub>/σ<sub>p</sub> + R<sub>f</sub></td><td>σ · total</td><td>No</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Jensen's alpha</td><td>R<sub>p</sub> − [R<sub>f</sub> + β<sub>p</sub>(R<sub>m</sub> − R<sub>f</sub>)]</td><td>β · systematic</td><td>Yes</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+    <p class="src">Slides 91–92 · use Sharpe/M² for a whole (possibly undiversified) portfolio; Treynor/α for a portfolio that is part of a diversified one</p>
+  </div>
+
+  <div class="ex"><header><b>Practice · three managers: Sharpe and Treynor</b><span class="src">slides 95–98</span></header>
+    <div class="q">A: R 9.50%, σ 18.0%, β 0.80 · B: 11.50%, 20.0%, 1.20 · C: 12.50%, 22.0%, 1.40. R<sub>f</sub> = 5.0%, R<sub>m</sub> = 10.0%. Best manager by Sharpe? By Treynor?</div>
+    <ol class="steps">
+      <li>Sharpe: A (9.5 − 5)/18 = 0.250 · B 6.5/20 = 0.325 · C 7.5/22 = <b>0.341</b> → <span class="ans">C</span></li>
+      <li>Treynor: A 4.5/0.80 = <b>5.63</b> · B 6.5/1.20 = 5.42 · C 7.5/1.40 = 5.36 → <span class="ans">A</span></li>
+      <li>Why they disagree: Sharpe divides by total risk, Treynor by beta. A has little market risk per unit of return, C the best reward per unit of total volatility.</li>
+      <li>Jensen's alpha (extra): A 9.5 − (5 + 0.8 × 5) = 0.5% · B 11.5 − 11 = 0.5% · C 12.5 − 12 = 0.5%: all three beat the CAPM by the same 0.5%.</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <div class="ex"><header><b>Practice · optimal portfolio with heterogeneous beliefs</b><span class="src">slides 99–102</span></header>
+    <div class="q">Stocks outside the market portfolio: A E(R) 16%, σ 29%, β 1.7 · B 20%, 24%, 1.4 · C 18%, 21%, 1.2. R<sub>m</sub> = 13%, σ<sub>m</sub> = 15%, R<sub>f</sub> = 5%. (1) Jensen's alpha, (2) nonsystematic variance, (3) which to add to the market portfolio and with what weight?</div>
+    <ol class="steps">
+      <li>α<sub>A</sub> = 16% − [5% + 1.7(13% − 5%)] = <b>−2.6%</b> · α<sub>B</sub> = 20% − [5% + 1.4 × 8%] = <b>+3.8%</b> · α<sub>C</sub> = 18% − [5% + 1.2 × 8%] = <b>+3.4%</b></li>
+      <li><span class="tx" data-tex="\sigma_{e}^2 = \sigma_i^2 - \beta_i^2\sigma_m^2"></span>: A 0.29² − 1.7² × 0.15² = <b>0.0191</b> · B 0.24² − 1.4² × 0.15² = <b>0.0135</b> · C 0.21² − 1.2² × 0.15² = <b>0.0117</b></li>
+      <li>A has a negative alpha: <b>do not add it</b> (only as a short position if shorting is allowed). B and C have positive alphas: add them.</li>
+      <li>Weight ∝ α/σ<sub>e</sub>²: B 0.038/0.0135 = 2.815 · C 0.034/0.0117 = 2.906 → <span class="ans">C gets the highest weight</span>, 3.23% more than B (2.906/2.815 − 1).</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <div class="lab"><h3>Performance lab · rank up to three portfolios</h3>
+    <div class="ctl">
+      <label>Risk-free R<sub>f</sub> %<input id="pfRf" type="number" value="5" step="0.25"></label>
+      <label>Market return R<sub>m</sub> %<input id="pfRm" type="number" value="10" step="0.25"></label>
+      <label>Market σ<sub>m</sub> % (for M²)<input id="pfSm" type="number" value="20" step="0.5"></label>
+      <p class="src">Defaults = slides 95–98 (σ<sub>m</sub> is not given there; it only affects M²).</p>
+    </div>
+    <div class="out">
+      <div class="tbl"><table class="mini"><thead><tr><th>Portfolio</th><th>Return %</th><th>σ %</th><th>β</th></tr></thead><tbody>
+        <tr><td>A</td><td><input id="pfR0" type="number" value="9.5" step="0.1"></td><td><input id="pfS0" type="number" value="18" step="0.5"></td><td><input id="pfB0" type="number" value="0.8" step="0.05"></td></tr>
+        <tr><td>B</td><td><input id="pfR1" type="number" value="11.5" step="0.1"></td><td><input id="pfS1" type="number" value="20" step="0.5"></td><td><input id="pfB1" type="number" value="1.2" step="0.05"></td></tr>
+        <tr><td>C</td><td><input id="pfR2" type="number" value="12.5" step="0.1"></td><td><input id="pfS2" type="number" value="22" step="0.5"></td><td><input id="pfB2" type="number" value="1.4" step="0.05"></td></tr></tbody></table></div>
+      <div class="tbl" id="pfOut" style="margin-top:8px"></div><div id="pfMsg"></div>
+    </div>
+  </div>
+
+  <div class="lab"><h3>Beta lab · from correlation to CAPM and the risk split</h3>
+    <div class="ctl">
+      <label>Stock σ<sub>i</sub> % <span class="v" id="bSv">50</span><input id="bS" type="range" min="5" max="80" step="1" value="50"></label>
+      <label>Correlation ρ<sub>i,m</sub> <span class="v" id="bRv">0.95</span><input id="bR" type="range" min="-0.9" max="1" step="0.05" value="0.95"></label>
+      <label>Market σ<sub>m</sub> % <span class="v" id="bMv">25</span><input id="bM" type="range" min="5" max="40" step="1" value="25"></label>
+      <label>E(R<sub>m</sub>) %<input id="bE" type="number" value="10" step="0.25"></label>
+      <label>R<sub>f</sub> %<input id="bF" type="number" value="3" step="0.25"></label>
+      <p class="src">Defaults = ANR before the acquisition (slide 63). Set σ 30% and ρ 0.75 for “after”.</p>
+    </div>
+    <div class="out"><div class="kpis" id="bOut"></div><svg id="bSvg" viewBox="0 0 560 70" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="Total variance split into systematic and nonsystematic parts"></svg><div id="bMsg"></div></div>
+  </div>
+
+  <h3 class="plain">Beta, CAPM &amp; performance: slide questions <span class="src">(slides 63, 75, 95–102)</span></h3>
+  <div class="grid2" id="t73q"></div>
+</section>
+
 <!-- ============ EXAM MODE ============ -->
 <section class="tab" id="exam">
   <div class="hero" style="grid-template-columns:1fr">
@@ -1120,6 +1373,12 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
       <li>Optimal risky portfolio = tangency M (max Sharpe); its CAL is the CML.</li>
       <li>Two-fund separation: everyone holds M; risk aversion only sets the mix with Rf (w<sub>M</sub> = σ<sub>target</sub> ÷ σ<sub>M</sub>).</li>
       <li>w<sub>M</sub> &lt; 1 → lending; w<sub>M</sub> &gt; 1 → borrowing at Rf.</li></ul></div>
+    <div class="block"><h3>T7 P3 · Beta, CAPM &amp; performance</h3><ul>
+      <li>β = Cov(R<sub>i</sub>, R<sub>m</sub>) ÷ Var(R<sub>m</sub>) = ρσ<sub>i</sub> ÷ σ<sub>m</sub>: a slope (sensitivity), not a correlation and not total risk.</li>
+      <li>Only systematic risk is priced: E(R) = R<sub>f</sub> + β[E(R<sub>M</sub>) − R<sub>f</sub>]; firm-specific risk is diversified away for free.</li>
+      <li>σ<sub>i</sub>² = β²σ<sub>m</sub>² + σ<sub>e</sub>²; R² = ρ² is the systematic share of the variance.</li>
+      <li>Above the SML → α &gt; 0 → undervalued (buy); below → overvalued.</li>
+      <li>Sharpe and M² use σ (total risk); Treynor and Jensen's α use β (part of a diversified portfolio).</li></ul></div>
   </div>
 
   <h3 class="plain">Exam simulator</h3>
@@ -1127,7 +1386,7 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
     <label>Topics<select id="xTop"><option value="all">All topics</option>
       <optgroup label="Topic 6 · Part 1"><option value="p61">Whole Part 1</option><option value="basics">Valuation basics</option><option value="comps">Trading comps</option><option value="asset">Asset-based / NAV</option><option value="dist">Distributions</option></optgroup>
       <optgroup label="Topic 6 · Part 2"><option value="ddm">Dividend discount model</option></optgroup>
-      <optgroup label="Topic 7"><option value="p7">Whole Topic 7</option><option value="port">Part 1 · Portfolio risk and return</option><option value="cml">Part 2 · CAL and CML</option></optgroup>
+      <optgroup label="Topic 7"><option value="p7">Whole Topic 7</option><option value="port">Part 1 · Portfolio risk and return</option><option value="cml">Part 2 · CAL and CML</option><option value="capm">Part 3 · Beta, CAPM and performance</option></optgroup>
       <optgroup label="Review"><option value="wrong">My wrong answers</option></optgroup></select></label>
     <label>Type<select id="xType"><option value="all">Theory + numerical</option><option value="num">Numerical only</option><option value="th">Theory only</option></select></label>
     <label>Questions<input id="xN" type="number" value="10" min="3" max="40"></label>
@@ -1150,11 +1409,11 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
     <label>Topics<select id="cTop"><option value="all">All covered so far</option>
       <optgroup label="Topic 6 · Part 1"><option value="p61">Whole Part 1</option><option value="basics">Valuation basics</option><option value="comps">Trading comps</option><option value="asset">Asset-based / NAV</option><option value="dist">Distributions</option></optgroup>
       <optgroup label="Topic 6 · Part 2"><option value="ddm">Dividend discount model</option></optgroup>
-      <optgroup label="Topic 7"><option value="p7">Whole Topic 7</option><option value="port">Part 1 · Portfolio risk and return</option><option value="cml">Part 2 · CAL and CML</option></optgroup>
+      <optgroup label="Topic 7"><option value="p7">Whole Topic 7</option><option value="port">Part 1 · Portfolio risk and return</option><option value="cml">Part 2 · CAL and CML</option><option value="capm">Part 3 · Beta, CAPM and performance</option></optgroup>
       <optgroup label="Review"><option value="wrong">My wrong answers</option></optgroup></select></label>
     <label>Type<select id="cType"><option value="all">Theory + numerical</option><option value="num">Numerical only</option><option value="th">Theory only</option></select></label>
     <label>Questions<input id="cN" type="number" value="15" min="3" max="60"></label>
-    <label>Minutes per question<select id="cT"><option value="0">No timer</option><option value="3">3 (standard)</option><option value="4" selected>4 (with adaptation)</option></select></label>
+    <label>Minutes per question<select id="cMin"><option value="0">No timer</option><option value="3">3 (standard)</option><option value="4" selected>4 (with adaptation)</option></select></label>
     <label>Question mix<select id="cAd"><option value="ad">Adaptive: more of my weak topics</option><option value="even">Even across topics</option></select></label>
     <label>Correction<select id="cMode"><option value="now">After each answer</option><option value="end">At the end</option></select></label>
     <button class="btn pri" id="bGo" type="button">Start test</button>
@@ -1259,9 +1518,9 @@ const pc=(x,d=2)=>(x*100).toFixed(d)+'%';
 const R=(a,b,st=1)=>{const n=Math.round((b-a)/st);return +(a+st*Math.floor(Math.random()*(n+1))).toFixed(6)};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const TOPICS={basics:'T6 P1 · Valuation basics',comps:'T6 P1 · Trading comps',asset:'T6 P1 · Asset-based',dist:'T6 P1 · Distributions',ddm:'T6 P2 · DDM',port:'T7 P1 · Portfolio',cml:'T7 P2 · CAL & CML'};
-const PARTS=[['Topic 6 · Part 1',['basics','comps','asset','dist']],['Topic 6 · Part 2',['ddm']],['Topic 7 · Part 1',['port']],['Topic 7 · Part 2',['cml']]];
-const inSel=(sel,t)=>sel==='all'||sel===t||(sel==='p61'&&PARTS[0][1].includes(t))||(sel==='p7'&&(t==='port'||t==='cml'));
+const TOPICS={basics:'T6 P1 · Valuation basics',comps:'T6 P1 · Trading comps',asset:'T6 P1 · Asset-based',dist:'T6 P1 · Distributions',ddm:'T6 P2 · DDM',port:'T7 P1 · Portfolio',cml:'T7 P2 · CAL & CML',capm:'T7 P3 · Beta, CAPM & performance'};
+const PARTS=[['Topic 6 · Part 1',['basics','comps','asset','dist']],['Topic 6 · Part 2',['ddm']],['Topic 7 · Part 1',['port']],['Topic 7 · Part 2',['cml']],['Topic 7 · Part 3',['capm']]];
+const inSel=(sel,t)=>sel==='all'||sel===t||(sel==='p61'&&PARTS[0][1].includes(t))||(sel==='p7'&&(t==='port'||t==='cml'||t==='capm'));
 
 /* ---------- KaTeX ---------- */
 function tex(root){if(!window.katex)return;(root||document).querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.dataset.tex,el,{throwOnError:false,output:'mathml',displayMode:el.classList.contains('txd')||el.classList.contains('fx')||!!el.closest('.fitem')});el.dataset.done=1}catch(e){el.textContent=el.dataset.tex}})}
@@ -1273,7 +1532,7 @@ applyEasy(LS.get('easy',false));
 $('#bEasy').onclick=()=>{const on=!document.body.classList.contains('easy');LS.set('easy',on);applyEasy(on)};
 
 /* ---------- ticker ---------- */
-const TAPE={basics:'BASICS',comps:'COMPS',asset:'NAV',dist:'DVD',ddm:'DDM',port:'PORT',cml:'CML'};
+const TAPE={basics:'BASICS',comps:'COMPS',asset:'NAV',dist:'DVD',ddm:'DDM',port:'PORT',cml:'CML',capm:'CAPM'};
 function renderTape(){const L=LS.get('log',[]),wk=Date.now()-7*864e5;const it=Object.keys(TOPICS).map(k=>{const A=L.filter(x=>x.t===k);if(!A.length)return `<span>${TAPE[k]} <b class="na">NO DATA</b></span>`;
     const acc=A.filter(x=>x.ok).length/A.length,N=A.filter(x=>x.d>=wk),O=A.filter(x=>x.d<wk);const an=N.length?N.filter(x=>x.ok).length/N.length:acc,ao=O.length?O.filter(x=>x.ok).length/O.length:null;
     const arr=ao===null||Math.abs(an-ao)<.02?'■':an>ao?'▲':'▼';const cl=acc>=.7?'up':acc<.5?'dn':'flat';
@@ -1284,7 +1543,7 @@ function renderTape(){const L=LS.get('log',[]),wk=Date.now()-7*864e5;const it=Ob
 
 /* ---------- nav ---------- */
 const navBtns=$$('.navg button[data-tab]');
-const studyTabs=['t61','t62','t63','t64','t65','t7','t72'];
+const studyTabs=['t61','t62','t63','t64','t65','t7','t72','t73'];
 function go(id){if(!document.getElementById(id))id='t61';$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));navBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));const b=navBtns.find(b=>b.dataset.tab===id);const g=b.closest('.navg').querySelector('span').textContent;$('#crumb').textContent=`${g} › ${b.children[2].textContent}`;$('#cmdIn').value=b.dataset.mn;$$('#fkeys button').forEach(k=>k.classList.toggle('on',k.dataset.go===id));$('#bMark').hidden=!studyTabs.includes(id);updMark(id);LS.set('tab',id);try{history.replaceState(null,'','#'+id)}catch(e){}$('#side').classList.remove('open');window.scrollTo(0,0);tex();if(id==='stats')renderStats();if(id==='cards')renderCards();if(id==='exam')renderXK()}
 navBtns.forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $('#fkeys').innerHTML=navBtns.map((b,i)=>`<button type="button" data-go="${b.dataset.tab}">${i+1} ${b.dataset.mn}</button>`).join('');
@@ -1336,9 +1595,18 @@ const CLASS=[
  {topic:'cml',q:'Slide 21. Which portfolios will <i>not</i> be chosen by a rational, risk-averse investor?',o:['B and D','C and F','E and G'],a:1,exp:'C (20%, 30%) and F (12%, 30%) lie below the CML: D offers 25% for the same 30% risk. Points on the CML (E, B, G, D) are efficient.',why:["B and D lie on the CML (efficient), so a rational investor may choose them.", "", "E (risk-free) and G (tangency) lie on the CML, so they are efficient and can be chosen."]},
  {topic:'cml',q:'Slide 21. Which portfolio is <i>most</i> suitable for a risk-neutral investor?',o:['G, the tangency portfolio','E, the risk-free asset','D, the highest expected return'],a:2,exp:'A risk-neutral investor cares only about expected return, so D (25%), the highest, reached by borrowing at the risk-free rate.',why:["G is the tangency portfolio with the best Sharpe ratio, suitable for risk-averse investors; a risk-neutral one wants maximum return.", "E is the risk-free asset with the lowest return and zero risk, the opposite of a return-maximiser's choice.", ""]},
  {topic:'cml',q:'Slide 21. Why do many rational investors hold gold as part of a larger portfolio when it lies on the inefficient part of the feasible set?',o:['Because gold has the highest Sharpe ratio on its own.','Because of its low (or negative) correlation with other assets: adding some gold reduces total portfolio risk.','Because gold is risk-free.'],a:1,exp:'Alone gold is inefficient, but what matters is its contribution to the portfolio: low correlation with stocks and bonds gives diversification (and a hedge in crises or inflation).',why:["Gold is inefficient by itself so its own Sharpe ratio is not the highest; it is held for its portfolio contribution.", "", "Gold is risky, with volatile returns; it is not risk-free, it is held for diversification."]},
+ {topic:'capm',q:'Monthly data: Cov(R<sub>i</sub>, R<sub>m</sub>) = 0.0024 and Var(R<sub>m</sub>) = 0.0016. The estimated market beta is:',o:['0.67','1.50','0.06'],a:1,exp:'β = Cov(R<sub>i</sub>, R<sub>m</sub>)/Var(R<sub>m</sub>) = 0.0024/0.0016 = 1.50: a market return 1 point higher goes with a fitted stock return about 1.5 points higher. The slope says nothing about R² or alpha.',why:['Inverted: Var(R<sub>m</sub>) ÷ Cov = 0.0016/0.0024. Beta divides the covariance by the market variance.','','Divides by σ<sub>m</sub> = √0.0016 = 0.04 instead of by the variance: 0.0024/0.04 = 0.06.']},
+ {topic:'capm',q:'Alpha Natural Resources: before an acquisition its σ is 50% and its correlation with the market 0.95. σ<sub>m</sub> = 25%, E(R<sub>m</sub>) = 10%, R<sub>f</sub> = 3%. Its beta and CAPM expected return are:',o:['β 1.90 · E(R) 16.30%','β 0.95 · E(R) 9.65%','β 1.90 · E(R) 22.00%'],a:0,exp:'β = ρσ<sub>i</sub>/σ<sub>m</sub> = 0.95 × 50/25 = 1.90; E(R) = 3% + 1.90 × (10% − 3%) = 16.30%.',why:['','Uses the correlation 0.95 as beta; β = ρσ<sub>i</sub>/σ<sub>m</sub> also needs the volatility ratio 50/25.','Multiplies β by the market return (10%) instead of the market risk premium (10% − 3%): 3 + 1.9 × 10 = 22%.']},
+ {topic:'capm',q:'After the acquisition ANR\'s σ falls to 30% and its correlation with the market to 0.75 (σ<sub>m</sub> = 25%, E(R<sub>m</sub>) = 10%, R<sub>f</sub> = 3%). Its beta and CAPM expected return are now:',o:['β 0.75 · E(R) 8.25%','β 0.63 · E(R) 7.38%','β 0.90 · E(R) 9.30%'],a:2,exp:'β = 0.75 × 30/25 = 0.90; E(R) = 3% + 0.90 × 7% = 9.30%. Less market exposure → less systematic risk → a lower required return.',why:['Uses the correlation 0.75 as beta, ignoring the volatility ratio σ<sub>i</sub>/σ<sub>m</sub> = 30/25.','Volatility ratio inverted: 0.75 × 25/30 = 0.63; beta is ρ × σ<sub>i</sub>/σ<sub>m</sub>.','']},
+ {topic:'capm',q:'Which of the following statements is always true (ceteris paribus)? I. The higher the covariance of a security\'s return with the index return, the higher the beta. II. The higher the correlation coefficient between the security\'s return and the index return, the higher the beta.',o:['Only I is correct','Both are correct','Only II is correct'],a:1,exp:'β = Cov/σ<sub>m</sub>²: with σ<sub>m</sub> fixed, more covariance means more beta (I). β = ρσ<sub>i</sub>/σ<sub>m</sub>: holding σ<sub>i</sub> and σ<sub>m</sub> fixed (ceteris paribus), more correlation also means more beta (II). Without ceteris paribus II could fail: ρ = +1 does not imply β = 1.',why:['II also holds ceteris paribus: with σ<sub>i</sub> and σ<sub>m</sub> fixed, β = ρσ<sub>i</sub>/σ<sub>m</sub> rises with ρ.','','I holds too: with Var(R<sub>m</sub>) fixed, β = Cov/Var(R<sub>m</sub>) rises with the covariance.']},
+ {topic:'capm',q:'Managers: A return 9.50%, σ 18.0%, β 0.80 · B 11.50%, 20.0%, 1.20 · C 12.50%, 22.0%, 1.40. R<sub>f</sub> = 5.0%, market return 10.0%. Who is the best manager by the Sharpe ratio?',o:['Manager A','Manager B','Manager C'],a:2,exp:'Sharpe = (R − R<sub>f</sub>)/σ: A 4.5/18 = 0.250, B 6.5/20 = 0.325, C 7.5/22 = 0.341 → C, the most excess return per unit of total risk.',why:['A has the lowest Sharpe (0.250): it wins on Treynor, which divides by β, not by total risk σ.','B: 0.325 < 0.341.','']},
+ {topic:'capm',q:'Same managers (A 9.50%, σ 18.0%, β 0.80 · B 11.50%, 20.0%, 1.20 · C 12.50%, 22.0%, 1.40; R<sub>f</sub> 5.0%, market 10.0%). Who is the best manager by the Treynor ratio?',o:['Manager A','Manager B','Manager C'],a:0,exp:'Treynor = (R − R<sub>f</sub>)/β: A 4.5/0.80 = 5.63, B 6.5/1.20 = 5.42, C 7.5/1.40 = 5.36 → A, the most excess return per unit of systematic risk.',why:['','B: 5.42 < 5.63.','C has the highest return and the best Sharpe, but also the highest β: 7.5/1.40 = 5.36 is the lowest Treynor.']},
+ {topic:'capm',q:'Stocks outside the market portfolio: A E(R) 16%, σ 29%, β 1.7 · B 20%, 24%, 1.4 · C 18%, 21%, 1.2. R<sub>m</sub> 13%, σ<sub>m</sub> 15%, R<sub>f</sub> 5%. An investor holding the market portfolio should <i>not</i> add (long) which stock?',o:['Stock A','Stock B','Stock C'],a:0,exp:'α<sub>A</sub> = 16% − [5% + 1.7 × 8%] = −2.6%: below the SML, overvalued. It would only enter as a short position if shorting is allowed.',why:['','α<sub>B</sub> = 20% − [5% + 1.4 × 8%] = +3.8% > 0: undervalued, it should be added.','α<sub>C</sub> = 18% − [5% + 1.2 × 8%] = +3.4% > 0: undervalued, it should be added.']},
+ {topic:'capm',q:'Same three stocks (A 16%, σ 29%, β 1.7 · B 20%, 24%, 1.4 · C 18%, 21%, 1.2; R<sub>m</sub> 13%, σ<sub>m</sub> 15%, R<sub>f</sub> 5%). With weights proportional to α/σ<sub>e</sub>², which stock gets the highest weight?',o:['Stock B, because it has the highest alpha','Stock C, because it has the highest alpha per unit of nonsystematic variance','Stock A, because it has the highest beta'],a:1,exp:'σ<sub>e</sub>²: B 0.24² − 1.4² × 0.15² = 0.0135; C 0.21² − 1.2² × 0.15² = 0.0117. Weights: B 0.038/0.0135 = 2.815, C 0.034/0.0117 = 2.906 → C, 3.23% more than B.',why:['B has the higher alpha (3.8%), but also more firm-specific variance: 0.038/0.0135 = 2.815 < 2.906.','','A has a negative alpha (−2.6%), so it is not held long at all; beta does not set these weights.']}
 ];
 CLASS.forEach(q=>q.src='class');
 CLASS.filter(q=>q.topic==='cml').forEach(q=>$('#t72q').appendChild(mcq(q,{tag:'Slide question',onAnswer:ok=>logAns(q.topic,ok)})));
+CLASS.filter(q=>q.topic==='capm').forEach(q=>$('#t73q').appendChild(mcq(q,{tag:'Slide question',onAnswer:ok=>logAns(q.topic,ok)})));
 CLASS.filter(q=>q.topic==='basics').forEach(q=>$('#t61q').appendChild(mcq(q,{tag:'Slide question',onAnswer:ok=>logAns(q.topic,ok)})));
 CLASS.filter(q=>q.topic==='ddm').forEach(q=>$('#t65q').appendChild(mcq(q,{tag:'CFA practice',onAnswer:ok=>logAns(q.topic,ok)})));
 
@@ -1400,7 +1668,29 @@ const TH=[
  ['port','Converting annual figures to daily (252 days):',['both E(R) and σ are divided by 252.','E(R) is divided by 252 and σ by √252.','neither changes.'],1,'Variance scales with time, so σ scales with √time.',["Only E(R) is divided by 252; σ is divided by √252 because variance (not σ) scales with time.", "", "Both change: E(R) ÷ 252 and σ ÷ √252."]],
  ['port','When moving from annual to daily data, the tangency portfolio weights:',['change.','stay the same.','become equal.'],1,'Only the units and slopes change.',["The weights do not change; only the units do.", "", "They do not become equal; they stay at the optimal Sharpe maximising weights."]],
  ['port','The diversification ratio is:',['portfolio σ ÷ weighted average of individual σ.','weighted average of individual σ ÷ portfolio σ.','number of assets ÷ correlation.'],1,'Conventional diversification ratio (≥ 1 when diversification helps).',["Portfolio σ ÷ weighted average σ is the inverse and is ≤ 1.", "", "Number of assets ÷ correlation is meaningless as a diversification measure."]],
- ['port','When deciding whether to add a stock to a portfolio, what matters most is:',['its standalone volatility.','its correlation/covariance with the assets already held.','last year\'s return.'],1,'The relevant question is how it changes the risk of the whole portfolio.',["Standalone volatility is not enough; what matters is its effect on portfolio risk.", "", "Last year's return is a historical figure; it does not tell how the stock changes portfolio risk."]]
+ ['port','When deciding whether to add a stock to a portfolio, what matters most is:',['its standalone volatility.','its correlation/covariance with the assets already held.','last year\'s return.'],1,'The relevant question is how it changes the risk of the whole portfolio.',["Standalone volatility is not enough; what matters is its effect on portfolio risk.", "", "Last year's return is a historical figure; it does not tell how the stock changes portfolio risk."]],
+ ['capm',"Which expression gives the beta of stock i?",["Cov(R<sub>i</sub>, R<sub>m</sub>) / Var(R<sub>m</sub>)", "Cov(R<sub>i</sub>, R<sub>m</sub>) / (σ<sub>i</sub>σ<sub>m</sub>)", "σ<sub>i</sub> / σ<sub>m</sub>"],0,"Beta is the slope of the stock on the market: covariance with the market divided by the market variance, equal to ρ<sub>i,m</sub>σ<sub>i</sub>/σ<sub>m</sub>.",["", "That ratio is the correlation coefficient ρ, which is bounded between −1 and 1 and ignores relative volatility.", "That is only relative total volatility; it equals beta only if the correlation is exactly +1."]],
+ ['capm',"A stock has a beta of −0.4. Which statement is correct?",["Its returns are negative in every period, so it should never be held.", "It tends to move opposite to the market, so it can reduce the risk of a diversified portfolio.", "It is a risk-free asset because its beta is below zero."],1,"A negative beta means returns move against the market, so adding it hedges systematic risk; it says nothing about the sign of returns in each period.",["Beta is a slope, not a sign of returns; the stock still has positive and negative returns, and it can be a useful hedge.", "", "Only a risk-free asset has a beta of exactly zero; a negative beta stock is still risky."]],
+ ['capm',"In the CAPM framework, what are the beta of the risk-free asset and the average beta of all stocks in the market?",["1 and 0", "0 and 0", "0 and 1"],2,"The risk-free return does not co-move with the market (β = 0), and the market portfolio, the weighted average of all stocks, has β = 1.",["Reversed: the risk-free asset has no market exposure, while the market portfolio is the benchmark with a beta of one.", "The average beta of all stocks cannot be zero, because their weighted average is the market itself with β = 1.", ""]],
+ ['capm',"Why is beta the relevant measure of a stock’s risk for an investor holding a well-diversified portfolio?",["In a large portfolio covariances dominate the variance, so a stock’s contribution to risk is its covariance with the market, captured by beta.", "Own variances dominate the portfolio variance, so beta is just a scaled total volatility.", "Every stock contributes the same amount of risk to a diversified portfolio regardless of its beta."],0,"With many assets, own variances shrink in importance (e.g. 15.88% with 20 assets) and covariances dominate (84.12%), so market co-movement drives the stock’s contribution.",["", "Own variances become a small part of portfolio variance as assets are added; covariances dominate.", "Contributions differ: higher-beta stocks add more risk to a diversified portfolio than lower-beta ones."]],
+ ['capm',"According to the CAPM, the expected return of security i is:",["R<sub>f</sub> + σ<sub>i</sub>[E(R<sub>M</sub>) − R<sub>f</sub>]", "R<sub>f</sub> + β<sub>i</sub>[E(R<sub>M</sub>) − R<sub>f</sub>]", "R<sub>f</sub> + β<sub>i</sub>E(R<sub>M</sub>)"],1,"Expected excess return equals exposure to market risk (β) times the market risk premium; only systematic risk is rewarded.",["Total volatility σ is not priced; only systematic risk, measured by beta, is rewarded.", "", "The premium must be applied to the excess market return, not to the whole market return; this overstates the required return."]],
+ ['capm',"Which statement correctly distinguishes the market model from the CAPM?",["The CAPM describes realized returns and estimates β; the market model is an equilibrium pricing model for expected returns.", "They are the same equation; the market model merely adds a risk-free rate.", "The market model is a statistical model describing realized returns and used to estimate β; the CAPM is an equilibrium pricing model for expected returns."],2,"The market model R<sub>i,t</sub> = a<sub>i</sub> + β<sub>i</sub>R<sub>M,t</sub> + ε<sub>i,t</sub> is a regression on realized data; the CAPM states what expected returns should be in equilibrium.",["Reversed: the CAPM is about expected required returns in equilibrium, and the regression is what estimates β.", "They differ in nature: one is a statistical return-generating process with an error term, the other a pricing relation with no error term.", ""]],
+ ['capm',"In the excess-return regression R<sub>i</sub> − R<sub>f</sub> = α<sub>i</sub> + β<sub>i</sub>(R<sub>M</sub> − R<sub>f</sub>) + ε, what does the intercept α<sub>i</sub> represent?",["Jensen’s alpha, the return not explained by market exposure", "The risk-free rate", "The stock’s beta"],0,"With excess returns, the intercept measures return above or below what the CAPM predicts given β, which is Jensen’s alpha.",["", "R<sub>f</sub> has already been subtracted from both sides, so it cannot be the intercept.", "Beta is the slope coefficient on the market excess return, not the intercept."]],
+ ['capm',"Which of the following is <i>not</i> an assumption of the CAPM?",["Markets are frictionless, with no transaction costs or taxes", "Investors have heterogeneous expectations about returns and risks", "All investors share the same single-period horizon"],1,"The CAPM assumes homogeneous expectations: all investors see the same distribution of returns, hence hold the same risky portfolio.",["This is an actual CAPM assumption: no transaction costs or taxes.", "", "This is an actual CAPM assumption: a common one-period horizon."]],
+ ['capm',"The total return of an asset over one period, with price P<sub>t</sub> and dividend D<sub>t</sub>, is:",["(P<sub>t</sub> − P<sub>t−1</sub>) / P<sub>t−1</sub>", "(P<sub>t</sub> + D<sub>t</sub>) / P<sub>t</sub>", "(P<sub>t</sub> − P<sub>t−1</sub> + D<sub>t</sub>) / P<sub>t−1</sub>"],2,"Total return adds the dividend to the price change and divides by the beginning price.",["That is the price return; it ignores dividends and misstates the investor’s return.", "This divides by the ending price and is not a return; the base must be the initial price P<sub>t−1</sub>.", ""]],
+ ['capm',"A share trades at €100 and falls to €98 on the ex-dividend date after paying a €2 dividend. What are its price return and total return?",["Price return −2%, total return 0%", "Price return 0%, total return −2%", "Price return −2%, total return −4%"],0,"Price return is (98−100)/100 = −2%; adding the €2 dividend gives (98−100+2)/100 = 0%.",["", "Reversed: the price fell, so the price return is negative, while the dividend offsets the loss in total return.", "The dividend is added, not subtracted, in total return; subtracting it would double count the loss."]],
+ ['capm',"Which approach to estimating beta is the most consistent?",["Regress the stock’s total returns on a price-only index, since indices are easier to obtain", "Regress the stock’s total returns on the market’s total returns, with matching dates, frequency and currency", "Regress raw price changes, treating a 2-for-1 split from €100 to €50 as a −50% return"],1,"Both series must include dividends and be aligned in dates, frequency, currency and risk-free period; otherwise the slope is biased.",["Mixing total returns with a price-only index (e.g. SPX instead of SPXT) is inconsistent and distorts beta.", "", "A split is not a loss; prices must be adjusted, otherwise a spurious −50% return contaminates the regression."]],
+ ['capm',"Stock i has β = 1.5, nonsystematic variance σ<sub>e</sub>² = 0.01, and the market has σ<sub>m</sub> = 20%. What is the stock’s total volatility?",["30.0%", "40.0%", "31.6%"],2,"σ² = β²σ<sub>m</sub>² + σ<sub>e</sub>² = 2.25(0.04) + 0.01 = 0.10, so σ = √0.10 ≈ 31.6%.",["That is only the systematic part βσ<sub>m</sub>; it ignores the nonsystematic variance.", "Standard deviations are not additive; the variance components add, not βσ<sub>m</sub> + σ<sub>e</sub>.", ""]],
+ ['capm',"A regression of a stock on the market gives a correlation ρ = −0.8. What is R² and what does it mean?",["0.64: 64% of the stock’s return variance is explained by the market", "−0.64: the market explains a negative part of the variance", "0.80: 80% of the variance is explained by the market"],0,"R² = ρ² = 0.64, so the market factor explains 64% of the variance regardless of the sign of the correlation.",["", "R² is a squared number and cannot be negative; the sign of ρ only gives direction.", "0.8 is |ρ|, not R²; the proportion of variance explained is the squared correlation."]],
+ ['capm',"Two stocks both have β = 1.2, but their regression R² are 0.85 and 0.20. What follows?",["The low-R² stock has a lower beta", "The low-R² stock has a larger share of nonsystematic (firm-specific) risk", "Both stocks have the same total risk"],1,"Same slope but a worse fit means the market explains less of the variance; firm-specific factors dominate.",["Beta is identical by assumption; R² measures fit, not the slope.", "", "Same beta gives the same systematic risk, but nonsystematic variance differs, so total risk differs."]],
+ ['capm',"Which of the following is an example of idiosyncratic (firm-specific) risk?",["A central bank interest-rate hike", "A global recession", "The grounding of the Boeing 737 MAX"],2,"Boeing’s grounding hits one firm, so it can be diversified away; market-wide shocks cannot.",["A rate hike affects the whole market and is systematic, hence not diversifiable.", "A recession affects all firms at once, so it is systematic and nondiversifiable.", ""]],
+ ['capm',"How do systemic and systematic risk differ?",["Systemic is the collapse of the financial system through contagion; systematic is market-wide nondiversifiable risk, and not every systematic event is systemic", "They are synonyms for market risk that cannot be diversified", "Systemic risk is firm-specific and diversifiable; systematic risk is market-wide"],0,"Systemic risk (e.g. Lehman 2008) is often the cause of systematic risk, but a rate hike is systematic without being systemic.",["", "They are distinct concepts: systemic refers to failure and contagion in the financial system.", "Systemic risk is not firm-specific; it involves contagion across the system, while idiosyncratic risk is the diversifiable kind."]],
+ ['capm',"Which statement about the Security Market Line (SML) is correct?",["It plots E(R) against σ and applies only to efficient portfolios", "It plots E(R) against β, has slope equal to the market risk premium and applies to any security or portfolio", "It plots excess stock returns against market excess returns, with slope equal to β"],1,"The SML is the graphical CAPM; it has intercept R<sub>f</sub> and uses only systematic risk, so it holds for any asset.",["That describes the CML, which uses total risk and covers only efficient portfolios.", "", "That describes the Security Characteristic Line (SCL), a regression line estimated from data."]],
+ ['capm',"A security’s expected return lies above the SML. It is:",["Overvalued with a negative alpha, so a short candidate", "Properly valued, so it should earn exactly the CAPM return", "Undervalued with a positive alpha, so a buy candidate"],2,"Its expected return exceeds the CAPM-required return for its beta, so it is cheap and has positive alpha.",["Overvalued securities plot below the SML, offering less than the required return.", "Properly valued securities lie exactly on the SML, where alpha is zero.", ""]],
+ ['capm',"Which line applies only to efficient portfolios, not to individual securities?",["Capital Market Line (CML)", "Security Market Line (SML)", "Security Characteristic Line (SCL)"],0,"The CML is the CAL of the market portfolio M, in E(R)–σ space; individual securities lie below it because they carry diversifiable risk.",["", "The SML applies to any security or portfolio since it relies on systematic risk only.", "The SCL is a regression line for any security’s excess return on the market’s, with slope β."]],
+ ['capm',"Compared with the Sharpe ratio, the Treynor ratio:",["Uses total volatility in the denominator and is therefore independent of diversification", "Uses beta in the denominator, so it measures excess return per unit of systematic risk and suits well-diversified portfolios", "Uses beta, but it is a standalone measure that needs no comparison"],1,"Sharpe = (R<sub>p</sub> − R<sub>f</sub>)/σ<sub>p</sub> (total risk), Treynor = (R<sub>p</sub> − R<sub>f</sub>)/β<sub>p</sub> (systematic risk); both are only meaningful comparatively.",["That describes the Sharpe ratio; Treynor’s denominator is beta.", "", "Treynor, like Sharpe, is only informative comparatively; Jensen’s alpha and M² can be read standalone."]],
+ ['capm',"A portfolio earned 13% with β = 1.5; R<sub>f</sub> = 3% and the market returned 9%. What is Jensen’s alpha?",["+4.0%", "−1.0%", "+1.0%"],2,"Required return = 3 + 1.5(9 − 3) = 12%, so α = 13 − 12 = +1%.",["That is 13% − 9%: it compares with the market return and ignores beta and the risk-free rate.", "The sign is reversed; the portfolio beat its required return of 12%.", ""]],
+ ['capm',"A portfolio has R<sub>p</sub> = 11%, σ<sub>p</sub> = 16%, R<sub>f</sub> = 3%, and the market has σ<sub>m</sub> = 12%. What is its M²?",["9%", "11%", "6%"],0,"M² = (R<sub>p</sub> − R<sub>f</sub>)σ<sub>m</sub>/σ<sub>p</sub> + R<sub>f</sub> = 8(12/16) + 3 = 9%, the return if volatility equalled the market’s.",["", "11% is the raw return; M² rescales the portfolio to the market’s volatility.", "6% is the rescaled excess return only; the risk-free rate must be added back."]]
 ].map(t=>({topic:t[0],q:t[1],o:t[2],a:t[3],exp:t[4],why:t[5],type:'th'}));
 
 /* ---------- numerical generators ---------- */
@@ -1453,7 +1743,20 @@ const GEN=[
  ['cml',()=>{const rf=R(1,4,.5);const P=['X','Y','Z'].map(n=>({n,e:R(6,16,.5),s:R(8,30,1)}));const sr=P.map(p=>(p.e-rf)/p.s);if(new Set(sr.map(x=>x.toFixed(3))).size<3)return null;const b=sr.indexOf(Math.max(...sr)),hi=P.map(p=>p.e).indexOf(Math.max(...P.map(p=>p.e)));if(hi===b)return null;return{q:`Risk-free rate ${rf}%. Three frontier portfolios: ${P.map(p=>`${p.n} (E(R) ${p.e}%, σ ${p.s}%)`).join('; ')}. Combined with the risk-free asset, which one gives the steepest CAL?`,o:P.map(p=>p.n),a:b,why:P.map((p,i)=>i===b?'':`Sharpe of ${p.n} = (${p.e} − ${rf})/${p.s} = ${sr[i].toFixed(3)} < ${sr[b].toFixed(3)}${i===hi?': it has the highest return, but return alone does not set the slope of the CAL.':'.'}`),exp:`Slopes (Sharpe): ${P.map((p,i)=>`${p.n} = (${p.e} − ${rf})/${p.s} = ${sr[i].toFixed(3)}`).join('; ')}. Highest: ${P[b].n}. Trap: picking the highest return (${P[hi].n}).`}}],
  ['cml',()=>{const sm=R(10,18,.5),t=sm+R(2,10,.5),W=pick([10000,20000,50000]);const wm=t/sm,wf=1-wm;const o=opts3(-wf*W,[W*wm,W*(t-sm)/100],eur,[`That is the total invested in M (own wealth + borrowing), not the amount borrowed.`,`Not the borrowed amount: w_F = 1 − σ_target ÷ σ_M.`]);return{q:`σ<sub>M</sub> = ${sm}%. An investor with €${W.toLocaleString('en-US')} wants σ = ${t}% on the CML and can borrow at the risk-free rate. How much does the investor borrow?`,...o,exp:`w<sub>M</sub> = ${t}/${sm} = ${wm.toFixed(4)} > 1, so w<sub>F</sub> = 1 − ${wm.toFixed(4)} = ${wf.toFixed(4)} < 0. Borrowed = ${W} × ${(-wf).toFixed(4)} = ${eur(-wf*W)}; invested in M = ${eur(W*wm)}.`}}],
  ['cml',()=>{const rf=R(1,5,.25),em=R(8,14,.25),sm=R(12,22,.5),target=R(rf+1,em+3,.25);const sh=(em-rf)/sm,t=(target-rf)/sh,wm=t/sm;const o=opts3(wm,[target/em,t/100],x=>pc(x,2),[`Ignores Rf: w_M = (E(R) − Rf) ÷ (E(R_M) − Rf).`,`That is the portfolio σ (in %), not the weight in M.`]);return{q:`CML: Rf = ${rf}%, E(R<sub>M</sub>) = ${em}%, σ<sub>M</sub> = ${sm}%. An investor wants an expected return of ${target}%. What fraction of wealth goes into M?`,...o,exp:`From Eq. 1: E(R) = Rf + w<sub>M</sub>(E(R<sub>M</sub>) − Rf) → w<sub>M</sub> = (${target} − ${rf})/(${em} − ${rf}) = ${pc(wm)}; σ = ${(wm*sm).toFixed(2)}%.${wm>1?' w<sub>M</sub> > 1: borrowing.':''}`}}],
- ['cml',()=>{const e1=R(10,18,1),s1=R(20,35,1),e2=R(6,11,1),s2=R(10,18,1),rho=R(0,.6,.1),rf=R(1,4,.5);const z1=e1-rf,z2=e2-rf,c=rho*s1*s2;const w1=(z1*s2*s2-z2*c)/(z1*s2*s2+z2*s1*s1-(z1+z2)*c);if(!(w1>0.05&&w1<0.95))return null;const o=opts3(w1,[s2/(s1+s2),(s2*s2-c)/(s1*s1+s2*s2-2*c)],x=>pc(x,1),[`The ρ = −1 zero-risk weight: ignores returns and correlation.`,`That is the GMV weight: it minimises risk but ignores the excess returns.`]);return{q:`Asset 1: E(R) ${e1}%, σ ${s1}%. Asset 2: E(R) ${e2}%, σ ${s2}%. ρ = ${rho.toFixed(1)}, Rf = ${rf}%. The weight of asset 1 in the tangency (max-Sharpe) portfolio is:`,...o,exp:`Excess returns z₁ = ${z1}, z₂ = ${z2}; Cov = ${c.toFixed(1)}. w₁ = [z₁σ₂² − z₂Cov]/[z₁σ₂² + z₂σ₁² − (z₁ + z₂)Cov] = ${pc(w1,1)}. Trap: the GMV weight (ignores returns).`}}]
+ ['cml',()=>{const e1=R(10,18,1),s1=R(20,35,1),e2=R(6,11,1),s2=R(10,18,1),rho=R(0,.6,.1),rf=R(1,4,.5);const z1=e1-rf,z2=e2-rf,c=rho*s1*s2;const w1=(z1*s2*s2-z2*c)/(z1*s2*s2+z2*s1*s1-(z1+z2)*c);if(!(w1>0.05&&w1<0.95))return null;const o=opts3(w1,[s2/(s1+s2),(s2*s2-c)/(s1*s1+s2*s2-2*c)],x=>pc(x,1),[`The ρ = −1 zero-risk weight: ignores returns and correlation.`,`That is the GMV weight: it minimises risk but ignores the excess returns.`]);return{q:`Asset 1: E(R) ${e1}%, σ ${s1}%. Asset 2: E(R) ${e2}%, σ ${s2}%. ρ = ${rho.toFixed(1)}, Rf = ${rf}%. The weight of asset 1 in the tangency (max-Sharpe) portfolio is:`,...o,exp:`Excess returns z₁ = ${z1}, z₂ = ${z2}; Cov = ${c.toFixed(1)}. w₁ = [z₁σ₂² − z₂Cov]/[z₁σ₂² + z₂σ₁² − (z₁ + z₂)Cov] = ${pc(w1,1)}. Trap: the GMV weight (ignores returns).`}}],
+ ['capm',()=>{const cv=R(.0012,.006,.0002),vr=R(.0012,.004,.0002);const b=cv/vr;if(b<.4||b>2.6)return null;const o=opts3(b,[vr/cv,cv/Math.sqrt(vr)],x=>x.toFixed(2),[`Inverted: Var(R<sub>m</sub>) ÷ Cov. Beta is Cov ÷ Var(R<sub>m</sub>).`,`Divides by σ<sub>m</sub> = √${vr.toFixed(4)} instead of by the variance.`]);return{q:`Monthly data: Cov(R<sub>i</sub>, R<sub>m</sub>) = ${cv.toFixed(4)} and Var(R<sub>m</sub>) = ${vr.toFixed(4)}. The estimated beta of the stock is:`,...o,exp:`β = Cov(R<sub>i</sub>, R<sub>m</sub>)/Var(R<sub>m</sub>) = ${cv.toFixed(4)}/${vr.toFixed(4)} = ${b.toFixed(2)}. A market return 1 point higher goes with a fitted stock return about ${b.toFixed(2)} points higher`}}],
+ ['capm',()=>{const rho=R(.4,.95,.05),si=R(18,50,1),sm=R(14,25,1),rf=R(1,5,.5),em=rf+R(4,8,.5);const b=rho*si/sm;if(b<.3||b>2.8)return null;const e=rf+b*(em-rf);const o=opts3(e/100,[(rf+rho*(em-rf))/100,(rf+b*em)/100,(rf+rho*sm/si*(em-rf))/100],x=>pc(x,2),[`Uses the correlation ${rho.toFixed(2)} as if it were beta; β = ρσ<sub>i</sub>/σ<sub>m</sub>.`,`Multiplies β by the market return instead of the market risk premium E(R<sub>m</sub>) − R<sub>f</sub>.`,`Volatility ratio inverted: β = ρσ<sub>i</sub>/σ<sub>m</sub>, not ρσ<sub>m</sub>/σ<sub>i</sub>.`]);return{q:`A stock has σ = ${si}% and a correlation of ${rho.toFixed(2)} with the market. The market has σ = ${sm}% and an expected return of ${em}%; the risk-free rate is ${rf}%. Using the CAPM, the stock's expected return is:`,...o,exp:`β = ρσ<sub>i</sub>/σ<sub>m</sub> = ${rho.toFixed(2)} × ${si}/${sm} = ${b.toFixed(4)}; E(R) = ${rf}% + ${b.toFixed(4)} × (${em}% − ${rf}%) = ${e.toFixed(2)}%`}}],
+ ['capm',()=>{const b=R(.6,1.8,.1),sm=R(12,22,1),si=R(20,45,1);const sys=(b*sm/100)**2,tot=(si/100)**2,ns=tot-sys;if(ns<=.002)return null;const o=opts3(ns,[(si/100-b*sm/100)**2,tot-b*(sm/100)**2],x=>x.toFixed(4),[`Subtracts standard deviations and squares the result; the split works with variances: σ<sub>i</sub>² − β²σ<sub>m</sub>².`,`β was not squared: the systematic variance is β²σ<sub>m</sub>².`]);return{q:`A stock has β = ${b.toFixed(1)} and σ = ${si}%; the market's σ is ${sm}%. The stock's nonsystematic (firm-specific) variance is:`,...o,exp:`Total variance σ<sub>i</sub>² = ${(si/100).toFixed(2)}² = ${tot.toFixed(4)}; systematic β²σ<sub>m</sub>² = ${b.toFixed(1)}² × ${(sm/100).toFixed(2)}² = ${sys.toFixed(4)}; nonsystematic = ${tot.toFixed(4)} − ${sys.toFixed(4)} = ${ns.toFixed(4)}`}}],
+ ['capm',()=>{const b=R(.6,1.6,.1),sm=R(12,22,1),si=R(18,45,1);const rho=b*sm/si,r2=rho*rho;if(r2>.95||r2<.08)return null;const o=opts3(r2,[rho,(sm/si)**2],x=>pc(x,1),[`That is ρ = βσ<sub>m</sub>/σ<sub>i</sub>, not its square; R² = ρ².`,`β² is missing: the systematic variance is β²σ<sub>m</sub>², so R² = β²σ<sub>m</sub>²/σ<sub>i</sub>².`]);return{q:`A stock has β = ${b.toFixed(1)} and σ = ${si}%; the market's σ is ${sm}%. What share of the stock's total variance is systematic (the R² of the market model)?`,...o,exp:`Systematic share = β²σ<sub>m</sub>²/σ<sub>i</sub>² = (${b.toFixed(1)} × ${sm}/${si})² = ${pc(r2,1)}; this equals R² = ρ², with ρ = ${rho.toFixed(3)}`}}],
+ ['capm',()=>{const b=R(.6,1.8,.1),sm=R(12,22,1),se=R(8,30,1);const v=(b*sm)**2+se*se,s=Math.sqrt(v);const o=opts3(s,[b*sm,b*sm+se],x=>x.toFixed(2)+'%',[`Only the systematic part βσ<sub>m</sub>; the firm-specific variance is missing.`,`Adds standard deviations; variances add, not σ's: σ = √(β²σ<sub>m</sub>² + σ<sub>e</sub>²).`]);return{q:`β = ${b.toFixed(1)}, market σ = ${sm}%, firm-specific (residual) σ<sub>e</sub> = ${se}%. The stock's total standard deviation is:`,...o,exp:`σ² = β²σ<sub>m</sub>² + σ<sub>e</sub>² = (${b.toFixed(1)} × ${sm})² + ${se}² = ${((b*sm)**2).toFixed(1)} + ${se*se} = ${v.toFixed(1)} (%²); σ = √${v.toFixed(1)} = ${s.toFixed(2)}%`}}],
+ ['capm',()=>{const w1=R(.2,.5,.05),w2=R(.2,.5,.05),w3=+(1-w1-w2).toFixed(2);if(w3<.1)return null;const b=[R(.5,1.8,.1),R(.5,1.8,.1),R(.5,1.8,.1)];const bp=w1*b[0]+w2*b[1]+w3*b[2],avg=(b[0]+b[1]+b[2])/3,rev=w1*b[2]+w2*b[1]+w3*b[0];const o=opts3(bp,[avg,rev],x=>x.toFixed(3),[`Simple average of the betas: it ignores the weights.`,`Weights paired with the wrong stocks (X's weight applied to Z's beta).`]);return{q:`A portfolio holds ${pc(w1,0)} in X (β ${b[0].toFixed(1)}), ${pc(w2,0)} in Y (β ${b[1].toFixed(1)}) and ${pc(w3,0)} in Z (β ${b[2].toFixed(1)}). The portfolio beta is:`,...o,exp:`β<sub>p</sub> = Σw<sub>i</sub>β<sub>i</sub> = ${w1} × ${b[0].toFixed(1)} + ${w2} × ${b[1].toFixed(1)} + ${w3} × ${b[2].toFixed(1)} = ${bp.toFixed(3)}`}}],
+ ['capm',()=>{const rf=R(2,5,.5),M=['A','B','C'].map(n=>({n,r:R(rf+2,rf+10,.5),s:R(12,28,1),b:R(.6,1.6,.1)}));const sh=M.map(m=>(m.r-rf)/m.s),tr=M.map(m=>(m.r-rf)/m.b);const bs=sh.indexOf(Math.max(...sh)),bt=tr.indexOf(Math.max(...tr));if(bs===bt||new Set(sh.map(x=>x.toFixed(3))).size<3)return null;return{q:`Risk-free rate ${rf}%. ${M.map(m=>`Manager ${m.n}: return ${m.r}%, σ ${m.s}%, β ${m.b.toFixed(1)}`).join(' · ')}. Who is the best manager by the <b>Sharpe ratio</b>?`,o:M.map(m=>'Manager '+m.n),a:bs,why:M.map((m,i)=>i===bs?'':`Sharpe of ${m.n} = (${m.r} − ${rf})/${m.s} = ${sh[i].toFixed(3)} < ${sh[bs].toFixed(3)}${i===bt?`: ${m.n} wins on Treynor, but Sharpe divides by total risk σ, not β.`:'.'}`),exp:`Sharpe = (R<sub>p</sub> − R<sub>f</sub>)/σ<sub>p</sub>: ${M.map((m,i)=>`${m.n} = ${sh[i].toFixed(3)}`).join(', ')}. Highest: ${M[bs].n}. Trap: ranking by Treynor (${M[bt].n}), which divides by β`}}],
+ ['capm',()=>{const rf=R(2,5,.5),M=['A','B','C'].map(n=>({n,r:R(rf+2,rf+10,.5),s:R(12,28,1),b:R(.6,1.6,.1)}));const sh=M.map(m=>(m.r-rf)/m.s),tr=M.map(m=>(m.r-rf)/m.b);const bs=sh.indexOf(Math.max(...sh)),bt=tr.indexOf(Math.max(...tr));if(bs===bt||new Set(tr.map(x=>x.toFixed(2))).size<3)return null;return{q:`Risk-free rate ${rf}%. ${M.map(m=>`Manager ${m.n}: return ${m.r}%, σ ${m.s}%, β ${m.b.toFixed(1)}`).join(' · ')}. Who is the best manager by the <b>Treynor ratio</b>?`,o:M.map(m=>'Manager '+m.n),a:bt,why:M.map((m,i)=>i===bt?'':`Treynor of ${m.n} = (${m.r} − ${rf})/${m.b.toFixed(1)} = ${tr[i].toFixed(2)} < ${tr[bt].toFixed(2)}${i===bs?`: ${m.n} wins on Sharpe, but Treynor divides by β (systematic risk), not σ.`:'.'}`),exp:`Treynor = (R<sub>p</sub> − R<sub>f</sub>)/β<sub>p</sub>: ${M.map((m,i)=>`${m.n} = ${tr[i].toFixed(2)}`).join(', ')}. Highest: ${M[bt].n}. Trap: ranking by Sharpe (${M[bs].n}), which divides by σ`}}],
+ ['capm',()=>{const rf=R(1,5,.5),r=R(rf+2,rf+12,.5),b=R(.5,1.8,.1),s=R(10,30,1);const t=(r-rf)/b;const o=opts3(t,[r/b,(r-rf)/s],x=>x.toFixed(2),[`R<sub>f</sub> was not subtracted: Treynor uses the excess return.`,`Divides by σ: that is the Sharpe ratio (total risk), not Treynor (β).`]);return{q:`A portfolio returned ${r}% with σ = ${s}% and β = ${b.toFixed(1)}; R<sub>f</sub> = ${rf}%. Its Treynor ratio (in % per unit of beta) is:`,...o,exp:`T = (R<sub>p</sub> − R<sub>f</sub>)/β<sub>p</sub> = (${r} − ${rf})/${b.toFixed(1)} = ${t.toFixed(2)}`}}],
+ ['capm',()=>{const rf=R(1,5,.5),rm=rf+R(3,8,.5),b=R(.5,1.8,.1),r=R(rf+1,rf+14,.5);const req=rf+b*(rm-rf),al=r-req;if(Math.abs(al)<.3)return null;const o=opts3(al/100,[(r-rm)/100,(r-rf-b*rm)/100],x=>pc(x,2),[`Compares with the market return only: it ignores β and R<sub>f</sub>.`,`Uses β × R<sub>m</sub> instead of β × (R<sub>m</sub> − R<sub>f</sub>) in the required return.`]);return{q:`A portfolio earned ${r}% with β = ${b.toFixed(1)}. R<sub>f</sub> = ${rf}% and the market returned ${rm}%. Jensen's alpha is:`,...o,exp:`Required (CAPM) return = ${rf}% + ${b.toFixed(1)} × (${rm}% − ${rf}%) = ${req.toFixed(2)}%; α = ${r}% − ${req.toFixed(2)}% = ${al.toFixed(2)}%. ${al>0?'Positive: it beat its risk-adjusted benchmark':'Negative: it fell short of its risk-adjusted benchmark'}`}}],
+ ['capm',()=>{const rf=R(1,5,.5),r=R(rf+2,rf+12,.5),sp=R(10,30,1),sm=R(12,22,1);if(sp===sm)return null;const m2=(r-rf)*sm/sp+rf;const o=opts3(m2/100,[((r-rf)*sm/sp)/100,((r-rf)*sp/sm+rf)/100],x=>pc(x,2),[`R<sub>f</sub> was not added back: that is only the rescaled excess return.`,`Volatility ratio inverted: multiply the excess return by σ<sub>m</sub>/σ<sub>p</sub>.`]);return{q:`A portfolio returned ${r}% with σ = ${sp}%. The market's σ is ${sm}% and R<sub>f</sub> = ${rf}%. Its M² (risk-adjusted return at market volatility) is:`,...o,exp:`M² = (R<sub>p</sub> − R<sub>f</sub>)σ<sub>m</sub>/σ<sub>p</sub> + R<sub>f</sub> = (${r} − ${rf}) × ${sm}/${sp} + ${rf} = ${m2.toFixed(2)}%. Same as SR × σ<sub>m</sub> + R<sub>f</sub> with SR = ${((r-rf)/sp).toFixed(4)}`}}],
+ ['capm',()=>{const rf=R(1,5,.5),rm=rf+R(4,8,.5),b=R(.5,1.8,.1);const req=rf+b*(rm-rf),f=+(req+pick([-1,1])*R(1.5,4,.5)).toFixed(2);const ans=f>req?'undervalued':'overvalued';const arr=['undervalued','fairly valued','overvalued'];return{q:`An analyst forecasts a ${f}% return for a stock with β = ${b.toFixed(1)}. R<sub>f</sub> = ${rf}% and the expected market return is ${rm}%. Relative to the SML the stock is:`,o:arr,a:arr.indexOf(ans),why:arr.map(x=>x===ans?'':x==='fairly valued'?`Fairly valued needs the forecast on the SML (${req.toFixed(2)}%); here it is ${Math.abs(f-req).toFixed(2)} points ${f>req?'above':'below'}.`:x==='overvalued'?`Overvalued means below the SML, but ${f}% > ${req.toFixed(2)}%.`:`Undervalued means above the SML, but ${f}% < ${req.toFixed(2)}%.`),exp:`CAPM required return = ${rf}% + ${b.toFixed(1)} × (${rm}% − ${rf}%) = ${req.toFixed(2)}%; forecast ${f}% → α = ${(f-req).toFixed(2)}%. ${f>req?'Above the SML (positive alpha): undervalued, buy':'Below the SML (negative alpha): overvalued, avoid or short'}`}}],
+ ['capm',()=>{const p0=R(20,120,1),d=R(.5,4,.1),up=Math.random()<.5,ch=up?R(d+.5,d+6,.5):R(-6,-.5,.5);const p1=+(p0-d+ch).toFixed(2);const tr=(p1-p0+d)/p0;const o=opts3(tr,[(p1-p0)/p0,(p1-p0+d)/p1],x=>pc(x,2),[`That is the price return: the €${d.toFixed(2)} dividend is missing.`,`Divides by the ending price; the base of a return is the starting price P<sub>t−1</sub>.`]);return{q:`A share closes at €${p0} the day before it goes ex-dividend. It pays a €${d.toFixed(2)} dividend and closes the period at €${p1.toFixed(2)}. Its total return over the period is:`,...o,exp:`Total return = (P<sub>t</sub> − P<sub>t−1</sub> + D<sub>t</sub>)/P<sub>t−1</sub> = (${p1.toFixed(2)} − ${p0} + ${d.toFixed(2)})/${p0} = ${pc(tr,2)}. The price return would be ${pc((p1-p0)/p0,2)}: a return is not a price change`}}]
 ];
 const GFX=['Price from EV multiple','Price from EV multiple','Price from P/E','Mean vs median multiple','Enterprise value','EV/EBITDA',
  'Adjusted NAV per share','Adjusted NAV per share',
@@ -1461,7 +1764,8 @@ const GFX=['Price from EV multiple','Price from EV multiple','Price from P/E','M
  'CAPM','One-period DDM','Multi-year DDM','Multi-year DDM','Gordon growth','Sustainable growth','No-growth value','Gordon growth','Terminal value (multistage)','Terminal value (multistage)','Implied required return',
  'Portfolio expected return','Two-asset σ','ρ = −1','ρ = +1','Correlation','Sample variance','Annual → daily','Sharpe ratio','Equal-weight N assets','Diversification ratio',
  'Share capital and premium','Flexible dividend: three options','Two-asset variance','Stock dividend: wealth unchanged',
- 'CML equation','Weight in M','Amounts per asset','Slope of the CAL','Borrowing (w_M > 1)','Weight in M','Tangency weights (two assets)'];
+ 'CML equation','Weight in M','Amounts per asset','Slope of the CAL','Borrowing (w_M > 1)','Weight in M','Tangency weights (two assets)',
+ "Beta (covariance)","CAPM with β from ρ","Total risk decomposition","R² of the market model","Total risk decomposition","Portfolio beta","Sharpe ratio","Treynor ratio","Treynor ratio","Jensen's alpha","M²","SML valuation","Price vs total return"];
 if(GFX.length!==GEN.length)console.warn('GFX/GEN length mismatch',GFX.length,GEN.length);
 GEN.forEach((g,i)=>g[2]=GFX[i]||'');
 function topicAcc(t){const A=LS.get('log',[]).filter(x=>x.t===t);return (A.filter(x=>x.ok).length+1)/(A.length+2)}
@@ -1471,7 +1775,7 @@ function genQ(topic,type){for(let k=0;k<50;k++){let pool=[];if(type!=='th')pool=
 /* ---------- test engine ---------- */
 let T=null,tInt=null;
 $('#bGo').onclick=startTest;
-function startTest(){const top=$('#cTop').value,type=$('#cType').value,n=Math.max(3,Math.min(60,+$('#cN').value||15)),mins=+$('#cT').value,mode=$('#cMode').value;
+function startTest(){const top=$('#cTop').value,type=$('#cType').value,n=Math.max(3,Math.min(60,+$('#cN').value||15)),mins=+$('#cMin').value,mode=$('#cMode').value;
   let qs=[];if(top==='wrong'){const W=LS.get('wrong',[]);qs=shuffle(W).slice(0,n);if(!qs.length){$('#tBox').innerHTML='<div class="block"><p>No wrong answers saved yet. Take a test first.</p></div>';return}}
   else{const seen=new Set();let guard=0;const ad=$('#cAd').value==='ad';while(qs.length<n&&guard++<n*20){const q=ad?adaptiveQ(top,type):genQ(top,type);if(!q)break;if(seen.has(q.q))continue;seen.add(q.q);qs.push(q)}}
   T={qs,ans:Array(qs.length).fill(null),mode,start:Date.now(),limit:mins*qs.length*60,done:false};
@@ -1487,6 +1791,44 @@ function finish(){if(!T||T.done)return;T.done=true;clearInterval(tInt);const car
   T.qs.forEach((q,i)=>{const a=T.ans[i];const right=a===q.a;if(right)ok++;if(T.mode==='end'){reveal(cards[i],q,a==null?-9:a);record(q,right)}else if(a===null){reveal(cards[i],q,-9);record(q,false)}});
   const pct=ok/T.qs.length;const tests=LS.get('tests',[]);tests.push({d:Date.now(),n:T.qs.length,ok,top:$('#cTop').value});LS.set('tests',tests.slice(-100));renderTape();
   $('#tEnd').innerHTML=`<div class="block ${pct>=.7?'good':pct>=.5?'key':'warn'}"><h3>${ok} / ${T.qs.length} correct · ${Math.round(pct*100)}%</h3><p>Equivalent mark: <b>${(pct*10).toFixed(1)} / 10</b>. Wrong answers are saved under "My wrong answers".</p><button class="btn pri" type="button" id="bAgain">New test</button></div>`;$('#bAgain').onclick=startTest;head();$('#tEnd').scrollIntoView({behavior:'smooth'})}
+
+/* ---------- T7.3: SML hero, beta figure, performance and beta labs ---------- */
+(function smlHero(){const W=380,H=240,m={l:40,r:12,t:16,b:32},rf=3,mrp=6;const A=axes(W,H,m,[0,2],[0,18],[0,.5,1,1.5,2],[0,5,10,15],'β','E(R) %',v=>v,v=>v);let s=A.s;
+  s+=`<path d="M${A.X(0)} ${A.Y(rf)} L${A.X(2)} ${A.Y(rf+2*mrp)}" stroke="var(--gold)" stroke-width="2.2" fill="none"/><text x="${A.X(1.82)}" y="${A.Y(rf+1.82*mrp)-12}" text-anchor="middle" style="fill:var(--gold);font-weight:700">SML</text>`;
+  s+=`<line x1="${A.X(1)}" y1="${A.Y(rf+mrp)}" x2="${A.X(1)}" y2="${A.Y(0)}" stroke="var(--dim)" stroke-dasharray="3 3"/><circle cx="${A.X(1)}" cy="${A.Y(rf+mrp)}" r="5" fill="var(--gold)"/><text x="${A.X(1)+8}" y="${A.Y(rf+mrp)+15}" class="ink">M (β = 1)</text>`;
+  s+=`<circle cx="${A.X(0)}" cy="${A.Y(rf)}" r="4" fill="var(--gold)"/><text x="${A.X(0)+7}" y="${A.Y(rf)+15}">R<tspan font-size="8">f</tspan></text>`;
+  [[.6,9.5,'A'],[1.4,15,'C']].forEach(([b,e,n])=>s+=`<line x1="${A.X(b)}" y1="${A.Y(e)}" x2="${A.X(b)}" y2="${A.Y(rf+b*mrp)}" stroke="var(--bull)" stroke-dasharray="2 2"/><circle cx="${A.X(b)}" cy="${A.Y(e)}" r="5" fill="var(--bull)"/><text x="${A.X(b)-8}" y="${A.Y(e)+4}" text-anchor="end" style="fill:var(--bull)">${n} · α &gt; 0</text>`);
+  s+=`<line x1="${A.X(1.6)}" y1="${A.Y(8.5)}" x2="${A.X(1.6)}" y2="${A.Y(rf+1.6*mrp)}" stroke="var(--bear)" stroke-dasharray="2 2"/><circle cx="${A.X(1.6)}" cy="${A.Y(8.5)}" r="5" fill="var(--bear)"/><text x="${A.X(1.6)+8}" y="${A.Y(8.5)+4}" style="fill:var(--bear)">B · α &lt; 0</text>`;
+  s+=`<text x="${A.X(.08)}" y="${A.Y(16.6)}" style="fill:var(--bull)">above = undervalued</text><text x="${A.X(1.98)}" y="${A.Y(1.6)}" text-anchor="end" style="fill:var(--bear)">below = overvalued</text>`;
+  $('#smlHero').innerHTML=s})();
+(function betaFig(){const W=640,H=400,m={l:50,r:16,t:24,b:36},b=1.3,a=.4;let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,g=()=>{let u=0;for(let k=0;k<6;k++)u+=rnd();return u-3};
+  const A=axes(W,H,m,[-10,10],[-16,16],[-10,-5,0,5,10],[-15,-10,-5,0,5,10,15],'R<tspan font-size="8">m</tspan> · market return %','R<tspan font-size="8">i</tspan> · stock return %',v=>v,v=>v);let s=A.s;
+  const pts=[];for(let i=0;i<80;i++){const x=g()*3.3,y=a+b*x+g()*2.4;if(Math.abs(x)<9.6&&Math.abs(y)<15.5)pts.push([x,y])}
+  s+=pts.map(p=>`<circle cx="${A.X(p[0]).toFixed(1)}" cy="${A.Y(p[1]).toFixed(1)}" r="3.3" fill="var(--blue)" opacity=".7"/>`).join('');
+  s+=`<path d="M${A.X(-10)} ${A.Y(a-b*10)} L${A.X(10)} ${A.Y(a+b*10)}" stroke="var(--gold)" stroke-width="2.4"/>`;
+  const x1=3,x2=7,y1=a+b*x1,y2=a+b*x2;
+  s+=`<path d="M${A.X(x1)} ${A.Y(y1)} L${A.X(x2)} ${A.Y(y1)} L${A.X(x2)} ${A.Y(y2)}" fill="none" stroke="var(--hi)" stroke-width="1.4"/><text x="${(A.X(x1)+A.X(x2))/2}" y="${A.Y(y1)+17}" text-anchor="middle" class="ink">ΔR<tspan font-size="8">m</tspan> = 4</text><text x="${A.X(x2)+7}" y="${(A.Y(y1)+A.Y(y2))/2+4}" class="ink">ΔR<tspan font-size="8">i</tspan> = 5.2</text>`;
+  s+=`<text x="${A.X(-9.4)}" y="${A.Y(13.2)}" style="fill:var(--gold);font-weight:700;font-size:14px">slope = β = 5.2 / 4 = 1.3</text><text x="${A.X(-9.4)}" y="${A.Y(13.2)+18}" class="lbl">fitted line (SCL): R<tspan font-size="7">i</tspan> = a + β R<tspan font-size="7">m</tspan> + e</text>`;
+  const rp=pts.filter(p=>p[0]>-6&&p[0]<-1.5).sort((p,q)=>Math.abs(q[1]-a-b*q[0])-Math.abs(p[1]-a-b*p[0]))[0];
+  if(rp)s+=`<line x1="${A.X(rp[0])}" y1="${A.Y(rp[1])}" x2="${A.X(rp[0])}" y2="${A.Y(a+b*rp[0])}" stroke="var(--bear)" stroke-width="1.8"/><text x="${A.X(rp[0])+8}" y="${A.Y(rp[1])+16}" style="fill:var(--bear)">e = firm-specific (residual)</text>`;
+  $('#betaSvg').innerHTML=s})();
+function perfLab(){const rf=+$('#pfRf').value,rm=+$('#pfRm').value,sm=+$('#pfSm').value;const P=[0,1,2].map(i=>({n:'ABC'[i],r:+$('#pfR'+i).value,s:+$('#pfS'+i).value,b:+$('#pfB'+i).value}));
+  P.forEach(p=>{p.sh=p.s>0&&p.r>rf?(p.r-rf)/p.s:NaN;p.tr=p.b>0&&p.r>rf?(p.r-rf)/p.b:NaN;p.m2=p.s>0?(p.r-rf)*sm/p.s+rf:NaN;p.ma=p.m2-rm;p.al=p.r-(rf+p.b*(rm-rf))});
+  const best=k=>{const v=P.map(p=>p[k]),ok=v.filter(x=>isFinite(x));if(!ok.length)return v.map(()=>false);const mx=Math.max(...ok);return v.map(x=>isFinite(x)&&Math.abs(x-mx)<1e-9)};
+  const rows=[['Sharpe (R − R<sub>f</sub>)/σ','sh',x=>x.toFixed(3)],['Treynor (R − R<sub>f</sub>)/β','tr',x=>x.toFixed(2)],['M² (return at σ<sub>m</sub>)','m2',x=>x.toFixed(2)+'%'],['M²<sub>alt</sub> = M² − R<sub>m</sub>','ma',x=>(x>=0?'+':'')+x.toFixed(2)+'%'],["Jensen's α",'al',x=>(x>=0?'+':'')+x.toFixed(2)+'%']];
+  $('#pfOut').innerHTML=`<table><thead><tr><th>Measure</th>${P.map(p=>`<th>${p.n}</th>`).join('')}<th>Best</th></tr></thead><tbody>${rows.map(([lab,k,f])=>{const B=best(k);return `<tr><td>${lab}</td>${P.map((p,i)=>`<td${B[i]?' style="color:var(--bull);font-weight:700"':''}>${isFinite(p[k])?f(p[k]):'—'}</td>`).join('')}<td>${P.filter((p,i)=>B[i]).map(p=>p.n).join(' = ')||'—'}</td></tr>`}).join('')}</tbody></table>`;
+  const warn=[];P.forEach(p=>{if(p.r<=rf)warn.push(`${p.n}: excess return ≤ 0, so its Sharpe and Treynor ratios are not meaningful.`);else if(p.b<=0)warn.push(`${p.n}: β ≤ 0, so its Treynor ratio is not meaningful.`)});
+  const bs=P[best('sh').indexOf(true)],bt=P[best('tr').indexOf(true)];
+  $('#pfMsg').innerHTML=(warn.length?`<div class="warn">${warn.join('<br>')}</div>`:'')+(bs&&bt&&bs!==bt?`<div class="key">Sharpe picks <b>${bs.n}</b> (total risk) but Treynor picks <b>${bt.n}</b> (systematic risk): the rankings differ when the portfolios carry different amounts of diversifiable risk.</div>`:'')}
+['#pfRf','#pfRm','#pfSm','#pfR0','#pfS0','#pfB0','#pfR1','#pfS1','#pfB1','#pfR2','#pfS2','#pfB2'].forEach(s=>$(s).oninput=perfLab);perfLab();
+function betaLab(){const si=+$('#bS').value,rho=+$('#bR').value,sm=+$('#bM').value,em=+$('#bE').value,rf=+$('#bF').value;$('#bSv').textContent=si+'%';$('#bRv').textContent=rho.toFixed(2);$('#bMv').textContent=sm+'%';
+  const b=rho*si/sm,e=rf+b*(em-rf),tot=(si/100)**2,sys=(b*sm/100)**2,ns=tot-sys,r2=rho*rho;
+  const k=(l,v,h)=>`<div class="kpi${h?' hi':''}"><small>${l}</small><b>${v}</b></div>`;
+  $('#bOut').innerHTML=k('β = ρσ<sub>i</sub>/σ<sub>m</sub>',b.toFixed(3),1)+k('CAPM E(R)',e.toFixed(2)+'%',1)+k('Total variance σ<sub>i</sub>²',tot.toFixed(4))+k('Systematic β²σ<sub>m</sub>²',sys.toFixed(4))+k('Nonsystematic σ<sub>e</sub>²',ns.toFixed(4))+k('R² = ρ²',pc(r2,1));
+  const x0=10,w=540,ws=w*Math.min(1,Math.max(0,r2));
+  $('#bSvg').innerHTML=`<rect x="${x0}" y="8" width="${ws}" height="26" fill="var(--gold)"/><rect x="${x0+ws}" y="8" width="${w-ws}" height="26" fill="var(--blue)" opacity=".5"/><text x="${x0}" y="54" class="ink">systematic ${pc(r2,1)} · priced</text><text x="${x0+w}" y="54" text-anchor="end">nonsystematic ${pc(1-r2,1)} · diversifiable, not paid</text>`;
+  $('#bMsg').innerHTML=b<0?'<div class="key">Negative beta: the stock moves against the market and hedges portfolio risk; the CAPM gives it a required return below R<sub>f</sub>.</div>':''}
+['#bS','#bR','#bM','#bE','#bF'].forEach(s=>$(s).oninput=betaLab);betaLab();
 
 /* ---------- exam mode: answer + justification ---------- */
 const EXAM_DAY=new Date(2026,11,18),MINJ=20;
@@ -1779,13 +2121,27 @@ const FORM=[
  ['Amounts per asset','\\text{€ in } i = W\\times w_M\\times w_{i,M},\\quad \\text{€ in } R_f = W(1-w_M)','T7 P2 · slide 12'],
  ['Borrowing (w_M > 1)','s_{np} > s_M \\Rightarrow w_M > 1,\\ w_F < 0','T7 P2 · slide 18 (borrow at the RFR)'],
  ['Tangency weights (two assets)','w_1 = \\frac{z_1\\sigma_2^2 - z_2\\sigma_{12}}{z_1\\sigma_2^2 + z_2\\sigma_1^2 - (z_1+z_2)\\sigma_{12}},\\ z_i = E(R_i)-R_f','T7 P2 · derived (slide 11 gives 28.6%)'],
- ['N stocks, equal weights','\\sigma_P^2 = \\frac{1}{N}\\sigma^2 + \\frac{N-1}{N}\\rho\\sigma^2 \\to \\rho\\sigma^2','T7 P2 · slides 27–28']
+ ['N stocks, equal weights','\\sigma_P^2 = \\frac{1}{N}\\sigma^2 + \\frac{N-1}{N}\\rho\\sigma^2 \\to \\rho\\sigma^2','T7 P2 · slides 27–28'],
+ ['Beta (covariance)','\\beta_i = \\frac{Cov(R_i,R_m)}{Var(R_m)} = \\frac{\\rho_{i,m}\\,\\sigma_i}{\\sigma_m}','T7 P3 · slides 19, 44–46'],
+ ['CAPM with β from ρ','E(R_i) = R_f + \\frac{\\rho_{i,m}\\sigma_i}{\\sigma_m}\\,[E(R_M)-R_f]','T7 P3 · slides 25, 37, 63'],
+ ['Market model (raw returns)','R_{i,t} = a_i + \\beta_i R_{M,t} + \\varepsilon_{i,t}','T7 P3 · slides 30–31 (statistical model)'],
+ ['Excess-return regression','R_{i,t}-R_{f,t} = \\alpha_i + \\beta_i(R_{M,t}-R_{f,t}) + \\varepsilon_{i,t}','T7 P3 · slide 31 (α = Jensen\'s alpha)'],
+ ['Price vs total return','R^{P}_t = \\frac{P_t-P_{t-1}}{P_{t-1}},\\quad R^{TR}_t = \\frac{P_t-P_{t-1}+D_t}{P_{t-1}}','T7 P3 · slides 39–40 (use total returns for β)'],
+ ['Total risk decomposition','\\sigma_i^2 = \\beta_i^2\\sigma_m^2 + \\sigma_e^2','T7 P3 · slides 58–59 (systematic + nonsystematic)'],
+ ['R² of the market model','R^2 = \\rho_{i,m}^2 = \\frac{\\beta_i^2\\sigma_m^2}{\\sigma_i^2}','T7 P3 · slides 73–74'],
+ ['Portfolio beta','\\beta_p = \\sum_{i=1}^{N} w_i\\beta_i','T7 P3 · slide 94'],
+ ['Treynor ratio','T_p = \\frac{R_p-R_f}{\\beta_p}','T7 P3 · slide 81'],
+ ['M²','M^2 = (R_p-R_f)\\frac{\\sigma_m}{\\sigma_p} + R_f = SR_p\\,\\sigma_m + R_f','T7 P3 · slides 82–84 (optional)'],
+ ['M² alternative','M^2_{alt} = M^2 - R_m','T7 P3 · slides 85–86 (optional)'],
+ ["Jensen's alpha",'\\alpha_p = R_p - [R_f + \\beta_p(R_m-R_f)]','T7 P3 · slides 87, 89'],
+ ['SML valuation','E(R)_{forecast} > R_f + \\beta[E(R_M)-R_f] \\Rightarrow \\alpha > 0 \\Rightarrow \\text{undervalued}','T7 P3 · slides 67–69, 90'],
+ ['Weights with heterogeneous beliefs','w_i \\propto \\frac{\\alpha_i}{\\sigma_{e_i}^2},\\quad \\sigma_{e_i}^2 = \\sigma_i^2 - \\beta_i^2\\sigma_m^2','T7 P3 · slides 99–102']
 ];
-function renderForm(q){q=(q||'').toLowerCase();const grp=f=>f[2].startsWith('T7 P2')?'Topic 7 · Part 2':f[2].startsWith('T7')?'Topic 7 · Part 1':f[2].startsWith('T6 P2')?'Topic 6 · Part 2':'Topic 6 · Part 1';let last='';$('#fList').innerHTML=FORM.filter(f=>!q||(f[0]+f[2]).toLowerCase().includes(q)).map(f=>{const g=grp(f),h=g!==last?`<div class="fgroup">${g.toUpperCase()}</div>`:'';last=g;return h+`<div class="fitem"><span class="nm">${f[0]}</span><span class="tx" data-tex="${f[1].replace(/"/g,'&quot;')}"></span><span class="s">${f[2]}</span></div>`}).join('');tex($('#fList'))}
+function renderForm(q){q=(q||'').toLowerCase();const grp=f=>f[2].startsWith('T7 P3')?'Topic 7 · Part 3':f[2].startsWith('T7 P2')?'Topic 7 · Part 2':f[2].startsWith('T7')?'Topic 7 · Part 1':f[2].startsWith('T6 P2')?'Topic 6 · Part 2':'Topic 6 · Part 1';let last='';$('#fList').innerHTML=FORM.filter(f=>!q||(f[0]+f[2]).toLowerCase().includes(q)).map(f=>{const g=grp(f),h=g!==last?`<div class="fgroup">${g.toUpperCase()}</div>`:'';last=g;return h+`<div class="fitem"><span class="nm">${f[0]}</span><span class="tx" data-tex="${f[1].replace(/"/g,'&quot;')}"></span><span class="s">${f[2]}</span></div>`}).join('');tex($('#fList'))}
 $('#fQ').oninput=e=>renderForm(e.target.value);renderForm();
 
 /* ---------- glossary ---------- */
-const GL=[['Capital Allocation Line (CAL)','Straight line of portfolios mixing the risk-free asset with one risky portfolio B; slope = Sharpe ratio of B.'],['Capital Market Line (CML)','The CAL of the tangency (market) portfolio M: the efficient set when a risk-free asset exists.'],['Tangency portfolio (point M)','Unique point where CAL_M is tangent to the Markowitz efficient frontier: maximum Sharpe ratio (highest excess return per unit of risk). Lowest risk for its return using only risky assets; w_M = 1, w_RFR = 0; boundary between the lending (left) and borrowing (right) segments.'],['Two-fund separation theorem','All investors hold a combination of the risk-free asset and the same optimal risky portfolio; preferences only set the mix.'],['Lender (CML)','Investor with part of wealth in the risk-free asset (between Rf and M).'],['Borrower (CML)','Investor who borrows at Rf to invest more than their wealth in M (beyond M, w_M > 1).'],['Market portfolio','All tradable, investable assets; in practice proxied by an index such as the S&P 500.'],['Risk-neutral investor','Cares only about expected return, not risk.'],['Intrinsic value','Theoretically correct (fair) value of an asset based on its fundamentals.'],['Stakeholder','Any entity with a vested interest in an organization and affected by its performance.'],['Shareholder','Owner of at least one share of the company.'],['Trading comps','Relative valuation using multiples of similar listed companies.'],['Enterprise value (EV)','Approximate value of the operating business: equity + debt − cash.'],['Equity value','Value of all shares together (market capitalization).'],['EBITDA','Earnings before interest, taxes, depreciation and amortization. Not a cash flow.'],['LTM','Last twelve months: historical financial figures.'],['Forward multiple','Multiple based on analysts\' forecast figures (e.g. forward P/E with next year\'s EPS).'],['Diluted shares','Shares outstanding including the effect of options and convertibles.'],['Outlier','An extreme multiple that distorts the mean.'],['Book (carrying) value','Value at which an item is recorded on the balance sheet.'],['Adjusted NAV','Assets at estimated current value minus liabilities.'],['Cost model (IAS 16.30)','PP&E at cost less accumulated depreciation and impairment.'],['Revaluation model (IAS 16.31)','PP&E at fair value at revaluation less later depreciation and impairment.'],['Payout ratio','Dividends ÷ net income (DPS ÷ EPS).'],['Retention rate (b)','1 − payout ratio.'],['Declaration date','Date the company announces or approves the dividend.'],['Ex-dividend date','From this date new buyers do not receive the upcoming dividend.'],['Record date','Date the company identifies shareholders entitled to the dividend.'],['Payment date','Date the cash is paid.'],['Special dividend','Extra, non-recurring cash dividend.'],['Stock dividend','Distribution of additional shares instead of cash.'],['Scrip / flexible dividend','Shareholders choose cash or shares (and, in Spain, can sell rights).'],['Free allocation right','Derecho de asignación gratuita: one per share; a fixed number gives one new share.'],['Share premium','Amount paid above nominal value when shares are issued.'],['Capital reduction','Cash returned by lowering the nominal value of shares.'],['Share repurchase (buyback)','Company buys back its own shares.'],['DDM','Dividend discount model: PV of expected dividends.'],['Cost of equity (kₑ)','Required return of shareholders; often from CAPM.'],['Beta (β)','Sensitivity of a stock\'s return to market returns (systematic risk).'],['Equity risk premium','rₘ − r_f.'],['Gordon growth model','Constant-growth perpetuity DDM: D₁/(k − g).'],['Multistage DDM','DDM with different growth rates for different periods.'],['Terminal value','Value at the start of the constant-growth stage.'],['Portfolio weight','Share of total invested wealth in one asset; weights sum to 1.'],['Variance','Expected squared deviation from the mean; measures dispersion.'],['Standard deviation','Square root of variance; same units as returns.'],['Covariance','Degree to which two returns move together.'],['Correlation (ρ)','Covariance scaled to [−1, +1].'],['Opportunity (feasible) set','All risk–return combinations attainable from the assets.'],['Minimum-variance frontier','Lowest variance for each level of expected return.'],['Global minimum-variance portfolio','Lowest-risk portfolio on the MVF.'],['Efficient frontier','Part of the MVF above the GMV portfolio.'],['Systematic risk','Market-wide risk that cannot be diversified away.'],['Unsystematic risk','Firm-specific (idiosyncratic) risk, reduced by diversification.'],['Diversification ratio','Weighted average σ ÷ portfolio σ.'],['Sharpe ratio','Excess return per unit of risk.'],['CAL','Capital allocation line: combinations of the risk-free asset and a risky portfolio.'],['VaR','Value at Risk: loss threshold at a confidence level (CFA Level II).']];
+const GL=[['Capital Allocation Line (CAL)','Straight line of portfolios mixing the risk-free asset with one risky portfolio B; slope = Sharpe ratio of B.'],['Capital Market Line (CML)','The CAL of the tangency (market) portfolio M: the efficient set when a risk-free asset exists.'],['Tangency portfolio (point M)','Unique point where CAL_M is tangent to the Markowitz efficient frontier: maximum Sharpe ratio (highest excess return per unit of risk). Lowest risk for its return using only risky assets; w_M = 1, w_RFR = 0; boundary between the lending (left) and borrowing (right) segments.'],['Two-fund separation theorem','All investors hold a combination of the risk-free asset and the same optimal risky portfolio; preferences only set the mix.'],['Lender (CML)','Investor with part of wealth in the risk-free asset (between Rf and M).'],['Borrower (CML)','Investor who borrows at Rf to invest more than their wealth in M (beyond M, w_M > 1).'],['Market portfolio','All tradable, investable assets; in practice proxied by an index such as the S&P 500.'],['Risk-neutral investor','Cares only about expected return, not risk.'],['Intrinsic value','Theoretically correct (fair) value of an asset based on its fundamentals.'],['Stakeholder','Any entity with a vested interest in an organization and affected by its performance.'],['Shareholder','Owner of at least one share of the company.'],['Trading comps','Relative valuation using multiples of similar listed companies.'],['Enterprise value (EV)','Approximate value of the operating business: equity + debt − cash.'],['Equity value','Value of all shares together (market capitalization).'],['EBITDA','Earnings before interest, taxes, depreciation and amortization. Not a cash flow.'],['LTM','Last twelve months: historical financial figures.'],['Forward multiple','Multiple based on analysts\' forecast figures (e.g. forward P/E with next year\'s EPS).'],['Diluted shares','Shares outstanding including the effect of options and convertibles.'],['Outlier','An extreme multiple that distorts the mean.'],['Book (carrying) value','Value at which an item is recorded on the balance sheet.'],['Adjusted NAV','Assets at estimated current value minus liabilities.'],['Cost model (IAS 16.30)','PP&E at cost less accumulated depreciation and impairment.'],['Revaluation model (IAS 16.31)','PP&E at fair value at revaluation less later depreciation and impairment.'],['Payout ratio','Dividends ÷ net income (DPS ÷ EPS).'],['Retention rate (b)','1 − payout ratio.'],['Declaration date','Date the company announces or approves the dividend.'],['Ex-dividend date','From this date new buyers do not receive the upcoming dividend.'],['Record date','Date the company identifies shareholders entitled to the dividend.'],['Payment date','Date the cash is paid.'],['Special dividend','Extra, non-recurring cash dividend.'],['Stock dividend','Distribution of additional shares instead of cash.'],['Scrip / flexible dividend','Shareholders choose cash or shares (and, in Spain, can sell rights).'],['Free allocation right','Derecho de asignación gratuita: one per share; a fixed number gives one new share.'],['Share premium','Amount paid above nominal value when shares are issued.'],['Capital reduction','Cash returned by lowering the nominal value of shares.'],['Share repurchase (buyback)','Company buys back its own shares.'],['DDM','Dividend discount model: PV of expected dividends.'],['Cost of equity (kₑ)','Required return of shareholders; often from CAPM.'],['Beta (β)','Sensitivity of a stock\'s return to market returns (systematic risk).'],['Equity risk premium','rₘ − r_f.'],['Gordon growth model','Constant-growth perpetuity DDM: D₁/(k − g).'],['Multistage DDM','DDM with different growth rates for different periods.'],['Terminal value','Value at the start of the constant-growth stage.'],['Portfolio weight','Share of total invested wealth in one asset; weights sum to 1.'],['Variance','Expected squared deviation from the mean; measures dispersion.'],['Standard deviation','Square root of variance; same units as returns.'],['Covariance','Degree to which two returns move together.'],['Correlation (ρ)','Covariance scaled to [−1, +1].'],['Opportunity (feasible) set','All risk–return combinations attainable from the assets.'],['Minimum-variance frontier','Lowest variance for each level of expected return.'],['Global minimum-variance portfolio','Lowest-risk portfolio on the MVF.'],['Efficient frontier','Part of the MVF above the GMV portfolio.'],['Systematic risk','Market-wide risk that cannot be diversified away.'],['Unsystematic risk','Firm-specific (idiosyncratic) risk, reduced by diversification.'],['Diversification ratio','Weighted average σ ÷ portfolio σ.'],['Sharpe ratio','Excess return per unit of risk.'],['CAL','Capital allocation line: combinations of the risk-free asset and a risky portfolio.'],['VaR','Value at Risk: loss threshold at a confidence level (CFA Level II).'],["CAPM", "Equilibrium model: E(R_i) = R_f + β_i[E(R_M) − R_f]. Expected excess return equals beta times the market risk premium."],["Market model", "Statistical return-generating regression R_i,t = a_i + β_i R_M,t + ε_i,t describing realized returns; used to estimate beta."],["Jensen’s alpha", "Return in excess of the CAPM-required return: α = R_p − [R_f + β_p(R_m − R_f)]. Positive means outperformance or undervaluation."],["Security Market Line (SML)", "Graph of the CAPM: E(R) against β, with intercept R_f and slope equal to the market risk premium. Valid for any security or portfolio."],["Security Characteristic Line (SCL)", "Regression line of a security’s excess return on the market’s excess return; its slope is beta and its intercept is alpha."],["Treynor ratio", "(R_p − R_f)/β_p: excess return per unit of systematic risk. Only comparative; numerator and denominator must be positive."],["M-squared (M²)", "Risk-adjusted return if the portfolio’s volatility equalled the market’s: (R_p − R_f)σ_m/σ_p + R_f. Comparable with the market return."],["Systemic risk", "Risk of collapse of the financial system through contagion among institutions, as with Lehman in 2008; often a cause of systematic losses."],["Total return", "Return including dividends: (P_t − P_{t−1} + D_t)/P_{t−1}. It should be used for both stock and market when estimating beta."],["R² (coefficient of determination)", "Square of the correlation: the fraction of a stock’s return variance explained by the market. Measures goodness of fit, not the slope."],["Portfolio beta", "Weighted average of the component betas: β_p = Σ w_i β_i, where w_i are portfolio weights."]];
 function renderGlos(q){q=(q||'').toLowerCase();$('#gList').innerHTML=GL.filter(g=>!q||(g[0]+g[1]).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<div><b>${g[0]}</b><br>${g[1]}</div>`).join('')}
 $('#gQ').oninput=e=>renderGlos(e.target.value);renderGlos();
 
@@ -1832,7 +2188,23 @@ const CARDS=[
  ['port','Dow 30 puzzle','Avg σ 6.72% vs portfolio 4.51% (−32.9%): imperfect correlation'],
  ['port','Limit of diversification','Diversifiable part falls as 1/N; floor = systematic risk (σ√ρ)'],
  ['port','Annual → daily','E(R) ÷ 252; σ ÷ √252 (≈15.87). Sharpe × √252 to annualize.'],
- ['port','Efficient frontier','Part of the MVF above the global minimum-variance portfolio']
+ ['port','Efficient frontier','Part of the MVF above the global minimum-variance portfolio'],
+ ['capm',"Beta formula","β = Cov(R_i, R_m)/Var(R_m) = ρ_{i,m}σ_i/σ_m. It is a slope: sensitivity to the market, not correlation or total volatility."],
+ ['capm',"Beta values: what do they mean?","β = 1 moves with the market; β > 1 amplifies it; 0 < β < 1 dampens it; β < 0 moves opposite (hedge). Risk-free β = 0; average β = 1."],
+ ['capm',"CAPM equation","E(R_i) = R_f + β_i[E(R_M) − R_f]. Expected excess return = market-risk exposure × market risk premium. Only systematic risk is rewarded."],
+ ['capm',"Market model vs CAPM","Market model: statistical regression of realized returns, used to estimate β. CAPM: equilibrium pricing model for expected returns."],
+ ['capm',"Intercept of the excess-return regression","R_i − R_f = α + β(R_M − R_f) + ε. The intercept α is Jensen’s alpha; in a raw-return regression it is just a statistical intercept."],
+ ['capm',"Total return vs price return","Price: (P_t − P_{t−1})/P_{t−1}. Total: (P_t − P_{t−1} + D_t)/P_{t−1}. Use total returns for both stock and market when estimating beta."],
+ ['capm',"Four practical decisions in estimating beta","Return data (price vs total), benchmark (market proxy, currency), sample (frequency, dates), forecast (historical OLS beta or adjusted beta)."],
+ ['capm',"Total risk decomposition","σ_i² = β_i²σ_m² + σ_e²: systematic plus nonsystematic variance, since Cov(R_m, e_i) = 0. Higher β means more systematic risk."],
+ ['capm',"R² in the market regression","R² = ρ², the share of return variance explained by the market. Same β can come with very different R²; low R² means firm-specific factors dominate."],
+ ['capm',"Systematic vs idiosyncratic vs systemic","Systematic: market-wide, nondiversifiable. Idiosyncratic: firm-specific, diversifiable. Systemic: financial-system collapse via contagion (Lehman 2008)."],
+ ['capm',"CML vs SML","CML: E(R) vs σ, only efficient portfolios. SML: E(R) vs β, intercept R_f, slope = market risk premium, valid for any security or portfolio."],
+ ['capm',"Security Characteristic Line (SCL)","Regression of a security’s excess return on the market’s excess return. The slope is β; the intercept is Jensen’s alpha."],
+ ['capm',"Position relative to the SML","Above the SML: undervalued, positive alpha, buy. Below: overvalued, avoid or short. On the SML: fairly priced, alpha = 0."],
+ ['capm',"Sharpe vs Treynor","Sharpe = (R_p − R_f)/σ_p (total risk, slope of the CAL). Treynor = (R_p − R_f)/β_p (systematic risk). Both only comparative."],
+ ['capm',"Jensen’s alpha and M²","α_p = R_p − [R_f + β_p(R_m − R_f)]. M² = (R_p − R_f)σ_m/σ_p + R_f. Both usable standalone and comparatively."],
+ ['capm',"Which measures assume diversification?","Treynor and Jensen (systematic risk) assume a diversified portfolio; Sharpe and M² use total risk and do not. Portfolio beta β_p = Σ w_i β_i."]
 ];
 let cf='due';const DAY=864e5,IV=[0,1,3,7,14];
 const srsGet=()=>LS.get('srs',{});
