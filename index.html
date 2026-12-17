@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Equity Valuation Desk</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Equity Valuation Desk</title>
 <meta name="description" content="Study terminal for Equity Valuation (Topics 6 and 7), Carmen Aranda 2026-27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -339,6 +334,14 @@ ol.xsteps li i{color:var(--formula);font-style:normal}
 .xq>.btn,.xq>.block{justify-self:start}
 .xcard{border:1px solid var(--line);border-left:3px solid var(--muted);padding:10px 14px;background:var(--sheet);min-width:0}
 .xcard.ok{border-left-color:var(--bull)}.xcard.ko{border-left-color:var(--bear)}
+.xcard.xgrey{background:#111215;border-color:#22242a;border-left-color:#3a3d44;color:#666b74;filter:grayscale(1)}
+.xcard.xgrey .tag{color:#767c86}
+.xcard.xgrey .opts>div{display:flex;gap:10px;border:1px solid #22242a;padding:6px 10px}
+.xcard.xgrey .opts b{font-family:var(--f-mono);color:#111215;background:#4a4e56;padding:0 5px;height:1.4em}
+.xcard.xgrey table,.xcard.xgrey th,.xcard.xgrey td{color:#666b74;border-color:#2a2d33}
+.xcard.xgrey details{margin-top:.5rem}.xcard.xgrey summary{cursor:pointer;font-family:var(--f-mono);font-size:.7rem;color:#767c86}
+.xcard.xgrey details :is(.xa,dt,dd,li,span,b:not(:first-child)){color:#8a9099}
+.xsep{border-left:3px solid #3a3d44;color:var(--dim)}.block.xsep h3{background:#26282d;color:#a3a9b3}
 .xcard .opts button.sel{border-color:var(--blue);background:var(--blue-soft)}
 .xcard .opts button.sel b{background:var(--blue)}
 .xlab{display:block;margin:10px 0 3px;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
@@ -381,9 +384,7 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
 .why .wnh{display:block;margin-top:6px}
 .xrep td,.xrep th{text-align:left}.xrep td:nth-child(2){white-space:nowrap}.xrep tr.mk td{color:var(--dim)}
 </style>
-</head>
-<body>
-
+</head><body>
 <div class="app">
 <aside class="side" id="side">
   <div class="brand">
@@ -1650,7 +1651,7 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
       <optgroup label="Topic 6 · Part 1"><option value="p61">Whole Part 1</option><option value="basics">Valuation basics</option><option value="comps">Trading comps</option><option value="asset">Asset-based / NAV</option><option value="dist">Distributions</option></optgroup>
       <optgroup label="Topic 6 · Part 2"><option value="ddm">Dividend discount model</option></optgroup>
       <optgroup label="Topic 7"><option value="p7">Whole Topic 7</option><option value="port">Part 1 · Portfolio risk and return</option><option value="cml">Part 2 · CAL and CML</option><option value="capm">Part 3 · Beta, CAPM and performance</option></optgroup>
-      <optgroup label="Class practice sets, in order"><option value="pfq1119">Class quiz 19-11-2026 (16 questions · options rebuilt from the key)</option><option value="pfpmpe">Portfolio Management practice exercises (28 questions)</option></optgroup><optgroup label="Original past finals, in order"><option value="pf2425">Final 2024-25 (30 questions)</option><option value="pf2324">Final 2023-24 (30 questions)</option><option value="pf2223">Final 2022-23 (20 questions)</option></optgroup><optgroup label="Not in the T6–T7 slides"><option value="mkt">Markets &amp; trading: margin, short selling, indices…</option></optgroup><optgroup label="Review"><option value="wrong">My wrong answers</option></optgroup></select></label>
+      <optgroup label="All past finals, split by type"><option value="pxth">Theory questions, all three finals</option><option value="pxnum">Calculation questions, all three finals</option></optgroup><optgroup label="Class practice sets, in order"><option value="pfq1119">Class quiz 19-11-2026 (16 questions · options rebuilt from the key)</option><option value="pfpmpe">Portfolio Management practice exercises (28 questions)</option></optgroup><optgroup label="Original past finals, in order"><option value="pf2425">Final 2024-25 (30 questions)</option><option value="pf2324">Final 2023-24 (30 questions)</option><option value="pf2223">Final 2022-23 (20 questions)</option></optgroup><optgroup label="Not in the T6–T7 slides"><option value="mkt">Markets &amp; trading: margin, short selling, indices…</option></optgroup><optgroup label="Review"><option value="wrong">My wrong answers</option></optgroup></select></label>
     <label>Type<select id="xType"><option value="all">Theory + numerical</option><option value="num">Numerical only</option><option value="th">Theory only</option></select></label>
     <label>Questions<input id="xN" type="number" value="10" min="3" max="40"></label>
     <label>Minutes per question<select id="xT"><option value="0">No timer</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></label>
@@ -2002,6 +2003,13 @@ const PAST=[
 PAST.forEach(q=>q.src='past');
 const EXN={'2425':'final 24-25','2324':'final 23-24','2223':'final 22-23','q1119':'class quiz 19-11','pmpe':'PM practice exercises'};
 const exLab=q=>` · ${EXN[q.ex]||'final '+q.ex} Q${q.n}`;
+/* past finals split by kind: questions that need the numbers in the stem are 'num', the rest 'th' */
+const FIN=['2425','2324','2223'],PNUM={'2425':[6,7,8,11,13,14,17,18,22,23,24],'2324':[1,2,6,7,8,12,13,14,22,23,24,25,27,29],'2223':[3,8,9,10,11,12,18]};
+PAST.forEach(q=>{if(PNUM[q.ex])q.k=PNUM[q.ex].includes(q.n)?'num':'th'});
+/* not examinable: markets & trading questions, not in the T6–T7 slides */
+const NOXR={margin:'buying on margin, short selling and leverage',index:'index weighting and index returns',alloc:'asset allocation by risk tolerance',sec:'types of equity securities',ipo:'best-efforts offerings'},
+  NOXQ={'2223':{4:'index',5:'index',8:'index',15:'index',10:'margin',11:'margin',12:'margin',13:'alloc',19:'ipo'},'2324':{1:'margin',2:'margin',3:'sec',4:'sec',5:'sec'},'2425':{2:'alloc',17:'index',18:'index'}};
+const noX=q=>q.topic==='mkt',noXWhy=q=>NOXR[(NOXQ[q.ex]||{})[q.n]]||'markets and trading';
 
 /* ---------- theory bank ---------- */
 const TH=[
@@ -2251,33 +2259,47 @@ function daysLeft(){const t=new Date();t.setHours(0,0,0,0);return Math.round((EX
 function renderXK(){const S=LS.get('xtests',[]),d=daysLeft(),last=S[S.length-1],tot=S.reduce((a,s)=>a+s.n,0),val=S.reduce((a,s)=>a+s.v,0);
   $('#xK').innerHTML=`<div class="kpi"><small>Final exam</small><b>${d>1?d+' days':d===1?'Tomorrow':d===0?'Today':'Done'}</b></div><div class="kpi"><small>Exams taken here</small><b>${S.length}</b></div><div class="kpi${tot&&val/tot>=.7?' hi':''}"><small>Valid answers (correct + justified)</small><b>${tot?Math.round(val/tot*100)+'%':'—'}</b></div><div class="kpi"><small>Last exam mark</small><b>${last?(last.v/last.n*10).toFixed(1)+' / 10':'—'}</b></div>`}
 renderXK();
+[['pxth','th','Theory'],['pxnum','num','Calculation']].forEach(([v,k,l])=>{const o=$(`#xTop option[value="${v}"]`),a=PAST.filter(q=>q.k===k),g=a.filter(noX).length;if(o)o.textContent=`${l} questions, all three finals (${a.length-g} + ${g} not examinable, in grey)`});
+FIN.forEach(e=>{const o=$(`#xTop option[value="pf${e}"]`),a=PAST.filter(q=>q.ex===e),g=a.filter(noX).length;if(o&&g)o.textContent=o.textContent.replace(/\(.*\)/,`(${a.length-g} questions + ${g} not examinable, in grey)`)});
 $('#xGo').onclick=startExam;
 function startExam(){const top=$('#xTop').value,type=$('#xType').value,n=Math.max(3,Math.min(40,+$('#xN').value||10)),mins=+$('#xT').value,mode=$('#xMode').value;
-  let qs=[];if(top.startsWith('pf')){qs=PAST.filter(q=>q.ex===top.slice(2)).map(q=>Object.assign({type:'th'},q))}else if(top==='wrong'){qs=shuffle(LS.get('wrong',[])).slice(0,n);if(!qs.length){$('#xBox').innerHTML='<div class="block"><p>No wrong answers saved yet. Take an exam or a practice test first.</p></div>';return}}
+  let qs=[],items=null;const px=top.startsWith('px');
+  if(px||top.startsWith('pf')){const s=top.slice(2);items=(px?FIN.flatMap(e=>PAST.filter(q=>q.ex===e&&q.k===s)):PAST.filter(q=>q.ex===s)).map(q=>Object.assign({type:'th'},q));
+    if(px){const g=items.filter(noX);items=items.filter(q=>!noX(q)).concat(g.length?['sep']:[],g)}
+    qs=items.filter(q=>q!=='sep'&&!noX(q))}
+  else if(top==='wrong'){qs=shuffle(LS.get('wrong',[])).slice(0,n);if(!qs.length){$('#xBox').innerHTML='<div class="block"><p>No wrong answers saved yet. Take an exam or a practice test first.</p></div>';return}}
   else{const seen=new Set();let guard=0;while(qs.length<n&&guard++<n*20){const q=adaptiveQ(top,type);if(!q)break;if(seen.has(q.q))continue;seen.add(q.q);qs.push(q)}}
   X={qs,pick:Array(qs.length).fill(null),done:Array(qs.length).fill(false),self:qs.map(()=>({w:false,y:false,n:false})),mode,start:Date.now(),limit:mins*qs.length*60,over:false};
   const box=$('#xBox');box.innerHTML='';$('#xEnd').innerHTML='';
-  qs.forEach((q,i)=>box.appendChild(xcard(q,i)));
-  if(mode==='end'){const fin=document.createElement('button');fin.className='btn gold';fin.type='button';fin.textContent='Hand in and correct';fin.onclick=xFinish;box.appendChild(fin)}
+  if(items){const g=items.filter(q=>q!=='sep'&&noX(q)).length;let i=0;
+    if(px)box.insertAdjacentHTML('beforeend',`<div class="block xintro"><p><b>${qs.length} ${top==='pxnum'?'calculation':'theory'} questions</b> from the finals 24-25, 23-24 and 22-23, in that order. They are the ones that can come up: everything is in the Topic 6–7 slides.${g?` The ${g} that are not examinable come after them, in grey and not scored.`:''}</p></div>`);
+    items.forEach(q=>box.appendChild(q==='sep'?xSep(items):noX(q)?xGrey(q):xcard(q,i++)))}
+  else qs.forEach((q,i)=>box.appendChild(xcard(q,i)));
+  if(mode==='end'){const fin=document.createElement('button');fin.className='btn gold';fin.type='button';fin.textContent='Hand in and correct';fin.onclick=xFinish;box.insertBefore(fin,box.querySelector('.xsep'))}
   clearInterval(xInt);if(X.limit)xInt=setInterval(xHead,1000);xHead();tex(box);box.scrollIntoView({behavior:'smooth'})}
-function xcard(q,i){const el=document.createElement('div');el.className='xcard';
-  el.innerHTML=`<div class="tag">Q${i+1} · ${TOPICS[q.topic]||''}${q.src==='past'?exLab(q):q.src==='class'?' · original slide question':q.type==='num'?' · numerical':' · theory'}</div><div class="stem">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button type="button" data-i="${j}"><b>${LET[j]}</b><span>${o}</span></button>`).join('')}</div><label class="xlab" for="xt${i}">Your working and justification</label><textarea id="xt${i}" spellcheck="false" placeholder="${XPH[q.type==='num'?'num':'th']}"></textarea>${X.mode==='now'?'<div class="xbar"><span class="xhint"></span><button class="btn pri" type="button" disabled>Check</button></div>':''}<div class="xres"></div>`;
+const xEl=i=>$('#xBox').querySelector(`.xcard[data-x="${i}"]`);
+function xSep(items){const g=items.filter(q=>q!=='sep'&&noX(q)),t=[...new Set(g.map(noXWhy))];
+  const d=document.createElement('div');d.className='block xsep';d.innerHTML=`<h3>Not examinable · ${g.length} questions in grey</h3><p>They come from the same finals but cover ${t.join('; ')}. None of this is in the Topic 6–7 slides, so they are not scored here. They are left in so you recognise them if one appears.</p>`;return d}
+function xGrey(q){const el=document.createElement('div');el.className='xcard xgrey';
+  el.innerHTML=`<div class="tag">Not examinable · ${noXWhy(q)}${exLab(q)}</div><div class="stem">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<div><b>${LET[j]}</b><span>${o}</span></div>`).join('')}</div><details><summary>Show the answer anyway</summary>${modelHTML(q)}</details>`;return el}
+function xcard(q,i){const el=document.createElement('div');el.className='xcard';el.dataset.x=i;const nm=q.type==='num'||q.k==='num';
+  el.innerHTML=`<div class="tag">Q${i+1} · ${TOPICS[q.topic]||''}${q.src==='past'?exLab(q)+(q.k?q.k==='num'?' · calculation':' · theory':''):q.src==='class'?' · original slide question':q.type==='num'?' · numerical':' · theory'}</div><div class="stem">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button type="button" data-i="${j}"><b>${LET[j]}</b><span>${o}</span></button>`).join('')}</div><label class="xlab" for="xt${i}">Your working and justification</label><textarea id="xt${i}" spellcheck="false" placeholder="${XPH[nm?'num':'th']}"></textarea>${X.mode==='now'?'<div class="xbar"><span class="xhint"></span><button class="btn pri" type="button" disabled>Check</button></div>':''}<div class="xres"></div>`;
   const ta=el.querySelector('textarea'),bt=el.querySelector('.xbar button'),hint=el.querySelector('.xhint');
   const upd=()=>{if(!bt)return;const p=X.pick[i]!==null,w=ta.value.trim().length>=MINJ;bt.disabled=!(p&&w);hint.className='xhint'+(p&&w?' go':'');hint.textContent=!p?'Pick a letter':!w?'Write your justification first: without it the exam gives 0':'Ready to check'};
   el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(X.done[i]||X.over)return;X.pick[i]=+b.dataset.i;el.querySelectorAll('.opts button').forEach(x=>x.classList.toggle('sel',x===b));upd();xHead()});
   ta.oninput=upd;if(bt)bt.onclick=()=>xReveal(i);upd();return el}
-function xHas(i){return $('#xBox').children[i].querySelector('textarea').value.trim().length>=MINJ}
+function xHas(i){return xEl(i).querySelector('textarea').value.trim().length>=MINJ}
 function xValid(i){const s=X.self[i];return X.pick[i]===X.qs[i].a&&xHas(i)&&s.w&&s.y}
-function xReveal(i){if(X.done[i])return;X.done[i]=true;const q=X.qs[i],p=X.pick[i],el=$('#xBox').children[i],ok=p===q.a,has=xHas(i);
+function xReveal(i){if(X.done[i])return;X.done[i]=true;const q=X.qs[i],p=X.pick[i],el=xEl(i),ok=p===q.a,has=xHas(i);
   el.classList.add('done',ok?'ok':'ko');el.querySelector('textarea').readOnly=true;
   el.querySelectorAll('.opts button').forEach(x=>{const j=+x.dataset.i;x.classList.remove('sel');if(j===q.a)x.classList.add('ok');else if(j===p)x.classList.add('ko')});
-  const boxes=[['w',q.type==='num'?'My working uses the right formula and the numbers reach this result':'I state the key concept that makes this option right'],['y','I say explicitly why my option is the correct one'],['n','I ruled out the other options (bonus)']];
+  const boxes=[['w',q.type==='num'||q.k==='num'?'My working uses the right formula and the numbers reach this result':'I state the key concept that makes this option right'],['y','I say explicitly why my option is the correct one'],['n','I ruled out the other options (bonus)']];
   el.querySelector('.xres').innerHTML=`<div class="xcmp"><div class="xself"><span class="solh">Mark yourself like the examiner</span><div class="xverdict ${ok?'ok':'ko'}">${p===null?'No letter chosen':ok?`${LET[p]}: correct letter`:`${LET[p]}: wrong letter · correct is ${LET[q.a]}`}</div>${boxes.map(([k,t])=>`<label class="${has?'':'dis'}"><input type="checkbox" data-k="${k}"${has?'':' disabled'}> ${t}</label>`).join('')}<div class="xmark"></div></div><div class="xmodel"><span class="solh">Model answer</span>${modelHTML(q)}</div></div>`;
   el.querySelectorAll('.xself input').forEach(c=>c.onchange=()=>{X.self[i][c.dataset.k]=c.checked;xMark(i);xHead();if(X.over){xSave();xSummary()}});
   xMark(i);record(q,ok);tex(el);xHead();
   if(X.mode==='now'&&X.done.every(Boolean))xFinish()}
 function xMark(i){const s=X.self[i],ok=X.pick[i]===X.qs[i].a;
-  $('#xBox').children[i].querySelector('.xmark').innerHTML='Exam result: '+(!ok?'<b class="ko">0</b> · wrong letter':!xHas(i)?'<b class="ko">0</b> · no justification written':s.w&&s.y?`<b class="ok">valid</b> · full marks${s.n?', other options ruled out too':''}`:'<b class="ko">at risk</b> · tick the two required boxes only if your text really does it')}
+  xEl(i).querySelector('.xmark').innerHTML='Exam result: '+(!ok?'<b class="ko">0</b> · wrong letter':!xHas(i)?'<b class="ko">0</b> · no justification written':s.w&&s.y?`<b class="ok">valid</b> · full marks${s.n?', other options ruled out too':''}`:'<b class="ko">at risk</b> · tick the two required boxes only if your text really does it')}
 function xHead(){if(!X)return;const n=X.qs.length,picked=X.pick.filter(p=>p!==null).length,shown=X.done.filter(Boolean).length;let tm='';
   if(X.limit&&!X.over){const left=Math.max(0,X.limit-Math.round((Date.now()-X.start)/1000));tm=`<span class="timer">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</span>`;if(left===0){xFinish();return}}
   const ok=X.qs.filter((q,i)=>X.done[i]&&X.pick[i]===q.a).length,val=X.qs.filter((q,i)=>X.done[i]&&xValid(i)).length;
@@ -2769,5 +2791,4 @@ renderCards();
 renderTape();const h=(location.hash||'').slice(1);go(document.getElementById(h)?h:LS.get('tab','t61'));setTimeout(()=>window.scrollTo(0,0),0);
 })();
 </script>
-</body>
-</html>
+</body></html>
