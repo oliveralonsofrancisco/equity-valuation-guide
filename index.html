@@ -238,6 +238,7 @@ svg .ink{fill:var(--hi)} svg .lbl{fill:var(--label);font-family:var(--f-mono);fo
 .fitem>.tx{min-width:0;overflow-x:auto;overflow-y:hidden}
 .fitem>.tx .katex,.fitem>.tx math{white-space:normal}
 .fitem .nm{font-family:var(--f-mono);color:var(--label);font-size:.82rem}.fitem .tx{color:var(--formula)}.fitem .s{font-size:.66rem;color:var(--dim);font-family:var(--f-mono);text-align:right}
+.fitem .nt{grid-column:1/-1;font-size:.8rem;line-height:1.5;color:var(--ink,inherit);border-left:2px solid var(--gold);padding:2px 0 2px 10px;margin:2px 0 4px}
 
 
 /* definition panel */
@@ -1543,7 +1544,7 @@ const PARTS=[['Topic 6 · Part 1',['basics','comps','asset','dist']],['Topic 6 �
 const inSel=(sel,t)=>(sel==='all'&&t!=='mkt')||sel===t||(sel==='p61'&&PARTS[0][1].includes(t))||(sel==='p7'&&(t==='port'||t==='cml'||t==='capm'));
 
 /* ---------- KaTeX ---------- */
-function tex(root){if(!window.katex)return;(root||document).querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.dataset.tex,el,{throwOnError:false,output:'mathml',displayMode:el.classList.contains('txd')||el.classList.contains('fx')||!!el.closest('.fitem')});el.dataset.done=1}catch(e){el.textContent=el.dataset.tex}})}
+function tex(root){if(!window.katex)return;(root||document).querySelectorAll('[data-tex]').forEach(el=>{if(el.dataset.done)return;try{katex.render(el.dataset.tex,el,{throwOnError:false,output:'mathml',displayMode:el.classList.contains('txd')||el.classList.contains('fx')||(!!el.closest('.fitem')&&!el.closest('.nt'))});el.dataset.done=1}catch(e){el.textContent=el.dataset.tex}})}
 window.addEventListener('load',()=>tex());
 
 /* ---------- theme / easy reading ---------- */
@@ -2248,8 +2249,9 @@ const FORM=[
  ['N stocks, equal weights','\\sigma_P^2 = \\frac{1}{N}\\sigma^2 + \\frac{N-1}{N}\\rho\\sigma^2 \\to \\rho\\sigma^2','T7 P2 · slides 27–28'],
  ['Beta (covariance)','\\beta_i = \\frac{Cov(R_i,R_m)}{Var(R_m)} = \\frac{\\rho_{i,m}\\,\\sigma_i}{\\sigma_m}','T7 P3 · slides 19, 44–46'],
  ['CAPM with β from ρ','E(R_i) = R_f + \\frac{\\rho_{i,m}\\sigma_i}{\\sigma_m}\\,[E(R_M)-R_f]','T7 P3 · slides 25, 37, 63'],
- ['Market model (raw returns)','R_{i,t} = a_i + \\beta_i R_{M,t} + \\varepsilon_{i,t}','T7 P3 · slides 30–31 (statistical model)'],
- ['Excess-return regression','R_{i,t}-R_{f,t} = \\alpha_i + \\beta_i(R_{M,t}-R_{f,t}) + \\varepsilon_{i,t}','T7 P3 · slide 31 (α = Jensen\'s alpha)'],
+ ['Market model (raw returns)','R_{i,t} = \\mathrm{a}_i + \\beta_i R_{M,t} + \\varepsilon_{i,t}','T7 P3 · slides 30–31 (statistical model)','<b>$\\mathrm{a}_i$</b> (Latin a, not alpha) = statistical intercept of the raw-return regression: the stock\'s expected return when the market return is 0 (where the fitted line cuts the vertical axis). It is <b>not</b> Jensen\'s alpha: $\\mathrm{a}_i = \\alpha_i + (1-\\beta_i)R_f$. $\\beta_i$ = slope (market sensitivity); $\\varepsilon_{i,t}$ = firm-specific residual, mean 0.'],
+ ['Excess-return regression','R_{i,t}-R_{f,t} = \\alpha_i + \\beta_i(R_{M,t}-R_{f,t}) + \\varepsilon_{i,t}','T7 P3 · slide 31 (α = Jensen\'s alpha)','$\\alpha_i$ = historical abnormal return relative to the CAPM (Jensen\'s alpha): $\\alpha_i > 0$ means the stock beat its CAPM required return. If $R_f$ is constant, both regressions give the same $\\beta_i$; only the intercepts differ.'],
+ ['Intercept a vs Jensen\'s α','\\mathrm{a}_i = \\alpha_i + (1-\\beta_i)R_f\\;\\Leftrightarrow\\;\\alpha_i = \\mathrm{a}_i - (1-\\beta_i)R_f','T7 P3 · slides 30–31 (constant R_f)','From $R_i - R_f = \\alpha_i + \\beta_i(R_M - R_f)$ ⇒ $R_i = [\\alpha_i + (1-\\beta_i)R_f] + \\beta_i R_M$, so $\\mathrm{a}_i = \\alpha_i$ only if $\\beta_i = 1$ or $R_f = 0$. Example: $\\mathrm{a} = 0.5\\%,\\ \\beta = 1.3,\\ R_f = 0.2\\% \\Rightarrow \\alpha = 0.5\\% - (1-1.3)(0.2\\%) = 0.56\\%$.'],
  ['Price vs total return','R^{P}_t = \\frac{P_t-P_{t-1}}{P_{t-1}},\\quad R^{TR}_t = \\frac{P_t-P_{t-1}+D_t}{P_{t-1}}','T7 P3 · slides 39–40 (use total returns for β)'],
  ['Total risk decomposition','\\sigma_i^2 = \\beta_i^2\\sigma_m^2 + \\sigma_e^2','T7 P3 · slides 58–59 (systematic + nonsystematic)'],
  ['R² of the market model','R^2 = \\rho_{i,m}^2 = \\frac{\\beta_i^2\\sigma_m^2}{\\sigma_i^2}','T7 P3 · slides 73–74'],
@@ -2271,7 +2273,8 @@ const FORM=[
  ['Margin call price','\\text{long: } P = P_0\\frac{1-IM}{1-MM},\\quad \\text{short: } P = P_0\\frac{1+IM}{1+MM}','Past finals · markets'],
  ['Index price & total return','PR = \\frac{\\sum N_iP_{i,1}-\\sum N_iP_{i,0}}{\\sum N_iP_{i,0}},\\quad TR = \\frac{\\sum N_iP_{i,1}-\\sum N_iP_{i,0}+\\sum N_iD_i}{\\sum N_iP_{i,0}}','Past finals · markets']
 ];
-function renderForm(q){q=(q||'').toLowerCase();const grp=f=>f[2].startsWith('Past')?'Past finals':f[2].startsWith('T7 P3')?'Topic 7 · Part 3':f[2].startsWith('T7 P2')?'Topic 7 · Part 2':f[2].startsWith('T7')?'Topic 7 · Part 1':f[2].startsWith('T6 P2')?'Topic 6 · Part 2':'Topic 6 · Part 1';let last='';$('#fList').innerHTML=FORM.filter(f=>!q||(f[0]+f[2]).toLowerCase().includes(q)).map(f=>{const g=grp(f),h=g!==last?`<div class="fgroup">${g.toUpperCase()}</div>`:'';last=g;return h+`<div class="fitem"><span class="nm">${f[0]}</span><span class="tx" data-tex="${f[1].replace(/"/g,'&quot;')}"></span><span class="s">${f[2]}</span></div>`}).join('');tex($('#fList'))}
+const fnote=t=>t.replace(/\$([^$]+)\$/g,(_,x)=>`<span data-tex="${x.replace(/"/g,'&quot;')}"></span>`);
+function renderForm(q){q=(q||'').toLowerCase();const grp=f=>f[2].startsWith('Past')?'Past finals':f[2].startsWith('T7 P3')?'Topic 7 · Part 3':f[2].startsWith('T7 P2')?'Topic 7 · Part 2':f[2].startsWith('T7')?'Topic 7 · Part 1':f[2].startsWith('T6 P2')?'Topic 6 · Part 2':'Topic 6 · Part 1';let last='';$('#fList').innerHTML=FORM.filter(f=>!q||(f[0]+f[2]+(f[3]||'')).toLowerCase().includes(q)).map(f=>{const g=grp(f),h=g!==last?`<div class="fgroup">${g.toUpperCase()}</div>`:'';last=g;return h+`<div class="fitem"><span class="nm">${f[0]}</span><span class="tx" data-tex="${f[1].replace(/"/g,'&quot;')}"></span><span class="s">${f[2]}</span>${f[3]?`<span class="nt">${fnote(f[3])}</span>`:''}</div>`}).join('');tex($('#fList'))}
 $('#fQ').oninput=e=>renderForm(e.target.value);renderForm();
 
 /* ---------- glossary ---------- */
