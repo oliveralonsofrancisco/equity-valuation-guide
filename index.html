@@ -238,6 +238,11 @@ svg .ink{fill:var(--hi)} svg .lbl{fill:var(--label);font-family:var(--f-mono);fo
 .fitem>.tx{min-width:0;overflow-x:auto;overflow-y:hidden}
 .fitem>.tx .katex,.fitem>.tx math{white-space:normal}
 .fitem .nm{font-family:var(--f-mono);color:var(--label);font-size:.82rem}.fitem .tx{color:var(--formula)}.fitem .s{font-size:.66rem;color:var(--dim);font-family:var(--f-mono);text-align:right}
+#lines .tbl th,#lines .tbl td{text-align:left;vertical-align:top}
+#lines .tbl td{font-family:var(--f-body);font-size:.86rem}
+#lines .tbl td:first-child{font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
+.lncmp th{color:var(--gold)}
+@media (min-width: 1380px){section.dense>.wide{column-span:all}}
 .fitem .nt{grid-column:1/-1;font-size:.8rem;line-height:1.5;color:var(--ink,inherit);border-left:2px solid var(--gold);padding:2px 0 2px 10px;margin:2px 0 4px}
 
 
@@ -389,16 +394,19 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
   <nav class="navg" aria-label="Topic 7 Part 3"><span>Topic 7 · Part 3</span>
     <button data-tab="t73" data-mn="CAPM"><span class="fk">8</span><span class="code">CAPM</span><span>Beta, CAPM &amp; performance</span><i class="done" data-d="t73"></i></button>
   </nav>
+  <nav class="navg" aria-label="Topic 7 lines"><span>Topic 7 · The four lines</span>
+    <button data-tab="lines" data-mn="LINE"><span class="fk">9</span><span class="code">LINE</span><span>CAL, CML, SML, SCL</span><i class="done" data-d="lines"></i></button>
+  </nav>
   <nav class="navg" aria-label="Practice"><span>Practice</span>
-    <button data-tab="exam" data-mn="EXAM"><span class="fk">9</span><span class="code">EXAM</span><span>Exam mode · justify</span></button>
-    <button data-tab="test" data-mn="TEST"><span class="fk">10</span><span class="code">TEST</span><span>Practice test</span></button>
-    <button data-tab="stats" data-mn="STAT"><span class="fk">11</span><span class="code">STAT</span><span>My stats</span></button>
-    <button data-tab="cards" data-mn="FLIP"><span class="fk">12</span><span class="code">FLIP</span><span>Flashcards</span></button>
+    <button data-tab="exam" data-mn="EXAM"><span class="fk">10</span><span class="code">EXAM</span><span>Exam mode · justify</span></button>
+    <button data-tab="test" data-mn="TEST"><span class="fk">11</span><span class="code">TEST</span><span>Practice test</span></button>
+    <button data-tab="stats" data-mn="STAT"><span class="fk">12</span><span class="code">STAT</span><span>My stats</span></button>
+    <button data-tab="cards" data-mn="FLIP"><span class="fk">13</span><span class="code">FLIP</span><span>Flashcards</span></button>
   </nav>
   <nav class="navg" aria-label="Reference"><span>Reference</span>
-    <button data-tab="lab" data-mn="CALC"><span class="fk">13</span><span class="code">CALC</span><span>Valuation lab</span></button>
-    <button data-tab="form" data-mn="FRML"><span class="fk">14</span><span class="code">FRML</span><span>All formulas</span></button>
-    <button data-tab="glos" data-mn="GLOS"><span class="fk">15</span><span class="code">GLOS</span><span>Glossary</span></button>
+    <button data-tab="lab" data-mn="CALC"><span class="fk">14</span><span class="code">CALC</span><span>Valuation lab</span></button>
+    <button data-tab="form" data-mn="FRML"><span class="fk">15</span><span class="code">FRML</span><span>All formulas</span></button>
+    <button data-tab="glos" data-mn="GLOS"><span class="fk">16</span><span class="code">GLOS</span><span>Glossary</span></button>
   </nav>
   <div class="sidetools">
     <button id="bEasy" type="button" aria-pressed="false">Extra spacing</button>
@@ -1313,6 +1321,225 @@ ul.wn .wv{font-family:var(--f-mono);color:var(--hi);margin-right:4px}
   <div class="grid2" id="t73q"></div>
 </section>
 
+<!-- ============ LINES: CAL · CML · SML · SCL ============ -->
+<section class="tab dense" id="lines">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Topic 7 · Parts 2–3 · The four lines</div>
+      <h2>CAL, CML, SML, SCL: four lines that sound alike</h2>
+      <p>The slides warn: <i>“Terms that might sound similar to you BUT THEY ARE DIFFERENT”</i>. Two live in the risk–return plane with <b>σ on the x-axis</b> (CAL, CML). One plots expected return against <b>β</b> (SML, the graph of the CAPM). One is a <b>regression of past excess returns</b> of a single stock on the market's (SCL). <b>Read the axes first</b>: they tell you which line you are looking at.</p>
+      <div class="chips"><span class="chip">CAL · σ · Sharpe of B</span><span class="chip">CML · σ · Sharpe of M</span><span class="chip">SML · β · MRP</span><span class="chip">SCL · excess returns · slope β, intercept α</span></div>
+    </div>
+    <div>
+      <svg id="lnHero" viewBox="0 0 380 250" role="img" aria-label="Four small charts: CAL and CML against sigma, SML against beta, SCL as a scatter of excess returns"></svg>
+      <p class="src">Slides T7 P3 “Remember!!!” and “Summary”: SCL ≠ CAL, CML, SML.</p>
+    </div>
+  </div>
+
+  <div class="block wide"><h3>Read the axes first · the four lines side by side</h3>
+    <div class="tbl"><table class="lncmp"><thead><tr><th></th><th>CAL</th><th>CML</th><th>SML</th><th>SCL</th></tr></thead><tbody>
+      <tr><td>Full name</td><td>Capital Allocation Line</td><td>Capital Market Line</td><td>Security Market Line</td><td>Security Characteristic Line</td></tr>
+      <tr><td>x-axis</td><td>σ<sub>p</sub> (total risk)</td><td>σ<sub>p</sub> (total risk)</td><td><b>β<sub>i</sub></b> (systematic risk)</td><td>R<sub>M,t</sub> − R<sub>f,t</sub> (market excess return)</td></tr>
+      <tr><td>y-axis</td><td>E(R<sub>p</sub>)</td><td>E(R<sub>p</sub>)</td><td>E(R<sub>i</sub>)</td><td>R<sub>i,t</sub> − R<sub>f,t</sub> (stock excess return)</td></tr>
+      <tr><td>Equation</td><td><span class="tx" data-tex="E(R_p)=R_f+\frac{E(R_B)-R_f}{\sigma_B}\,\sigma_p"></span></td><td><span class="tx" data-tex="E(R_p)=R_f+\frac{E(R_M)-R_f}{\sigma_M}\,\sigma_p"></span></td><td><span class="tx" data-tex="E(R_i)=R_f+\beta_i\,[E(R_M)-R_f]"></span></td><td><span class="tx" data-tex="R_{i,t}-R_{f,t}=\alpha_i+\beta_i(R_{M,t}-R_{f,t})+e_{i,t}"></span></td></tr>
+      <tr><td>Intercept</td><td>R<sub>f</sub></td><td>R<sub>f</sub></td><td>R<sub>f</sub></td><td><b>α<sub>i</sub></b> (Jensen's alpha)</td></tr>
+      <tr><td>Slope</td><td>Sharpe ratio of B</td><td>Sharpe ratio of M (the maximum)</td><td>Market risk premium E(R<sub>M</sub>) − R<sub>f</sub></td><td><b>β<sub>i</sub></b></td></tr>
+      <tr><td>What lies on it</td><td>Mixes of R<sub>f</sub> and <b>any</b> risky portfolio B</td><td>Mixes of R<sub>f</sub> and M: <b>only efficient portfolios</b>, not individual securities</td><td><b>Any</b> security or portfolio, efficient or not (in equilibrium)</td><td>Past observations of <b>one</b> security: one dot per period</td></tr>
+      <tr><td>Returns</td><td>Expected</td><td>Expected</td><td>Expected (ex ante)</td><td>Realised (historical)</td></tr>
+      <tr><td>Used to</td><td>Split wealth between R<sub>f</sub> and B</td><td>Find the best risk–return mix; lending vs borrowing</td><td>Required return; under/overvalued</td><td>Estimate β (and α) by OLS</td></tr>
+      <tr><td>Where</td><td>T7 P2 · slides 8–9</td><td>T7 P2 · slides 11–21</td><td>T7 P3 · slides 67–69, 89–90</td><td>T7 P3 · slides 30–31, 89</td></tr>
+    </tbody></table></div>
+    <div class="key"><b>Chain:</b> the <b>SCL</b> estimates β from past data → β goes into the <b>SML</b> (CAPM) to get the required return. The <b>CML</b> is the steepest <b>CAL</b>, the one through the tangency portfolio M.</div>
+  </div>
+
+  <!-- ===== CAL ===== -->
+  <h3 class="plain">1 · CAL · Capital Allocation Line <span class="src">(T7 P2 · slides 8–10)</span></h3>
+  <div class="lab"><h3>CAL lab · pick any risky portfolio B and mix it with the risk-free asset</h3>
+    <div class="ctl">
+      <label>Risk-free R<sub>f</sub> <span class="v" id="lcRfV"></span><input id="lcRf" type="range" min="0" max="8" step="0.25" value="3"></label>
+      <label>Portfolio B on the frontier: weight in asset 1 <span class="v" id="lcBV"></span><input id="lcB" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+      <label>Investor's weight in B, w<sub>B</sub> <span class="v" id="lcWV"></span><input id="lcW" type="range" min="0" max="2" step="0.05" value="0.6"></label>
+      <p class="src">Frontier from the slide 11 assets: asset 1 (16%, 30%), asset 2 (10%, 15%), ρ = 0.5. w<sub>B</sub> &lt; 1 = lending, w<sub>B</sub> &gt; 1 = borrowing at R<sub>f</sub>. Move B to the tangency point: the CAL turns into the CML.</p>
+    </div>
+    <div class="out"><svg id="lcSvg" viewBox="0 0 560 330" style="width:100%;height:auto" role="img" aria-label="Frontier, CAL through B and the CML for reference"></svg><div class="kpis" id="lcOut"></div><div id="lcMsg"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="block"><h3>What it does</h3>
+      <p>Take <b>any</b> risky portfolio B and put part of your wealth in it and the rest in the risk-free asset. Because the risk-free asset has σ = 0 and zero correlation with B, every mix lies on a <b>straight line</b> from R<sub>f</sub> through B.</p>
+      <span class="txd" data-tex="E(R_p) = R_f + \underbrace{\frac{E(R_B)-R_f}{\sigma_B}}_{\text{Sharpe ratio of }B}\times\sigma_p"></span>
+      <ul><li>There is <b>one CAL for every risky portfolio</b> (CAL<sub>A</sub>, CAL<sub>B</sub>, …).</li><li>Investors want the <b>steepest</b> one: more return for each unit of σ. The steepest CAL touches the frontier at M and is the <b>CML</b>.</li><li>Where you sit on the line depends only on your risk aversion: <b>w<sub>B</sub> = σ<sub>p</sub>/σ<sub>B</sub></b>.</li></ul>
+    </div>
+    <div class="block"><h3>Every component</h3>
+      <div class="tbl"><table><thead><tr><th>Symbol</th><th>What it is</th><th>On the chart</th></tr></thead><tbody>
+        <tr><td>E(R<sub>p</sub>)</td><td>Expected return of the complete portfolio (R<sub>f</sub> + B)</td><td>y-axis</td></tr>
+        <tr><td>σ<sub>p</sub></td><td>Its total risk: σ<sub>p</sub> = w<sub>B</sub>σ<sub>B</sub> (the risk-free asset adds none)</td><td>x-axis</td></tr>
+        <tr><td>R<sub>f</sub></td><td>Risk-free rate: certain return, σ = 0</td><td>Intercept: where the line starts</td></tr>
+        <tr><td>E(R<sub>B</sub>), σ<sub>B</sub></td><td>The risky portfolio chosen</td><td>Point B</td></tr>
+        <tr><td>E(R<sub>B</sub>) − R<sub>f</sub></td><td>Risk premium of B</td><td>Rise of the triangle</td></tr>
+        <tr><td>(E(R<sub>B</sub>) − R<sub>f</sub>)/σ<sub>B</sub></td><td>Sharpe ratio of B: excess return per unit of total risk</td><td>Slope</td></tr>
+        <tr><td>w<sub>B</sub>, 1 − w<sub>B</sub></td><td>Weights in B and in R<sub>f</sub></td><td>Position: R<sub>f</sub> (w = 0), B (w = 1), beyond B (w &gt; 1, borrowing)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="ex"><header><b>Worked example · CAL</b><span class="src">same steps as slides 8–12</span></header>
+    <div class="q">R<sub>f</sub> = 3%. Risky portfolio B: E(R<sub>B</sub>) = 14%, σ<sub>B</sub> = 20%. (a) Equation of CAL<sub>B</sub>. (b) Investor who accepts σ = 12%. (c) Investor who wants σ = 30%.</div>
+    <ol class="steps">
+      <li>Slope = Sharpe of B: <span class="tx" data-tex="\frac{14\%-3\%}{20\%}=0.55"></span> → <span class="tx" data-tex="E(R_p)=3\%+0.55\,\sigma_p"></span></li>
+      <li>(b) Weight in B: <span class="tx" data-tex="w_B=\frac{\sigma_p}{\sigma_B}=\frac{12}{20}=0.6"></span>, so 40% in the risk-free asset (<b>lending</b>). E(R<sub>p</sub>) = 3% + 0.55 × 12% = <span class="ans">9.6%</span> (check: 0.4 × 3% + 0.6 × 14% = 9.6%).</li>
+      <li>(c) <span class="tx" data-tex="w_B=\frac{30}{20}=1.5,\ w_F=-0.5"></span>: borrows half of their wealth at R<sub>f</sub> (<b>borrowing</b>). E(R<sub>p</sub>) = 3% + 0.55 × 30% = <span class="ans">19.5%</span> (check: −0.5 × 3% + 1.5 × 14%).</li>
+      <li>Every point has the same Sharpe ratio, 0.55: moving along a CAL changes risk and return, never the reward per unit of risk.</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <!-- ===== CML ===== -->
+  <h3 class="plain">2 · CML · Capital Market Line <span class="src">(T7 P2 · slides 11–21)</span></h3>
+  <div class="lab"><h3>CML lab · the CAL of the tangency portfolio M</h3>
+    <div class="ctl">
+      <label>Risk-free R<sub>f</sub> <span class="v" id="lmRfV"></span><input id="lmRf" type="range" min="0" max="8" step="0.25" value="3"></label>
+      <label>E(R<sub>M</sub>) <span class="v" id="lmEV"></span><input id="lmE" type="range" min="4" max="16" step="0.25" value="11"></label>
+      <label>σ<sub>M</sub> <span class="v" id="lmSV"></span><input id="lmS" type="range" min="8" max="30" step="0.5" value="16"></label>
+      <label>Investor's risk σ<sub>p</sub> <span class="v" id="lmPV"></span><input id="lmP" type="range" min="0" max="40" step="0.5" value="10"></label>
+      <p class="src">The curve is a schematic efficient frontier drawn tangent to the CML at M. The grey dots are individual stocks: they sit <b>below</b> the CML because they carry diversifiable risk.</p>
+    </div>
+    <div class="out"><svg id="lmSvg" viewBox="0 0 560 330" style="width:100%;height:auto" role="img" aria-label="CML tangent to the efficient frontier at M with lending and borrowing segments"></svg><div class="kpis" id="lmOut"></div><div id="lmMsg"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="block"><h3>What it does</h3>
+      <p>The CML is the CAL that is <b>tangent to the efficient frontier</b>: the line from R<sub>f</sub> through the tangency portfolio <b>M</b> (the market portfolio). No CAL is steeper, so with a risk-free asset the CML <b>is the new efficient frontier</b>.</p>
+      <span class="txd" data-tex="E(R_p) = R_f + \underbrace{\frac{E(R_M)-R_f}{\sigma_M}}_{\text{Sharpe of }M=\max}\times\sigma_p,\qquad w_M=\frac{\sigma_p}{\sigma_M}"></span>
+      <ul><li><b>Only efficient portfolios</b> lie on it. Individual securities and inefficient portfolios lie <b>below</b>.</li><li>Above the CML: <b>not achievable</b>. Below: <b>inefficient</b>.</li><li>Two-fund separation: everyone holds the same M; risk aversion only decides the mix. Very risk-averse → <b>lenders</b> (between R<sub>f</sub> and M); slightly risk-averse → <b>borrowers</b> (beyond M).</li></ul>
+    </div>
+    <div class="block"><h3>Every component</h3>
+      <div class="tbl"><table><thead><tr><th>Symbol</th><th>What it is</th><th>On the chart</th></tr></thead><tbody>
+        <tr><td>R<sub>f</sub></td><td>Risk-free rate</td><td>Intercept</td></tr>
+        <tr><td>M</td><td>Tangency (market) portfolio: maximum Sharpe ratio</td><td>Point where the line touches the frontier</td></tr>
+        <tr><td>E(R<sub>M</sub>) − R<sub>f</sub></td><td>Market risk premium</td><td>Rise from R<sub>f</sub> to M</td></tr>
+        <tr><td>σ<sub>M</sub></td><td>Total risk of the market portfolio</td><td>Horizontal position of M</td></tr>
+        <tr><td>(E(R<sub>M</sub>) − R<sub>f</sub>)/σ<sub>M</sub></td><td>Sharpe ratio of M, the market price of risk</td><td>Slope: the steepest possible</td></tr>
+        <tr><td>w<sub>M</sub> = σ<sub>p</sub>/σ<sub>M</sub></td><td>Share of wealth in M; w<sub>F</sub> = 1 − w<sub>M</sub></td><td>Left of M: w<sub>M</sub> &lt; 1 (lend) · right: w<sub>M</sub> &gt; 1 (borrow)</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="ex"><header><b>Worked example · CML</b><span class="src">slide 21 data</span></header>
+    <div class="q">Risk-free asset E: 7%. The CML passes through G (σ = 20%, E(R) = 19%). Points (σ, E(R)): A (15%, 20%), B (15%, 16%), C (30%, 20%), D (30%, 25%). Which are on, above and below the CML?</div>
+    <ol class="steps">
+      <li>Slope: <span class="tx" data-tex="\frac{19\%-7\%}{20\%}=0.6"></span> → <span class="tx" data-tex="E(R_p)=7\%+0.6\,\sigma_p"></span></li>
+      <li>At σ = 15%: CML gives 7% + 0.6 × 15% = 16%. <b>B</b> (16%) is <b>on</b> the CML, lending (σ &lt; 20%). <b>A</b> (20%) is <b>above</b>: not achievable.</li>
+      <li>At σ = 30%: CML gives 7% + 0.6 × 30% = 25%. <b>D</b> (25%) is <b>on</b> it, borrowing (w<sub>M</sub> = 30/20 = 1.5). <b>C</b> (20%) is <b>below</b>: inefficient, no rational risk-averse investor holds it.</li>
+      <li><span class="ans">B and D on the CML · A not achievable · C inefficient</span></li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <!-- ===== SML ===== -->
+  <h3 class="plain">3 · SML · Security Market Line <span class="src">(T7 P3 · slides 67–69, 89–90)</span></h3>
+  <div class="lab"><h3>SML lab · the graph of the CAPM: is the stock under or overvalued?</h3>
+    <div class="ctl">
+      <label>Risk-free R<sub>f</sub> <span class="v" id="lsRfV"></span><input id="lsRf" type="range" min="0" max="8" step="0.25" value="4"></label>
+      <label>E(R<sub>M</sub>) <span class="v" id="lsEV"></span><input id="lsE" type="range" min="4" max="16" step="0.25" value="10"></label>
+      <label>Stock beta β<sub>i</sub> <span class="v" id="lsBV"></span><input id="lsB" type="range" min="-0.5" max="2.5" step="0.05" value="1.5"></label>
+      <label>Your forecast of the stock's return %<input id="lsF" type="number" value="14" step="0.25"></label>
+      <p class="src">Forecast from your own analysis (e.g. (P₁ − P₀ + D₁)/P₀). The CAPM gives the return the stock <b>should</b> offer for its beta.</p>
+    </div>
+    <div class="out"><svg id="lsSvg" viewBox="0 0 560 330" style="width:100%;height:auto" role="img" aria-label="Security market line with the stock's forecast and required return"></svg><div class="kpis" id="lsOut"></div><div id="lsMsg"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="block"><h3>What it does</h3>
+      <p>The SML is the <b>graphical illustration of the CAPM</b>: the return investors <b>require</b> from any asset given its <b>systematic risk (beta)</b>. Its intercept is R<sub>f</sub> and its slope is the market risk premium.</p>
+      <span class="txd" data-tex="E(R_i) = R_f + \beta_i\,\underbrace{[E(R_M)-R_f]}_{\text{slope = MRP}}\quad\Leftrightarrow\quad E(R_i)-R_f=\beta_i\,[E(R_M)-R_f]"></span>
+      <ul><li>Valid for <b>any security or portfolio, efficient or not</b>, because it prices only systematic risk.</li><li>In equilibrium every asset plots <b>on</b> the SML. <b>Above</b> → expected return higher than required → <b>undervalued</b> (α &gt; 0) → buy. <b>Below</b> → <b>overvalued</b> (α &lt; 0) → sell or short.</li><li>It is about <b>expected</b> returns: historical returns do not have to lie on it.</li></ul>
+    </div>
+    <div class="block"><h3>Every component</h3>
+      <div class="tbl"><table><thead><tr><th>Symbol</th><th>What it is</th><th>On the chart</th></tr></thead><tbody>
+        <tr><td>E(R<sub>i</sub>)</td><td>Required (equilibrium) return of asset i</td><td>y-axis, the height of the line</td></tr>
+        <tr><td>β<sub>i</sub></td><td>Systematic risk: Cov(R<sub>i</sub>, R<sub>M</sub>)/σ<sub>M</sub>² = ρσ<sub>i</sub>/σ<sub>M</sub></td><td>x-axis</td></tr>
+        <tr><td>R<sub>f</sub></td><td>Return of a zero-beta asset</td><td>Intercept (β = 0)</td></tr>
+        <tr><td>E(R<sub>M</sub>) − R<sub>f</sub></td><td>Market risk premium: reward per unit of beta</td><td>Slope (rise from β = 0 to β = 1)</td></tr>
+        <tr><td>M</td><td>Market portfolio, β = 1</td><td>Point (1, E(R<sub>M</sub>))</td></tr>
+        <tr><td>α<sub>i</sub></td><td>Forecast return − required return</td><td>Vertical distance from the stock to the line</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="ex"><header><b>Worked example · SML</b><span class="src">question type in all three past finals</span></header>
+    <div class="q">R<sub>f</sub> = 4%, E(R<sub>M</sub>) = 10%. Stock X: β = 1.5, forecast return 14%. Stock Y: β = 0.8, forecast return 8%. Under or overvalued?</div>
+    <ol class="steps">
+      <li>MRP = 10% − 4% = 6% (slope of the SML).</li>
+      <li>X required: 4% + 1.5 × 6% = 13%. α = 14% − 13% = <b>+1%</b>: plots <b>above</b> the SML → <span class="ans">X undervalued, buy</span>.</li>
+      <li>Y required: 4% + 0.8 × 6% = 8.8%. α = 8% − 8.8% = <b>−0.8%</b>: plots <b>below</b> the SML → <span class="ans">Y overvalued, sell</span>.</li>
+      <li>Why it corrects: buyers push X's price up, so its expected return falls back to the SML; Y's price falls until its return rises to 8.8%.</li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <!-- ===== SCL ===== -->
+  <h3 class="plain">4 · SCL · Security Characteristic Line <span class="src">(T7 P3 · slides 30–31, 73–74, 89)</span></h3>
+  <div class="lab"><h3>SCL lab · regress one stock's excess returns on the market's</h3>
+    <div class="ctl">
+      <label>True beta β <span class="v" id="lkBV"></span><input id="lkB" type="range" min="0" max="2" step="0.05" value="1.3"></label>
+      <label>True alpha α (per month) <span class="v" id="lkAV"></span><input id="lkA" type="range" min="-1.5" max="1.5" step="0.1" value="0.4"></label>
+      <label>Firm-specific noise σ<sub>e</sub> <span class="v" id="lkEV"></span><input id="lkE" type="range" min="0" max="8" step="0.25" value="3"></label>
+      <label>Months of data <span class="v" id="lkNV"></span><input id="lkN" type="range" min="12" max="120" step="6" value="60"></label>
+      <label>Axes<select id="lkMode"><option value="ex">Excess returns (SCL)</option><option value="raw">Raw returns (market model)</option></select></label>
+      <button class="btn" id="lkNew" type="button">New sample</button>
+      <p class="src">Simulated monthly data, R<sub>f</sub> = 0.25% per month. The fitted line is the OLS estimate, so it moves a little with each sample.</p>
+    </div>
+    <div class="out"><svg id="lkSvg" viewBox="0 0 560 330" style="width:100%;height:auto" role="img" aria-label="Scatter of stock excess returns against market excess returns with the fitted characteristic line"></svg><div class="kpis" id="lkOut"></div><div id="lkMsg"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="block"><h3>What it does</h3>
+      <p>The SCL plots the <b>excess returns of a single security</b> against the <b>excess returns of the market</b>, one dot per period (e.g. 60 months), and fits a straight line by OLS. It is a <b>statistical, backward-looking</b> tool: it <b>estimates beta</b>.</p>
+      <span class="txd" data-tex="\underbrace{R_{i,t}-R_{f,t}}_{y}=\underbrace{\alpha_i}_{\text{intercept}}+\underbrace{\beta_i}_{\text{slope}}\underbrace{(R_{M,t}-R_{f,t})}_{x}+\underbrace{e_{i,t}}_{\text{residual}}"></span>
+      <span class="txd" data-tex="\hat\beta_i=\frac{Cov(R_i,R_M)}{Var(R_M)},\qquad R^2=\rho_{i,M}^2=\frac{\beta_i^2\sigma_M^2}{\sigma_i^2}"></span>
+      <ul><li><b>Slope = β</b>: how much the stock moves when the market moves 1%. Steeper = more systematic risk.</li><li><b>Intercept = α</b> (Jensen's alpha): average return beyond what the CAPM required. α &gt; 0 = outperformed.</li><li><b>Scatter around the line</b> = firm-specific risk σ<sub>e</sub>. A tight cloud = high R² (the market explains most of the variance). R² is <b>not</b> beta: two stocks with the same slope can have very different R².</li><li>Raw-return version (market model): <span class="tx" data-tex="R_{i,t}=\mathrm{a}_i+\beta_iR_{M,t}+e_{i,t}"></span>, same β but its intercept is the Latin <b>a</b>, not alpha: <span class="tx" data-tex="\mathrm{a}_i=\alpha_i+(1-\beta_i)R_f"></span>.</li></ul>
+    </div>
+    <div class="block"><h3>Every component</h3>
+      <div class="tbl"><table><thead><tr><th>Symbol</th><th>What it is</th><th>On the chart</th></tr></thead><tbody>
+        <tr><td>R<sub>i,t</sub> − R<sub>f,t</sub></td><td>Stock's realised excess return in period t</td><td>y-axis (one dot per period)</td></tr>
+        <tr><td>R<sub>M,t</sub> − R<sub>f,t</sub></td><td>Market's realised excess return in period t</td><td>x-axis</td></tr>
+        <tr><td>β<sub>i</sub></td><td>Sensitivity to the market (systematic risk)</td><td>Slope of the fitted line</td></tr>
+        <tr><td>α<sub>i</sub></td><td>Jensen's alpha: historical abnormal return vs the CAPM</td><td>Intercept: height of the line where x = 0</td></tr>
+        <tr><td>e<sub>i,t</sub></td><td>Residual: firm-specific shock, mean 0</td><td>Vertical gap between a dot and the line</td></tr>
+        <tr><td>σ<sub>e</sub>²</td><td>Nonsystematic variance = σ<sub>i</sub>² − β<sub>i</sub>²σ<sub>M</sub>²</td><td>Width of the cloud</td></tr>
+        <tr><td>R² = ρ²</td><td>Share of the stock's variance explained by the market (goodness of fit)</td><td>How tight the cloud is</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+  <div class="ex"><header><b>Worked example · SCL output</b><span class="src">same logic as the σ vs β past-final questions</span></header>
+    <div class="q">A regression of monthly excess returns gives α = 0.3%, β = 1.2, R² = 0.36. The market's monthly σ<sub>M</sub> = 5% and R<sub>f</sub> = 0.2% per month. Find the stock's total, systematic and firm-specific risk, and interpret α and the raw-return intercept a.</div>
+    <ol class="steps">
+      <li>Systematic variance: <span class="tx" data-tex="\beta^2\sigma_M^2 = 1.2^2\times 5^2 = 36\ (\%^2)"></span></li>
+      <li>Total variance from R²: <span class="tx" data-tex="\sigma_i^2=\frac{\beta^2\sigma_M^2}{R^2}=\frac{36}{0.36}=100\Rightarrow\sigma_i=10\%"></span></li>
+      <li>Firm-specific: <span class="tx" data-tex="\sigma_e^2 = 100-36 = 64\Rightarrow\sigma_e = 8\%"></span> → 64% of the variance is diversifiable and not rewarded by the CAPM.</li>
+      <li>α = +0.3% per month: the stock beat its CAPM-required return on average (plotted on the SML it would sit above the line).</li>
+      <li>Raw-return intercept: <span class="tx" data-tex="\mathrm{a}=\alpha+(1-\beta)R_f=0.3\%+(1-1.2)(0.2\%)=0.26\%"></span> <span class="ans">σ = 10%, β²σ<sub>M</sub>² = 36, σ<sub>e</sub> = 8%, a = 0.26%</span></li>
+    </ol>
+    <div class="bar"><button class="btn pri" data-step>Next step</button><button class="btn" data-all>Show all</button></div></div>
+
+  <!-- ===== Don't confuse ===== -->
+  <h3 class="plain">Don't confuse them <span class="src">(slides: “Terms that might sound similar… BUT THEY ARE DIFFERENT”)</span></h3>
+  <div class="grid2">
+    <div class="block"><h3>CML vs SML</h3>
+      <div class="vs"><div><h4>CML</h4><ul><li>x-axis: <b>σ</b> (total risk)</li><li>Slope: Sharpe ratio of M</li><li>Only <b>efficient portfolios</b> (R<sub>f</sub> + M)</li><li>Individual stocks lie <b>below</b> it</li><li>Answers: how much to put in M?</li></ul></div><div><h4>SML</h4><ul><li>x-axis: <b>β</b> (systematic risk)</li><li>Slope: market risk premium</li><li><b>Every</b> asset, efficient or not</li><li>In equilibrium individual stocks lie <b>on</b> it</li><li>Answers: what return should this asset give?</li></ul></div></div>
+      <p>Same stock, two charts: on the CML plane it is below the line (its σ includes diversifiable risk that is not paid); on the SML it is on the line (only its β is paid).</p>
+    </div>
+    <div class="block"><h3>SML vs SCL</h3>
+      <div class="vs"><div><h4>SML</h4><ul><li><b>Expected</b> returns (ex ante)</li><li>One dot per <b>security</b></li><li>Equilibrium model (CAPM)</li><li>Intercept R<sub>f</sub>, slope MRP</li><li>Dot off the line = mispriced</li></ul></div><div><h4>SCL</h4><ul><li><b>Realised</b> returns (ex post)</li><li>One dot per <b>period</b>, one security</li><li>Statistical regression (OLS)</li><li>Intercept α, slope β</li><li>Dots off the line = firm-specific noise (e)</li></ul></div></div>
+      <p>The SCL's slope (β) is the SML's x-coordinate. The SCL's intercept (α) is the vertical distance to the SML.</p>
+    </div>
+    <div class="block"><h3>CAL vs CML</h3>
+      <div class="vs"><div><h4>CAL</h4><ul><li>R<sub>f</sub> + <b>any</b> risky portfolio B</li><li>Infinitely many, one per B</li><li>Slope = Sharpe of B</li></ul></div><div><h4>CML</h4><ul><li>R<sub>f</sub> + the <b>tangency</b> portfolio M</li><li>Only one (homogeneous expectations)</li><li>Slope = Sharpe of M, the maximum</li></ul></div></div>
+      <p>The CML is a CAL: the steepest one. Same equation, with M in place of B.</p>
+    </div>
+    <div class="block"><h3>Past-final traps on these lines</h3>
+      <ul>
+        <li><b>24-25 Q9</b> “least accurate: the SML does not allow us to identify mispriced securities” → that is the <b>false</b> one (answer A): above/below the SML = mispriced.</li>
+        <li><b>24-25 Q10</b> primary determinant of an asset's expected return in the CAPM → its <b>beta</b>, not σ.</li>
+        <li><b>23-24 Q30 / 24-25 Q26</b> “historical returns should be consistent with the SML” is <b>false</b> (the SML is about expected returns); “an overvalued asset plots below the SML” is <b>true</b>.</li>
+        <li>“Individual stocks lie on the CML” → false: only efficient portfolios. They lie on the SML.</li>
+        <li>The intercept of the SML is R<sub>f</sub>; the intercept of the SCL is α. The slope of the SML is the MRP; the slope of the SCL is β.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EXAM MODE ============ -->
 <section class="tab" id="exam">
   <div class="hero" style="grid-template-columns:1fr">
@@ -1564,7 +1791,7 @@ function renderTape(){const L=LS.get('log',[]),wk=Date.now()-7*864e5;const it=Ob
 
 /* ---------- nav ---------- */
 const navBtns=$$('.navg button[data-tab]');
-const studyTabs=['t61','t62','t63','t64','t65','t7','t72','t73'];
+const studyTabs=['t61','t62','t63','t64','t65','t7','t72','t73','lines'];
 function go(id){if(!document.getElementById(id))id='t61';$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));navBtns.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));const b=navBtns.find(b=>b.dataset.tab===id);const g=b.closest('.navg').querySelector('span').textContent;$('#crumb').textContent=`${g} › ${b.children[2].textContent}`;$('#cmdIn').value=b.dataset.mn;$$('#fkeys button').forEach(k=>k.classList.toggle('on',k.dataset.go===id));$('#bMark').hidden=!studyTabs.includes(id);updMark(id);LS.set('tab',id);try{history.replaceState(null,'','#'+id)}catch(e){}$('#side').classList.remove('open');window.scrollTo(0,0);tex();if(id==='stats')renderStats();if(id==='cards')renderCards();if(id==='exam')renderXK()}
 navBtns.forEach(b=>b.onclick=()=>go(b.dataset.tab));
 $('#fkeys').innerHTML=navBtns.map((b,i)=>`<button type="button" data-go="${b.dataset.tab}">${i+1} ${b.dataset.mn}</button>`).join('');
@@ -2250,7 +2477,7 @@ const FORM=[
  ['Beta (covariance)','\\beta_i = \\frac{Cov(R_i,R_m)}{Var(R_m)} = \\frac{\\rho_{i,m}\\,\\sigma_i}{\\sigma_m}','T7 P3 · slides 19, 44–46'],
  ['CAPM with β from ρ','E(R_i) = R_f + \\frac{\\rho_{i,m}\\sigma_i}{\\sigma_m}\\,[E(R_M)-R_f]','T7 P3 · slides 25, 37, 63'],
  ['Market model (raw returns)','R_{i,t} = \\mathrm{a}_i + \\beta_i R_{M,t} + \\varepsilon_{i,t}','T7 P3 · slides 30–31 (statistical model)','<b>$\\mathrm{a}_i$</b> (Latin a, not alpha) = statistical intercept of the raw-return regression: the stock\'s expected return when the market return is 0 (where the fitted line cuts the vertical axis). It is <b>not</b> Jensen\'s alpha: $\\mathrm{a}_i = \\alpha_i + (1-\\beta_i)R_f$. $\\beta_i$ = slope (market sensitivity); $\\varepsilon_{i,t}$ = firm-specific residual, mean 0.'],
- ['Excess-return regression','R_{i,t}-R_{f,t} = \\alpha_i + \\beta_i(R_{M,t}-R_{f,t}) + \\varepsilon_{i,t}','T7 P3 · slide 31 (α = Jensen\'s alpha)','$\\alpha_i$ = historical abnormal return relative to the CAPM (Jensen\'s alpha): $\\alpha_i > 0$ means the stock beat its CAPM required return. If $R_f$ is constant, both regressions give the same $\\beta_i$; only the intercepts differ.'],
+ ['Excess-return regression','R_{i,t}-R_{f,t} = \\alpha_i + \\beta_i(R_{M,t}-R_{f,t}) + \\varepsilon_{i,t}','T7 P3 · slide 31 (α = Jensen\'s alpha)','This is the <b>SCL</b> (security characteristic line): see the LINE tab. $\\alpha_i$ = historical abnormal return relative to the CAPM (Jensen\'s alpha): $\\alpha_i > 0$ means the stock beat its CAPM required return. If $R_f$ is constant, both regressions give the same $\\beta_i$; only the intercepts differ.'],
  ['Intercept a vs Jensen\'s α','\\mathrm{a}_i = \\alpha_i + (1-\\beta_i)R_f\\;\\Leftrightarrow\\;\\alpha_i = \\mathrm{a}_i - (1-\\beta_i)R_f','T7 P3 · slides 30–31 (constant R_f)','From $R_i - R_f = \\alpha_i + \\beta_i(R_M - R_f)$ ⇒ $R_i = [\\alpha_i + (1-\\beta_i)R_f] + \\beta_i R_M$, so $\\mathrm{a}_i = \\alpha_i$ only if $\\beta_i = 1$ or $R_f = 0$. Example: $\\mathrm{a} = 0.5\\%,\\ \\beta = 1.3,\\ R_f = 0.2\\% \\Rightarrow \\alpha = 0.5\\% - (1-1.3)(0.2\\%) = 0.56\\%$.'],
  ['Price vs total return','R^{P}_t = \\frac{P_t-P_{t-1}}{P_{t-1}},\\quad R^{TR}_t = \\frac{P_t-P_{t-1}+D_t}{P_{t-1}}','T7 P3 · slides 39–40 (use total returns for β)'],
  ['Total risk decomposition','\\sigma_i^2 = \\beta_i^2\\sigma_m^2 + \\sigma_e^2','T7 P3 · slides 58–59 (systematic + nonsystematic)'],
@@ -2277,6 +2504,119 @@ const fnote=t=>t.replace(/\$([^$]+)\$/g,(_,x)=>`<span data-tex="${x.replace(/"/g
 function renderForm(q){q=(q||'').toLowerCase();const grp=f=>f[2].startsWith('Past')?'Past finals':f[2].startsWith('T7 P3')?'Topic 7 · Part 3':f[2].startsWith('T7 P2')?'Topic 7 · Part 2':f[2].startsWith('T7')?'Topic 7 · Part 1':f[2].startsWith('T6 P2')?'Topic 6 · Part 2':'Topic 6 · Part 1';let last='';$('#fList').innerHTML=FORM.filter(f=>!q||(f[0]+f[2]+(f[3]||'')).toLowerCase().includes(q)).map(f=>{const g=grp(f),h=g!==last?`<div class="fgroup">${g.toUpperCase()}</div>`:'';last=g;return h+`<div class="fitem"><span class="nm">${f[0]}</span><span class="tx" data-tex="${f[1].replace(/"/g,'&quot;')}"></span><span class="s">${f[2]}</span>${f[3]?`<span class="nt">${fnote(f[3])}</span>`:''}</div>`}).join('');tex($('#fList'))}
 $('#fQ').oninput=e=>renderForm(e.target.value);renderForm();
 
+/* ---------- LINES tab: CAL · CML · SML · SCL ---------- */
+const lnPath=(A,a)=>a.map((p,i)=>(i?'L':'M')+A.X(p[0]).toFixed(1)+' '+A.Y(p[1]).toFixed(1)).join('');
+const lnSeg=(A,x1,y1,x2,y2,st)=>`<line x1="${A.X(x1).toFixed(1)}" y1="${A.Y(y1).toFixed(1)}" x2="${A.X(x2).toFixed(1)}" y2="${A.Y(y2).toFixed(1)}" ${st}/>`;
+const lnDot=(A,x,y,r,col,extra)=>`<circle cx="${A.X(x).toFixed(1)}" cy="${A.Y(y).toFixed(1)}" r="${r}" fill="${col}" ${extra||''}/>`;
+const lnTxt=(A,x,y,t,st,dx,dy,anc)=>`<text x="${(A.X(x)+(dx||0)).toFixed(1)}" y="${(A.Y(y)+(dy||0)).toFixed(1)}" text-anchor="${anc||'start'}" ${st||''}>${t}</text>`;
+const lnK=(l,v,h)=>`<div class="kpi${h?' hi':''}"><small>${l}</small><b>${v}</b></div>`;
+const lnP=(x,d=2)=>x.toFixed(d)+'%',lnS=(x,d=2)=>(x>=0?'+':'−')+Math.abs(x).toFixed(d)+'%';
+
+(function lnHero(){const pw=180,ph=112,gx=20,gy=26;let s='';
+  const panel=(c,r,title,xl,yl,body)=>{const x0=c*(pw+gx),y0=r*(ph+gy)+12,X=u=>x0+34+u*(pw-42),Y=v=>y0+ph-16-v*(ph-28);
+    s+=`<text x="${x0}" y="${y0-2}" style="fill:var(--gold);font-weight:700">${title}</text>`;
+    s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="var(--dim)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1)}" stroke="var(--dim)"/>`;
+    s+=`<text x="${X(1)}" y="${Y(0)+13}" text-anchor="end" class="lbl">${xl}</text><text x="${X(0)-4}" y="${Y(1)+3}" text-anchor="end" class="lbl">${yl}</text>`;
+    s+=body(X,Y)};
+  const front=(X,Y)=>{let p='';for(let i=0;i<=40;i++){const e=.24+i/40*.66,sg=Math.sqrt(.04+((e-.4)/.95)**2);p+=(i?'L':'M')+X(sg).toFixed(1)+' '+Y(e).toFixed(1)}return `<path d="${p}" fill="none" stroke="var(--bull)" stroke-width="1.8"/>`};
+  panel(0,0,'CAL','σ','E(R)',(X,Y)=>{const eB=.52,bS=Math.sqrt(.04+((eB-.4)/.95)**2),sl=(eB-.15)/bS,xe=Math.min(1,(.98-.15)/sl);return front(X,Y)+`<line x1="${X(0)}" y1="${Y(.15)}" x2="${X(xe)}" y2="${Y(.15+sl*xe)}" stroke="var(--blue)" stroke-width="1.8"/><circle cx="${X(bS)}" cy="${Y(eB)}" r="3.5" fill="var(--blue)"/><text x="${X(bS)+6}" y="${Y(eB)+13}" style="fill:var(--blue)">B</text><circle cx="${X(0)}" cy="${Y(.15)}" r="3" fill="var(--gold)"/>`});
+  panel(1,0,'CML','σ','E(R)',(X,Y)=>{let best=-1,M=null;for(let i=0;i<=400;i++){const e=.4+i/400*.5,sg=Math.sqrt(.04+((e-.4)/.95)**2),sr=(e-.15)/sg;if(sr>best){best=sr;M=[sg,e]}}return front(X,Y)+`<line x1="${X(0)}" y1="${Y(.15)}" x2="${X(.75)}" y2="${Y(.15+best*.75)}" stroke="var(--gold)" stroke-width="2"/><circle cx="${X(M[0])}" cy="${Y(M[1])}" r="4" fill="var(--gold)"/><text x="${X(M[0])+6}" y="${Y(M[1])+12}" style="fill:var(--gold)">M</text><circle cx="${X(0)}" cy="${Y(.15)}" r="3" fill="var(--gold)"/>`});
+  panel(0,1,'SML','β','E(R)',(X,Y)=>`<line x1="${X(0)}" y1="${Y(.2)}" x2="${X(1)}" y2="${Y(.9)}" stroke="var(--gold)" stroke-width="2"/><line x1="${X(.5)}" y1="${Y(0)}" x2="${X(.5)}" y2="${Y(.55)}" stroke="var(--dim)" stroke-dasharray="2 2"/><circle cx="${X(.5)}" cy="${Y(.55)}" r="4" fill="var(--gold)"/><text x="${X(.5)+5}" y="${Y(.55)+13}" style="fill:var(--gold)">M β=1</text><circle cx="${X(.3)}" cy="${Y(.62)}" r="3.5" fill="var(--bull)"/><circle cx="${X(.92)}" cy="${Y(.62)}" r="3.5" fill="var(--bear)"/>`);
+  panel(1,1,'SCL','R<tspan font-size="7">M</tspan>−R<tspan font-size="7">f</tspan>','R<tspan font-size="7">i</tspan>−R<tspan font-size="7">f</tspan>',(X,Y)=>{let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;let d='';for(let i=0;i<26;i++){const x=.1+r()*.8,y=.12+(x-.1)*.85+(r()-.5)*.28;d+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(Math.max(.02,Math.min(.98,y))).toFixed(1)}" r="2.3" fill="var(--blue)" opacity=".75"/>`}return d+`<line x1="${X(.05)}" y1="${Y(.08)}" x2="${X(.97)}" y2="${Y(.86)}" stroke="var(--gold)" stroke-width="2"/><text x="${X(.97)}" y="${Y(.86)-6}" text-anchor="end" style="fill:var(--gold)">slope β</text>`});
+  $('#lnHero').innerHTML=s})();
+
+function lcLab(){const rf=+$('#lcRf').value,wb1=+$('#lcB').value,w=+$('#lcW').value;$('#lcRfV').textContent=lnP(rf);$('#lcBV').textContent=pc(wb1,0);$('#lcWV').textContent=w.toFixed(2);
+  const f=twoA(16,30,10,15,.5),T=tangency(f,rf,[16,30,10,15,.5]),B=f(wb1),shB=(B[1]-rf)/B[0],sp=w*B[0],ep=rf+w*(B[1]-rf);
+  const xmax=Math.max(35,sp*1.08),ymax=Math.max(22,ep*1.1,rf+T.sr*xmax*.75);
+  const W=560,H=330,m={l:46,r:14,t:22,b:36};const A=axes(W,H,m,[0,xmax],[0,ymax],ticks(0,xmax,6),ticks(0,ymax,5),'σ (total risk) %','E(R) %',v=>v,v=>v);let s=A.s;
+  const pts=[];for(let i=0;i<=100;i++)pts.push(f(i/100));
+  s+=`<path d="${lnPath(A,pts)}" fill="none" stroke="var(--bull)" stroke-width="2.6"/>`+lnTxt(A,pts[100][0],pts[100][1],'frontier','style="fill:var(--bull)"',8,4);
+  const yAt=(sl,x)=>rf+sl*x,clipX=sl=>Math.min(xmax,sl>0?(ymax-rf)/sl:xmax);
+  s+=lnSeg(A,0,rf,clipX(T.sr),yAt(T.sr,clipX(T.sr)),'stroke="var(--gold)" stroke-width="1.4" stroke-dasharray="6 4"');
+  {const lx=A.X(0)+14,ly=A.Y(ymax)+14;s+=`<line x1="${lx}" y1="${ly}" x2="${lx+22}" y2="${ly}" stroke="var(--blue)" stroke-width="2.4"/><text x="${lx+28}" y="${ly+4}" style="fill:var(--blue)">CAL<tspan font-size="8">B</tspan> · slope = Sharpe of B = ${shB.toFixed(3)}</text><line x1="${lx}" y1="${ly+17}" x2="${lx+22}" y2="${ly+17}" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="6 4"/><text x="${lx+28}" y="${ly+21}" style="fill:var(--gold)">CML = steepest CAL · slope = ${T.sr.toFixed(3)}</text>`}
+  if(B[0]>1e-9){s+=lnSeg(A,0,rf,B[0],B[1],'stroke="var(--blue)" stroke-width="2.4"');const xe=clipX(shB);if(xe>B[0])s+=lnSeg(A,B[0],B[1],xe,yAt(shB,xe),'stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="7 4"');
+    s+=lnSeg(A,0,rf,B[0],rf,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnSeg(A,B[0],rf,B[0],B[1],'stroke="var(--hi)" stroke-dasharray="2 3"');
+    s+=lnTxt(A,B[0]/2,rf,'σ<tspan font-size="8">B</tspan> = '+lnP(B[0],1),'class="ink"',0,14,'middle')+lnTxt(A,B[0],(rf+B[1])/2,'E(R<tspan font-size="8">B</tspan>) − R<tspan font-size="8">f</tspan> = '+lnP(B[1]-rf,1),'class="ink"',6,4)}
+  s+=lnDot(A,0,rf,4.5,'var(--gold)')+lnTxt(A,0,rf,'R<tspan font-size="8">f</tspan>','style="fill:var(--gold)"',-8,4,'end');
+  s+=lnDot(A,T.p[0],T.p[1],4,'var(--gold)')+lnTxt(A,T.p[0],T.p[1],'M','style="fill:var(--gold)"',-7,-7,'end');
+  s+=lnDot(A,B[0],B[1],5.5,'var(--blue)')+lnTxt(A,B[0],B[1],'B','style="fill:var(--blue);font-weight:700"',8,-6);
+  const col=w<1?'var(--blue)':w>1?'var(--bear)':'var(--gold)';
+  s+=lnDot(A,sp,ep,7,'none',`stroke="${col}" stroke-width="2.5"`)+(A.X(sp)>W-m.r-150?lnTxt(A,sp,ep,`you · w<tspan font-size="8">B</tspan> = ${w.toFixed(2)}`,`style="fill:${col};font-weight:700"`,-4,24,'end'):lnTxt(A,sp,ep,`you · w<tspan font-size="8">B</tspan> = ${w.toFixed(2)}`,`style="fill:${col};font-weight:700"`,12,18));
+  $('#lcSvg').innerHTML=s;
+  $('#lcOut').innerHTML=lnK('B: E(R) / σ',lnP(B[1],1)+' / '+lnP(B[0],1))+lnK('Slope = Sharpe of B',shB.toFixed(3),1)+lnK('Sharpe of M (max)',T.sr.toFixed(3))+lnK('Your E(R<sub>p</sub>)',lnP(ep),1)+lnK('Your σ<sub>p</sub> = w<sub>B</sub>σ<sub>B</sub>',lnP(sp))+lnK('In R<sub>f</sub>: 1 − w<sub>B</sub>',pc(1-w,0));
+  const pos=w===0?'All your wealth is in the risk-free asset (the intercept).':w<1?`<b>Lending</b>: ${pc(1-w,0)} of your wealth earns R<sub>f</sub>, ${pc(w,0)} is in B.`:w===1?'All your wealth is in B: you sit exactly on point B.':`<b>Borrowing</b>: you borrow ${pc(w-1,0)} of your wealth at R<sub>f</sub> and invest ${pc(w,0)} in B.`;
+  const gap=T.sr-shB;
+  $('#lcMsg').innerHTML=`<div class="key">${pos}</div>`+(gap<.0005?`<div class="good">B is (almost) the tangency portfolio M (${pc(T.w,1)} in asset 1): this CAL <b>is</b> the CML, the steepest line you can get.</div>`:`<div class="warn">CAL<sub>B</sub> is flatter than the CML (${shB.toFixed(3)} vs ${T.sr.toFixed(3)}). At your σ<sub>p</sub> = ${lnP(sp,1)}, the CML gives ${lnP(rf+T.sr*sp)} instead of ${lnP(ep)}: replacing B with M earns ${lnP(gap*sp)} more for the same risk.</div>`)}
+['#lcRf','#lcB','#lcW'].forEach(s=>$(s).oninput=lcLab);lcLab();
+
+function lmLab(){const rf=+$('#lmRf').value,EM=+$('#lmE').value,sM=+$('#lmS').value,sp=+$('#lmP').value;$('#lmRfV').textContent=lnP(rf);$('#lmEV').textContent=lnP(EM);$('#lmSV').textContent=lnP(sM,1);$('#lmPV').textContent=lnP(sp,1);
+  if(EM<=rf+.1){$('#lmSvg').innerHTML='';$('#lmOut').innerHTML='';$('#lmMsg').innerHTML='<div class="warn">E(R<sub>M</sub>) must be above R<sub>f</sub>: otherwise nobody would hold risky assets and the CML slope would be ≤ 0.</div>';return}
+  const S=(EM-rf)/sM,c=rf+.35*(EM-rf),a=.35*sM*sM,b=sM*sM/((EM-rf)*(EM-c)),sg=E=>Math.sqrt(a+b*(E-c)**2),ep=rf+S*sp,wM=sp/sM;
+  const xmax=Math.max(40,sp*1.08,sM*1.9),ymax=Math.max(EM+(EM-rf)*.9,ep*1.08),ymin=Math.min(0,c-(EM-c)*1.3);
+  const W=560,H=330,m={l:46,r:14,t:22,b:36};const A=axes(W,H,m,[0,xmax],[ymin,ymax],ticks(0,xmax,6),ticks(ymin,ymax,5),'σ (total risk) %','E(R) %',v=>v,v=>v);let s=A.s;
+  const xTop=Math.min(xmax,(ymax-rf)/S);
+  s+=`<path d="M${A.X(0)} ${A.Y(rf)} L${A.X(xTop)} ${A.Y(rf+S*xTop)} L${A.X(0)} ${A.Y(ymax)} Z" fill="var(--dim)" opacity=".1"/>`+lnTxt(A,xmax*.03,ymax,'NOT ACHIEVABLE · above the CML','style="fill:var(--dim);font-size:10px;letter-spacing:.06em"',0,16);
+  const up=[],lo=[];for(let i=0;i<=80;i++){const E=c+(ymax-c)*i/80,x=sg(E);if(x<=xmax)up.push([x,E])}for(let i=0;i<=40;i++){const E=c-(c-Math.max(ymin,c-(EM-c)*1.2))*i/40,x=sg(E);if(x<=xmax)lo.push([x,E])}
+  s+=`<path d="${lnPath(A,lo)}" fill="none" stroke="var(--bull)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".7"/><path d="${lnPath(A,up)}" fill="none" stroke="var(--bull)" stroke-width="2.6"/>`;
+  s+=lnTxt(A,Math.sqrt(a),c,'frontier','style="fill:var(--bull)"',8,18);
+  const stk=[[.35,1.45],[.6,1.7],[.85,1.5],[1.05,1.8],[1.3,1.55],[.5,2.05]].map(([t,k])=>[sg(c+(EM-c)*t)*k,c+(EM-c)*t]).filter(p=>p[0]<xmax*.97);
+  s+=stk.map(p=>lnDot(A,p[0],p[1],3.5,'var(--dim)')).join('');if(stk.length){const q=stk.reduce((u,p)=>p[0]>u[0]?p:u);s+=lnTxt(A,Math.min(q[0],xmax*.72),q[1],'individual stocks','style="fill:var(--dim)"',0,-10,'middle')}
+  s+=lnSeg(A,0,rf,sM,EM,'stroke="var(--blue)" stroke-width="3"')+lnSeg(A,sM,EM,xTop,rf+S*xTop,'stroke="var(--bear)" stroke-width="3"');
+  {const lx=A.X(xmax)-200,ly=A.Y(ymin)-30;s+=`<line x1="${lx}" y1="${ly}" x2="${lx+22}" y2="${ly}" stroke="var(--blue)" stroke-width="3"/><text x="${lx+28}" y="${ly+4}" style="fill:var(--blue)">CML · lending (R<tspan font-size="8">f</tspan> → M)</text><line x1="${lx}" y1="${ly+16}" x2="${lx+22}" y2="${ly+16}" stroke="var(--bear)" stroke-width="3"/><text x="${lx+28}" y="${ly+20}" style="fill:var(--bear)">CML · borrowing (beyond M)</text>`}
+  s+=lnSeg(A,0,rf,sM,rf,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnSeg(A,sM,rf,sM,EM,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnTxt(A,sM/2,rf,'σ<tspan font-size="8">M</tspan>','class="ink"',0,14,'middle')+lnTxt(A,sM,(rf+EM)/2,'E(R<tspan font-size="8">M</tspan>) − R<tspan font-size="8">f</tspan>','class="ink"',6,4);
+  s+=lnDot(A,0,rf,4.5,'var(--gold)')+lnTxt(A,0,rf,'R<tspan font-size="8">f</tspan>','style="fill:var(--gold)"',-8,4,'end')+lnDot(A,sM,EM,6,'var(--gold)')+lnTxt(A,sM,EM,'M','style="fill:var(--gold);font-weight:700"',-8,-8,'end');
+  const col=wM<1?'var(--blue)':wM>1?'var(--bear)':'var(--gold)';
+  s+=lnDot(A,sp,ep,7,'none',`stroke="${col}" stroke-width="2.5"`)+lnTxt(A,sp,ep,'you','style="fill:'+col+';font-weight:700"',-10,-10,'end');
+  $('#lmSvg').innerHTML=s;
+  $('#lmOut').innerHTML=lnK('Slope = Sharpe of M',S.toFixed(3),1)+lnK('Your E(R<sub>p</sub>)',lnP(ep),1)+lnK('w<sub>M</sub> = σ<sub>p</sub>/σ<sub>M</sub>',wM.toFixed(3))+lnK('w<sub>F</sub> = 1 − w<sub>M</sub>',(1-wM).toFixed(3).replace('-','−'))+lnK('Position',wM<.999?(sp?'Lending':'All risk-free'):wM>1.001?'Borrowing':'At M');
+  $('#lmMsg').innerHTML=`<div class="key">CML: E(R<sub>p</sub>) = ${lnP(rf)} + ${S.toFixed(3)} × σ<sub>p</sub>. At σ<sub>p</sub> = ${lnP(sp,1)}: ${lnP(rf)} + ${S.toFixed(3)} × ${sp.toFixed(1)} = <b>${lnP(ep)}</b>. ${wM<.999?`You lend ${pc(1-wM,1)} of your wealth at R<sub>f</sub>.`:wM>1.001?`You borrow ${pc(wM-1,1)} of your wealth at R<sub>f</sub> to hold ${pc(wM,1)} in M.`:'All your wealth is in M.'}</div>`}
+['#lmRf','#lmE','#lmS','#lmP'].forEach(s=>$(s).oninput=lmLab);lmLab();
+
+function lsLab(){const rf=+$('#lsRf').value,EM=+$('#lsE').value,b=+$('#lsB').value,F=+$('#lsF').value;$('#lsRfV').textContent=lnP(rf);$('#lsEV').textContent=lnP(EM);$('#lsBV').textContent=b.toFixed(2);
+  const mrp=EM-rf,req=rf+b*mrp,al=F-req,x0=-.5,x1=2.5;
+  if(mrp<=0){$('#lsSvg').innerHTML='';$('#lsOut').innerHTML='';$('#lsMsg').innerHTML='<div class="warn">E(R<sub>M</sub>) must be above R<sub>f</sub>: the market risk premium (the slope of the SML) has to be positive.</div>';return}
+  if(!isFinite(F)){$('#lsMsg').innerHTML='<div class="warn">Type a forecast return.</div>';return}
+  const ymin=Math.min(0,rf+x0*mrp,F)-1,ymax=Math.max(rf+x1*mrp,F)+2;
+  const W=560,H=330,m={l:46,r:14,t:22,b:36};const A=axes(W,H,m,[x0,x1],[ymin,ymax],[-.5,0,.5,1,1.5,2,2.5],ticks(ymin,ymax,5),'β (systematic risk)','E(R) %',v=>v,v=>v);let s=A.s;
+  s+=`<path d="M${A.X(x0)} ${A.Y(rf+x0*mrp)} L${A.X(x1)} ${A.Y(rf+x1*mrp)} L${A.X(x0)} ${A.Y(ymax)} Z" fill="var(--bull)" opacity=".07"/><path d="M${A.X(x0)} ${A.Y(rf+x0*mrp)} L${A.X(x1)} ${A.Y(rf+x1*mrp)} L${A.X(x1)} ${A.Y(ymin)} Z" fill="var(--bear)" opacity=".07"/>`;
+  s+=lnTxt(A,x0+.05,ymax,'ABOVE = UNDERVALUED (α &gt; 0)','style="fill:var(--bull);font-size:10px;letter-spacing:.06em"',0,16)+lnTxt(A,x1-.05,ymin,'BELOW = OVERVALUED (α &lt; 0)','style="fill:var(--bear);font-size:10px;letter-spacing:.06em"',0,-8,'end');
+  if(x0<0)s+=lnSeg(A,0,ymin,0,ymax,'stroke="var(--line)"');
+  s+=lnSeg(A,x0,rf+x0*mrp,x1,rf+x1*mrp,'stroke="var(--gold)" stroke-width="2.8"')+lnTxt(A,2.3,rf+2.3*mrp,'SML','style="fill:var(--gold);font-weight:700"',-8,-8,'end');
+  s+=lnSeg(A,0,rf,1,rf,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnSeg(A,1,rf,1,EM,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnTxt(A,.5,rf,'Δβ = 1','class="ink"',0,14,'middle')+lnTxt(A,1,(rf+EM)/2,'slope = MRP = '+lnP(mrp,1),'class="ink"',6,4);
+  s+=lnDot(A,0,rf,4.5,'var(--gold)')+lnTxt(A,0,rf,'R<tspan font-size="8">f</tspan> (β = 0)','',-7,-7,'end')+lnDot(A,1,EM,6,'var(--gold)')+lnTxt(A,1,EM,'M (β = 1)','style="fill:var(--gold);font-weight:700"',-8,-8,'end');
+  const col=Math.abs(al)<.005?'var(--gold)':al>0?'var(--bull)':'var(--bear)';
+  s+=lnSeg(A,b,req,b,F,`stroke="${col}" stroke-width="2"`)+lnDot(A,b,req,5,'var(--paper)',`stroke="var(--gold)" stroke-width="2"`)+lnDot(A,b,F,6.5,col);
+  const near=Math.abs(A.Y(F)-A.Y(req))<26;
+  s+=near?lnTxt(A,b,Math.max(F,req),'forecast '+lnP(F)+' · required '+lnP(req),`style="fill:${col};font-weight:700"`,A.X(b)>W/2?-10:10,-12,A.X(b)>W/2?'end':'start'):lnTxt(A,b,F,'stock: forecast '+lnP(F),`style="fill:${col};font-weight:700"`,10,al>=0?-6:14)+(Math.abs(A.Y(F)-A.Y(req))>=30?(b<.4?lnTxt(A,b,(F+req)/2,'α = '+lnS(al),`style="fill:${col}"`,10,4):lnTxt(A,b,(F+req)/2,'α = '+lnS(al),`style="fill:${col}"`,-8,4,'end')):'')+(near?'':lnTxt(A,b,req,'required '+lnP(req),'class="lbl"',10,al>=0?14:-6));
+  $('#lsSvg').innerHTML=s;
+  const v=Math.abs(al)<.005?'Fairly valued':al>0?'Undervalued · buy':'Overvalued · sell';
+  $('#lsOut').innerHTML=lnK('MRP = E(R<sub>M</sub>) − R<sub>f</sub>',lnP(mrp))+lnK('Required = R<sub>f</sub> + β·MRP',lnP(req),1)+lnK('Your forecast',lnP(F))+lnK('α = forecast − required',lnS(al),1)+lnK('Verdict',v);
+  $('#lsMsg').innerHTML=`<div class="${Math.abs(al)<.005?'key':al>0?'good':'warn'}">Required return = ${lnP(rf)} + ${b<0?'('+b.toFixed(2).replace('-','−')+')':b.toFixed(2)} × ${lnP(mrp)} = <b>${lnP(req)}</b>. Forecast ${lnP(F)} → α = ${lnS(al)}. ${Math.abs(al)<.005?'It plots <b>on</b> the SML: correctly priced.':al>0?'It plots <b>above</b> the SML: more return than its beta requires, so it is <b>undervalued</b>. Buying pushes its price up until its expected return falls back to the line.':'It plots <b>below</b> the SML: its return does not compensate its beta, so it is <b>overvalued</b>. Sell (or short); the price falls until the return rises to the line.'}${b<0?' A negative beta hedges market risk, so its required return is below R<sub>f</sub>.':''}</div>`}
+['#lsRf','#lsE','#lsB','#lsF'].forEach(s=>$(s).oninput=lsLab);lsLab();
+
+let lkSeed=7;
+function lkLab(){const bT=+$('#lkB').value,aT=+$('#lkA').value,sE=+$('#lkE').value,n=+$('#lkN').value,raw=$('#lkMode').value==='raw',rf=.25;
+  $('#lkBV').textContent=bT.toFixed(2);$('#lkAV').textContent=lnS(aT,1);$('#lkEV').textContent=lnP(sE);$('#lkNV').textContent=n;
+  let seed=lkSeed;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,g=()=>Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(2*Math.PI*rnd());
+  const P=[];for(let i=0;i<n;i++){const xe=.6+4.5*g(),ye=aT+bT*xe+sE*g();P.push(raw?[xe+rf,ye+rf]:[xe,ye])}
+  const mx=P.reduce((t,p)=>t+p[0],0)/n,my=P.reduce((t,p)=>t+p[1],0)/n;let sxx=0,sxy=0,syy=0;P.forEach(([x,y])=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(y-my);syy+=(y-my)**2});
+  const bh=sxy/sxx,ah=my-bh*mx,r2=syy>0?sxy*sxy/(sxx*syy):1,res=P.map(([x,y])=>y-ah-bh*x),se=Math.sqrt(res.reduce((t,e)=>t+e*e,0)/Math.max(1,n-2)),alH=raw?ah-(1-bh)*rf:ah;
+  const lim=v=>Math.ceil(v/5)*5,xr=lim(Math.max(...P.map(p=>Math.abs(p[0])),8)),yr=lim(Math.max(...P.map(p=>Math.abs(p[1])),8));
+  const W=560,H=330,m={l:46,r:14,t:22,b:36},xl=raw?'R<tspan font-size="8">M,t</tspan> (market return) %':'R<tspan font-size="8">M,t</tspan> − R<tspan font-size="8">f,t</tspan> (market excess return) %',yl=raw?'R<tspan font-size="8">i,t</tspan> %':'R<tspan font-size="8">i,t</tspan> − R<tspan font-size="8">f,t</tspan> %';
+  const A=axes(W,H,m,[-xr,xr],[-yr,yr],ticks(-xr,xr,6),ticks(-yr,yr,6),xl,yl,v=>v,v=>v);let s=A.s;
+  s+=lnSeg(A,0,-yr,0,yr,'stroke="var(--dim)"')+lnSeg(A,-xr,0,xr,0,'stroke="var(--dim)"');
+  s+=P.map(p=>lnDot(A,p[0],p[1],3.2,'var(--blue)','opacity=".7"')).join('');
+  const yl0=ah-bh*xr,yl1=ah+bh*xr;s+=lnSeg(A,-xr,yl0,xr,yl1,'stroke="var(--gold)" stroke-width="2.6"');
+  let k=-1,best=-1;P.forEach((p,i)=>{if(p[0]<-1&&p[0]>-xr*.8&&Math.abs(res[i])>best){best=Math.abs(res[i]);k=i}});
+  if(k>=0){const p=P[k];s+=lnSeg(A,p[0],p[1],p[0],ah+bh*p[0],'stroke="var(--bear)" stroke-width="2"')+lnTxt(A,p[0],(p[1]+ah+bh*p[0])/2,'e (residual)','style="fill:var(--bear)"',-7,4,'end')}
+  const tx=xr*.35,dx=xr*.3;s+=lnSeg(A,tx,ah+bh*tx,tx+dx,ah+bh*tx,'stroke="var(--hi)" stroke-dasharray="2 3"')+lnSeg(A,tx+dx,ah+bh*tx,tx+dx,ah+bh*(tx+dx),'stroke="var(--hi)" stroke-dasharray="2 3"');
+  s+=lnTxt(A,tx+dx,ah+bh*(tx+dx*.5),'slope β̂ = '+bh.toFixed(2),'style="fill:var(--gold);font-weight:700"',8,4);
+  s+=lnDot(A,0,ah,6,'var(--paper)','stroke="var(--bull)" stroke-width="2.5"')+lnTxt(A,0,ah,(raw?'intercept a = ':'intercept α̂ = ')+lnS(ah),'style="fill:var(--bull);font-weight:700"',-10,-10,'end');
+  s+=lnTxt(A,xr,yl1,raw?'market model':'SCL','style="fill:var(--gold);font-weight:700"',-4,yl1>yr*.8?24:-8,'end');
+  $('#lkSvg').innerHTML=s;
+  $('#lkOut').innerHTML=lnK('β̂ (slope)',bh.toFixed(3),1)+lnK(raw?'Intercept a':'α̂ (intercept)',lnS(ah,2))+(raw?lnK('Implied α = a − (1 − β)R<sub>f</sub>',lnS(alH,2),1):'')+lnK('R² = ρ²',r2.toFixed(3))+lnK('σ<sub>e</sub> (residual)',lnP(se))+lnK('Months',n);
+  $('#lkMsg').innerHTML=`<div class="key">True β = ${bT.toFixed(2)}, estimated β = ${bh.toFixed(2)}: with ${n} months and σ<sub>e</sub> = ${lnP(sE,1)} the estimate has sampling error (more data or less noise → closer). R² = ${r2.toFixed(2)}: the market explains ${pc(r2,0)} of this stock's variance; the other ${pc(1-r2,0)} is firm-specific.</div>`+(raw?`<div class="key">Raw returns: the slope is the same β, but the intercept is <b>a</b>, not Jensen's alpha. a = α + (1 − β)R<sub>f</sub> → α = ${lnS(ah)} − (1 − ${bh.toFixed(2)}) × ${rf}% = <b>${lnS(alH)}</b> per month.</div>`:`<div class="${alH>=0?'good':'warn'}">Estimated α = ${lnS(ah)} per month: the stock earned ${alH>=0?'more':'less'} than its CAPM-required return over the sample. On the SML it would plot ${alH>=0?'above':'below'} the line.</div>`)}
+['#lkB','#lkA','#lkE','#lkN','#lkMode'].forEach(s=>$(s).oninput=lkLab);$('#lkMode').onchange=lkLab;$('#lkNew').onclick=()=>{lkSeed=(lkSeed*48271)%2147483647||7;lkLab()};lkLab();
 /* ---------- glossary ---------- */
 const GL=[['Capital Allocation Line (CAL)','Straight line of portfolios mixing the risk-free asset with one risky portfolio B; slope = Sharpe ratio of B.'],['Capital Market Line (CML)','The CAL of the tangency (market) portfolio M: the efficient set when a risk-free asset exists.'],['Tangency portfolio (point M)','Unique point where CAL_M is tangent to the Markowitz efficient frontier: maximum Sharpe ratio (highest excess return per unit of risk). Lowest risk for its return using only risky assets; w_M = 1, w_RFR = 0; boundary between the lending (left) and borrowing (right) segments.'],['Two-fund separation theorem','All investors hold a combination of the risk-free asset and the same optimal risky portfolio; preferences only set the mix.'],['Lender (CML)','Investor with part of wealth in the risk-free asset (between Rf and M).'],['Borrower (CML)','Investor who borrows at Rf to invest more than their wealth in M (beyond M, w_M > 1).'],['Market portfolio','All tradable, investable assets; in practice proxied by an index such as the S&P 500.'],['Risk-neutral investor','Cares only about expected return, not risk (A = 0): chooses the portfolio with the highest E(R) whatever its σ.'],['Intrinsic value','Theoretically correct (fair) value of an asset based on its fundamentals.'],['Stakeholder','Any entity with a vested interest in an organization and affected by its performance.'],['Shareholder','Owner of at least one share of the company.'],['Trading comps','Relative valuation using multiples of similar listed companies.'],['Enterprise value (EV)','Approximate value of the operating business: equity + debt − cash.'],['Equity value','Value of all shares together (market capitalization).'],['EBITDA','Earnings before interest, taxes, depreciation and amortization. Not a cash flow.'],['LTM','Last twelve months: historical financial figures.'],['Forward multiple','Multiple based on analysts\' forecast figures (e.g. forward P/E with next year\'s EPS).'],['Diluted shares','Shares outstanding including the effect of options and convertibles.'],['Outlier','An extreme multiple that distorts the mean.'],['Book (carrying) value','Value at which an item is recorded on the balance sheet.'],['Adjusted NAV','Assets at estimated current value minus liabilities.'],['Cost model (IAS 16.30)','PP&E at cost less accumulated depreciation and impairment.'],['Revaluation model (IAS 16.31)','PP&E at fair value at revaluation less later depreciation and impairment.'],['Payout ratio','Dividends ÷ net income (DPS ÷ EPS).'],['Retention rate (b)','1 − payout ratio.'],['Declaration date','Date the company announces or approves the dividend.'],['Ex-dividend date','From this date new buyers do not receive the upcoming dividend.'],['Record date','Date the company identifies shareholders entitled to the dividend.'],['Payment date','Date the cash is paid.'],['Special dividend','Extra, non-recurring cash dividend.'],['Stock dividend','Distribution of additional shares instead of cash.'],['Scrip / flexible dividend','Shareholders choose cash or shares (and, in Spain, can sell rights).'],['Free allocation right','Derecho de asignación gratuita: one per share; a fixed number gives one new share.'],['Share premium','Amount paid above nominal value when shares are issued.'],['Capital reduction','Cash returned by lowering the nominal value of shares.'],['Share repurchase (buyback)','Company buys back its own shares.'],['DDM','Dividend discount model: PV of expected dividends.'],['Cost of equity (kₑ)','Required return of shareholders; often from CAPM.'],['Beta (β)','Sensitivity of a stock\'s return to market returns (systematic risk).'],['Equity risk premium','rₘ − r_f.'],['Gordon growth model','Constant-growth perpetuity DDM: D₁/(k − g).'],['Multistage DDM','DDM with different growth rates for different periods.'],['Terminal value','Value at the start of the constant-growth stage.'],['Portfolio weight','Share of total invested wealth in one asset; weights sum to 1.'],['Variance','Expected squared deviation from the mean; measures dispersion.'],['Standard deviation','Square root of variance; same units as returns.'],['Covariance','Degree to which two returns move together.'],['Correlation (ρ)','Covariance scaled to [−1, +1].'],['Opportunity (feasible) set','All risk–return combinations attainable from the assets.'],['Minimum-variance frontier','Lowest variance for each level of expected return.'],['Global minimum-variance portfolio','Lowest-risk portfolio on the MVF.'],['Efficient frontier','Part of the MVF above the GMV portfolio.'],['Systematic risk','Market-wide risk that cannot be diversified away.'],['Unsystematic risk','Firm-specific (idiosyncratic) risk, reduced by diversification.'],['Diversification ratio','Weighted average σ ÷ portfolio σ.'],['Sharpe ratio','Excess return per unit of risk.'],['CAL','Capital allocation line: combinations of the risk-free asset and a risky portfolio.'],['VaR','Value at Risk: loss threshold at a confidence level (CFA Level II).'],["CAPM", "Equilibrium model: E(R_i) = R_f + β_i[E(R_M) − R_f]. Expected excess return equals beta times the market risk premium."],["Market model", "Statistical return-generating regression R_i,t = a_i + β_i R_M,t + ε_i,t describing realized returns; used to estimate beta."],["Jensen’s alpha", "Return in excess of the CAPM-required return: α = R_p − [R_f + β_p(R_m − R_f)]. Positive means outperformance or undervaluation."],["Security Market Line (SML)", "Graph of the CAPM: E(R) against β, with intercept R_f and slope equal to the market risk premium. Valid for any security or portfolio."],["Security Characteristic Line (SCL)", "Regression line of a security’s excess return on the market’s excess return; its slope is beta and its intercept is alpha."],["Treynor ratio", "(R_p − R_f)/β_p: excess return per unit of systematic risk. Only comparative; numerator and denominator must be positive."],["M-squared (M²)", "Risk-adjusted return if the portfolio’s volatility equalled the market’s: (R_p − R_f)σ_m/σ_p + R_f. Comparable with the market return."],["Systemic risk", "Risk of collapse of the financial system through contagion among institutions, as with Lehman in 2008; often a cause of systematic losses."],["Total return", "Return including dividends: (P_t − P_{t−1} + D_t)/P_{t−1}. It should be used for both stock and market when estimating beta."],["R² (coefficient of determination)", "Square of the correlation: the fraction of a stock’s return variance explained by the market. Measures goodness of fit, not the slope."],["Portfolio beta", "Weighted average of the component betas: β_p = Σ w_i β_i, where w_i are portfolio weights."],["Risk-averse investor","Prefers less risk for the same expected return and only takes on more risk if paid a risk premium. CAPM assumption. Very risk-averse investors are lenders (much of their wealth in the risk-free asset, left of M on the CAL); slightly risk-averse investors are borrowers (more than 100% in M). A rational risk-averse investor never holds a portfolio below the efficient frontier."],["Risk-seeking (risk-loving) investor","Enjoys risk: accepts a lower expected return in exchange for a gamble. Not assumed in portfolio theory or the CAPM."],["Risk tolerance","Willingness and ability to bear risk, the opposite of risk aversion. With a risk-free asset it only decides where the investor sits on the CML (how much in M versus R_f), not which risky portfolio they hold."],["Risk premium","Expected return above the risk-free rate, E(R) − R_f: the compensation a risk-averse investor demands for bearing risk."],["Market risk premium (MRP)","E(R_m) − R_f: excess return of the market portfolio. Slope of the SML, i.e. the reward per unit of beta."],["Excess return","Return minus the risk-free rate, R − R_f. Numerator of the Sharpe and Treynor ratios."],["Mean–variance utility","U = E(R) − ½Aσ², where A is the risk-aversion coefficient: A > 0 risk-averse, A = 0 risk-neutral, A < 0 risk-seeking. Textbook form of a utility-maximising, risk-averse investor."],["Indifference curve","Risk–return combinations that give an investor the same utility. For a risk-averse investor it slopes upward and is convex, and is steeper the more risk-averse they are. The optimal portfolio is where the highest reachable curve touches the CML."],["Optimal (complete) portfolio","An investor's final mix of the risk-free asset and the tangency portfolio M, set by their risk aversion: the point where their indifference curve is tangent to the CML."],["Dominance (mean–variance)","Portfolio A dominates B if E(R_A) ≥ E(R_B) and σ_A ≤ σ_B, with at least one strict. Dominated portfolios are inefficient: no rational, risk-averse investor chooses them."],["Inefficient portfolio","Attainable portfolio below the efficient frontier: another portfolio gives a higher return for the same risk. An asset in this region (e.g. gold) can still be worth holding inside a larger portfolio if its low correlation reduces total risk."],["Unattainable portfolio","Risk–return point above or to the left of the efficient frontier (or the CML): no combination of the available assets reaches it."],["Expected return","Probability-weighted average of possible returns, E(R) = Σ p_s R_s. For a portfolio, the weighted average of the assets' expected returns."],["Holding period return (HPR)","(P₁ − P₀ + D₁)/P₀: dividend yield plus capital gain over the period."],["Risk-free asset","Asset with a certain return over the holding period (σ = 0, zero covariance with risky assets), proxied by short-term government bills. Lending means holding it (w_F > 0); borrowing means shorting it (w_F < 0)."],["Diversification","Combining assets so that firm-specific shocks offset each other: portfolio σ is below the weighted average σ whenever ρ < +1. It cannot remove systematic risk."],["Equally weighted portfolio","Each of the N assets has weight 1/N. As N grows, its variance tends to the average covariance, not to zero: the systematic part remains."],["Perfect positive correlation (ρ = +1)","No diversification benefit: σ_p = w_Aσ_A + w_Bσ_B and the two-asset frontier is a straight line. A zero-risk portfolio exists only by short-selling one asset: w_A = σ_B/(σ_B − σ_A)."],["Perfect negative correlation (ρ = −1)","Risk can be eliminated with long positions only: w_A = σ_B/(σ_A + σ_B) gives σ_p = 0."],["Arbitrage","Riskless profit with no net investment. If a zero-risk portfolio of risky assets earns more than R_f, borrow at R_f and buy it; if it earns less, short it and lend at R_f."],["Short sale","Selling a borrowed asset and buying it back later: a negative portfolio weight. Profits if the price falls; the potential loss is unlimited. Unlimited short sales are a Markowitz/CAPM assumption."],["Long position","Owning the asset (positive weight); profits if the price rises."],["Leverage (borrowing portfolio)","Investing more than one's wealth in risky assets by borrowing at R_f: w_M > 1, w_F < 0. Raises both expected return and σ along the CML; the Sharpe ratio stays the same."],["CAPM assumptions","Investors are utility-maximising, risk-averse and rational; markets are frictionless (no transaction costs or taxes); a single-period horizon for everyone; homogeneous expectations; infinitely divisible investments; investors are price takers; unlimited borrowing and lending at R_f and unlimited short sales."],["Homogeneous expectations","All investors agree on expected returns, variances and covariances, so they all find the same tangency portfolio (M). With heterogeneous beliefs each investor's tangency portfolio differs."],["Price taker","An investor too small to influence security prices (CAPM assumption)."],["Required return","Minimum return investors demand for the risk of an asset; with the CAPM, R_f + β(E(R_m) − R_f). It is the discount rate k in the DDM."],["Undervalued security","Intrinsic value > market price; equivalently its expected return is above the CAPM required return, so it plots above the SML (α > 0). Signal: buy."],["Overvalued security","Intrinsic value < market price; its expected return is below the required return, so it plots below the SML (α < 0). Signal: sell or short."],["Fairly valued security","Intrinsic value = market price; plots on the SML (α = 0)."],["Mispriced security","Market price ≠ intrinsic value: either undervalued or overvalued."],["Aggressive stock","β > 1: amplifies market movements, so its required return is above E(R_m)."],["Defensive stock","0 < β < 1: moves less than the market, so its required return lies between R_f and E(R_m)."],["Total risk","σ_i² = β_i²σ_m² + σ_e²: systematic plus firm-specific variance. The Sharpe ratio uses total risk (σ); Treynor and Jensen use only β."],["Firm-specific variance (σ_e²)","Nonsystematic part of total variance: σ_e² = σ_i² − β²σ_m². It can be diversified away, so the CAPM does not reward it."],["Benchmark","Index used as the proxy for the market portfolio when estimating beta and judging performance (e.g. the S&P 500)."],["Performance appraisal","Measuring past risk-adjusted performance to identify investment skill: Sharpe, Treynor, M² and Jensen's alpha."],["Passive strategy","Holding the market portfolio (an index fund) plus the risk-free asset: a point on the CML, with no attempt to find mispriced securities. An active strategy tries to beat the benchmark (α > 0)."],["Absolute (intrinsic) valuation","Values the company from its own fundamentals by discounting expected future cash flows (DDM, DCF)."],["Relative valuation","Values the company with multiples of comparable companies or transactions (comps). Shows how the market prices peers; it is not a DCF."],["Asset-based valuation","Values the company from the fair market value of its assets minus its liabilities. Suits real estate, holding and asset-intensive companies and liquidations; misses brands and future growth."],["Present value models","Estimate intrinsic value as the present value of the future benefits expected from the security: dividends (DDM) or free cash flow to the firm (DCF)."],["DCF","Forecast unlevered free cash flow to the firm (FCFF) and discount it at the WACC. Best for companies with stable, predictable cash flows."],["Free cash flow to the firm (FCFF)","Unlevered cash flow available to all capital providers (shareholders and lenders) after operating costs, taxes and investment."],["WACC","Weighted average cost of capital: the discount rate for FCFF in a DCF."],["Net debt","Debt − cash. Equity value = EV − net debt."],["P/E ratio","Price per share ÷ EPS: an equity multiple, so applying it to EPS gives the share price directly. A high P/E is not proof of overvaluation: compare growth, profitability and risk."],["EV/EBITDA","Enterprise value ÷ EBITDA: an enterprise multiple. Applying it gives EV; subtract net debt to get equity value. Never multiply EBITDA by a P/E."],["Return on equity (ROE)","Net income ÷ shareholders' equity: profitability relative to equity."],["Sustainable growth rate","g = b × ROE: the long-term growth that can be financed by retained earnings."],["Dividend yield","D₁/P₀. In the Gordon model, k = D₁/P₀ + g."],["Capital gains yield","(P₁ − P₀)/P₀. In the Gordon model the price grows at g, so the capital gains yield equals g."],["One-year holding period DDM","V₀ = (D₁ + P₁)/(1 + k): next year's dividend plus the expected selling price, discounted one year."],["Multiple-year holding period DDM","PV of the dividends during the holding period plus the PV of the expected selling price at its end. The Gordon model instead has an infinite horizon and no separate selling price."],["Life-cycle stages","Growth (high growth rates), transition (decent rates) and maturity (stable, lower rate below k): the basis of multistage DDMs."],["Buying on margin","Buying shares partly with money borrowed from the broker. Margin = (market value − loan) ÷ market value. <i>Past finals; not in the T6–T7 slides.</i>"],["Initial margin","Minimum share of the purchase the investor must pay with their own funds. <i>Past finals; not in the T6–T7 slides.</i>"],["Maintenance margin","Minimum margin the account must keep. For a long position the margin call is triggered when the price falls to P = loan ÷ [shares × (1 − maintenance margin)]. <i>Past finals; not in the T6–T7 slides.</i>"],["Margin call","The broker's demand to add cash or securities when the margin falls below the maintenance margin. <i>Past finals; not in the T6–T7 slides.</i>"],["Price-weighted index","Sum of the share prices ÷ divisor: high-priced shares weigh more (e.g. the Dow Jones). <i>Past finals; not in the T6–T7 slides.</i>"],["Market-cap-weighted index","Each share weighted by its market capitalization (e.g. the S&P 500). The price return uses only price changes; the total return also includes dividends. <i>Past finals; not in the T6–T7 slides.</i>"],["Equal-weighted index","Every share has the same weight, so it must be rebalanced as prices change. <i>Past finals; not in the T6–T7 slides.</i>"],["Common stock","Residual claim on assets and earnings, with voting rights and limited liability. <i>Past finals; not in the T6–T7 slides.</i>"],["Preferred stock","Fixed dividend paid before common dividends, usually without votes; ranks ahead of common stock in liquidation. <i>Past finals; not in the T6–T7 slides.</i>"],["Private equity","Equity in companies not listed on an exchange: illiquid and valued without market prices. <i>Past finals; not in the T6–T7 slides.</i>"],["Best-efforts offering","The investment bank only tries to sell the issue without buying it; the issuer keeps the risk of unsold shares. <i>Past finals; not in the T6–T7 slides.</i>"],["Firm commitment (underwriting)","The bank buys the whole issue and resells it, bearing the risk of unsold shares. <i>Past finals; not in the T6–T7 slides.</i>"],["Asset allocation","Dividing wealth among asset classes (stocks, bonds, cash) according to risk tolerance and horizon. <i>Past finals; not in the T6–T7 slides.</i>"]];
 function renderGlos(q){q=(q||'').toLowerCase();$('#gList').innerHTML=GL.filter(g=>!q||(g[0]+g[1]).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0])).map(g=>`<div><b>${g[0]}</b><br>${g[1]}</div>`).join('')}
